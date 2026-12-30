@@ -1,12 +1,14 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Core Java From Scratch banner" width="900">
 
-# Core Java From Scratch
+<img src="assets/banner.svg" alt="Core Java From Scratch" width="900">
 
-**Understand first. Write code next. Practise until it feels natural.**
+**A beginner-first Java learning journey by J Shakthi Sravanth**
 
-A beginner-first Java learning journey by **J Shakthi Sravanth**  
 Java Backend Developer · Technical Trainer & Mentor
+
+**24 Chapters · 48 Explained Examples · 72 Tested Programs**
+
+[Start Learning](START_HERE.md) · [Course Contents](#learning-path) · [Quick Reference](QUICK_REFERENCE.md)
 
 </div>
 
