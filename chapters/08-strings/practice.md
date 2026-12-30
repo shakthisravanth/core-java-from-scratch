@@ -1,0 +1,27 @@
+# Practice — Strings and StringBuilder
+
+[← Chapter](README.md)
+
+## Practice problem
+
+Given the text java, count how many times the letter a appears.
+
+**Expected output**
+
+```text
+2
+```
+
+Write your own program first. When you are ready, [check the worked solution](solution.md).
+
+## Independent challenge
+
+Reverse a word using StringBuilder and print whether it reads the same backward. Try madam and java.
+
+This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+
+### One last experiment
+
+Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
+
+[← Arrays: storing several values under one name](../07-arrays/README.md) · [Course index](../../README.md) · [Classes, objects and constructors →](../09-classes-objects/README.md)

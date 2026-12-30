@@ -1,0 +1,652 @@
+[
+  {
+    "name": "HelloJava",
+    "files": [
+      "chapters/01-first-java-program/examples/HelloJava.java"
+    ],
+    "main": "HelloJava",
+    "input": "",
+    "expected": "Hello, Java!\nToday I started programming."
+  },
+  {
+    "name": "BillDisplay",
+    "files": [
+      "chapters/01-first-java-program/examples/BillDisplay.java"
+    ],
+    "main": "BillDisplay",
+    "input": "",
+    "expected": "Tea Shop\nTotal: 30"
+  },
+  {
+    "name": "MyIntroduction",
+    "files": [
+      "chapters/01-first-java-program/solutions/MyIntroduction.java"
+    ],
+    "main": "MyIntroduction",
+    "input": "",
+    "expected": "Name: Riya\nGoal: Java Developer"
+  },
+  {
+    "name": "StudentDetails",
+    "files": [
+      "chapters/02-variables-types-input/examples/StudentDetails.java"
+    ],
+    "main": "StudentDetails",
+    "input": "",
+    "expected": "Anu\n20\n82.5\nA\ntrue"
+  },
+  {
+    "name": "OrderQuantity",
+    "files": [
+      "chapters/02-variables-types-input/examples/OrderQuantity.java"
+    ],
+    "main": "OrderQuantity",
+    "input": "3\n",
+    "expected": "Total: 75"
+  },
+  {
+    "name": "StudentInput",
+    "files": [
+      "chapters/02-variables-types-input/solutions/StudentInput.java"
+    ],
+    "main": "StudentInput",
+    "input": "Meera\n19\n",
+    "expected": "Meera is 19 years old."
+  },
+  {
+    "name": "ShoppingBill",
+    "files": [
+      "chapters/03-operators-conversion/examples/ShoppingBill.java"
+    ],
+    "main": "ShoppingBill",
+    "input": "",
+    "expected": "Bill: 320\nFree delivery: true"
+  },
+  {
+    "name": "SplitTheBill",
+    "files": [
+      "chapters/03-operators-conversion/examples/SplitTheBill.java"
+    ],
+    "main": "SplitTheBill",
+    "input": "",
+    "expected": "33\n1\n33.333333333333336\n98"
+  },
+  {
+    "name": "CafeShare",
+    "files": [
+      "chapters/03-operators-conversion/solutions/CafeShare.java"
+    ],
+    "main": "CafeShare",
+    "input": "",
+    "expected": "Bill: 190\nEach pays: 95.0"
+  },
+  {
+    "name": "ExamResult",
+    "files": [
+      "chapters/04-conditions/examples/ExamResult.java"
+    ],
+    "main": "ExamResult",
+    "input": "",
+    "expected": "Good"
+  },
+  {
+    "name": "CafeMenu",
+    "files": [
+      "chapters/04-conditions/examples/CafeMenu.java"
+    ],
+    "main": "CafeMenu",
+    "input": "",
+    "expected": "Coffee"
+  },
+  {
+    "name": "DeliveryCharge",
+    "files": [
+      "chapters/04-conditions/solutions/DeliveryCharge.java"
+    ],
+    "main": "DeliveryCharge",
+    "input": "",
+    "expected": "Delivery charge: 40"
+  },
+  {
+    "name": "WelcomeMessages",
+    "files": [
+      "chapters/05-loops/examples/WelcomeMessages.java"
+    ],
+    "main": "WelcomeMessages",
+    "input": "",
+    "expected": "Welcome student 1\nWelcome student 2\nWelcome student 3"
+  },
+  {
+    "name": "WalletAndMenu",
+    "files": [
+      "chapters/05-loops/examples/WalletAndMenu.java"
+    ],
+    "main": "WalletAndMenu",
+    "input": "",
+    "expected": "Remaining: 20\nRemaining: 10\nRemaining: 0\nMenu shown once\n1\n3"
+  },
+  {
+    "name": "TotalNumbers",
+    "files": [
+      "chapters/05-loops/solutions/TotalNumbers.java"
+    ],
+    "main": "TotalNumbers",
+    "input": "",
+    "expected": "15"
+  },
+  {
+    "name": "CafeBill",
+    "files": [
+      "chapters/06-methods/examples/CafeBill.java"
+    ],
+    "main": "CafeBill",
+    "input": "",
+    "expected": "Total: 100"
+  },
+  {
+    "name": "AreaCalculator",
+    "files": [
+      "chapters/06-methods/examples/AreaCalculator.java"
+    ],
+    "main": "AreaCalculator",
+    "input": "",
+    "expected": "25\n15"
+  },
+  {
+    "name": "EvenCheck",
+    "files": [
+      "chapters/06-methods/solutions/EvenCheck.java"
+    ],
+    "main": "EvenCheck",
+    "input": "",
+    "expected": "true\nfalse"
+  },
+  {
+    "name": "ClassMarks",
+    "files": [
+      "chapters/07-arrays/examples/ClassMarks.java"
+    ],
+    "main": "ClassMarks",
+    "input": "",
+    "expected": "Highest: 90\nAverage: 78.75"
+  },
+  {
+    "name": "ClassroomSeats",
+    "files": [
+      "chapters/07-arrays/examples/ClassroomSeats.java"
+    ],
+    "main": "ClassroomSeats",
+    "input": "",
+    "expected": "1 2 3\n4 5 6"
+  },
+  {
+    "name": "PassCount",
+    "files": [
+      "chapters/07-arrays/solutions/PassCount.java"
+    ],
+    "main": "PassCount",
+    "input": "",
+    "expected": "Passed: 3"
+  },
+  {
+    "name": "StudentId",
+    "files": [
+      "chapters/08-strings/examples/StudentId.java"
+    ],
+    "main": "StudentId",
+    "input": "",
+    "expected": "Anu\n3\nAn\ntrue\nA"
+  },
+  {
+    "name": "AttendanceMessage",
+    "files": [
+      "chapters/08-strings/examples/AttendanceMessage.java"
+    ],
+    "main": "AttendanceMessage",
+    "input": "",
+    "expected": "Present: Anu, Ravi, Meera"
+  },
+  {
+    "name": "LetterCount",
+    "files": [
+      "chapters/08-strings/solutions/LetterCount.java"
+    ],
+    "main": "LetterCount",
+    "input": "",
+    "expected": "2"
+  },
+  {
+    "name": "StudentDemo",
+    "files": [
+      "chapters/09-classes-objects/examples/StudentDemo.java"
+    ],
+    "main": "StudentDemo",
+    "input": "",
+    "expected": "101: Anu\n102: Ravi"
+  },
+  {
+    "name": "BankAccountReference",
+    "files": [
+      "chapters/09-classes-objects/examples/BankAccountReference.java"
+    ],
+    "main": "BankAccountReference",
+    "input": "",
+    "expected": "150"
+  },
+  {
+    "name": "BookDemo",
+    "files": [
+      "chapters/09-classes-objects/solutions/BookDemo.java"
+    ],
+    "main": "BookDemo",
+    "input": "",
+    "expected": "Java Basics: 250"
+  },
+  {
+    "name": "AdmissionCounter",
+    "files": [
+      "chapters/10-static-encapsulation/examples/AdmissionCounter.java"
+    ],
+    "main": "AdmissionCounter",
+    "input": "",
+    "expected": "Anu\nRavi\nAdmissions: 2"
+  },
+  {
+    "name": "WalletDemo",
+    "files": [
+      "chapters/10-static-encapsulation/examples/WalletDemo.java"
+    ],
+    "main": "WalletDemo",
+    "input": "",
+    "expected": "false\ntrue\n120"
+  },
+  {
+    "name": "ProductDemo",
+    "files": [
+      "chapters/10-static-encapsulation/solutions/ProductDemo.java"
+    ],
+    "main": "ProductDemo",
+    "input": "",
+    "expected": "100"
+  },
+  {
+    "name": "VehicleDemo",
+    "files": [
+      "chapters/11-inheritance/examples/VehicleDemo.java"
+    ],
+    "main": "VehicleDemo",
+    "input": "",
+    "expected": "Tata started\nBoot opened"
+  },
+  {
+    "name": "ConstructionOrder",
+    "files": [
+      "chapters/11-inheritance/examples/ConstructionOrder.java"
+    ],
+    "main": "ConstructionOrder",
+    "input": "",
+    "expected": "Person constructor\nStudent constructor"
+  },
+  {
+    "name": "EmployeeDemo",
+    "files": [
+      "chapters/11-inheritance/solutions/EmployeeDemo.java"
+    ],
+    "main": "EmployeeDemo",
+    "input": "",
+    "expected": "Name: Nila\nWorking"
+  },
+  {
+    "name": "NotificationDemo",
+    "files": [
+      "chapters/12-polymorphism/examples/NotificationDemo.java"
+    ],
+    "main": "NotificationDemo",
+    "input": "",
+    "expected": "Sending email\nSending SMS"
+  },
+  {
+    "name": "ProductDescription",
+    "files": [
+      "chapters/12-polymorphism/examples/ProductDescription.java"
+    ],
+    "main": "ProductDescription",
+    "input": "",
+    "expected": "Notebook costs 50"
+  },
+  {
+    "name": "PaymentDemo",
+    "files": [
+      "chapters/12-polymorphism/solutions/PaymentDemo.java"
+    ],
+    "main": "PaymentDemo",
+    "input": "",
+    "expected": "Cash paid\nCard paid"
+  },
+  {
+    "name": "ShapeDemo",
+    "files": [
+      "chapters/13-abstraction-interfaces/examples/ShapeDemo.java"
+    ],
+    "main": "ShapeDemo",
+    "input": "",
+    "expected": "Area: 16"
+  },
+  {
+    "name": "DeliveryDemo",
+    "files": [
+      "chapters/13-abstraction-interfaces/examples/DeliveryDemo.java"
+    ],
+    "main": "DeliveryDemo",
+    "input": "",
+    "expected": "Deliver food\nDeliver book"
+  },
+  {
+    "name": "PrintReceipt",
+    "files": [
+      "chapters/13-abstraction-interfaces/solutions/PrintReceipt.java"
+    ],
+    "main": "PrintReceipt",
+    "input": "",
+    "expected": "Receipt printed"
+  },
+  {
+    "name": "PackageDemo",
+    "files": [
+      "chapters/14-packages-access/examples/PackageDemo.java",
+      "chapters/14-packages-access/examples/training/Course.java"
+    ],
+    "main": "PackageDemo",
+    "input": "",
+    "expected": "Course: Core Java"
+  },
+  {
+    "name": "AccessDemo",
+    "files": [
+      "chapters/14-packages-access/examples/AccessDemo.java"
+    ],
+    "main": "AccessDemo",
+    "input": "",
+    "expected": "Training\ninternal"
+  },
+  {
+    "name": "GreetingDemo",
+    "files": [
+      "chapters/14-packages-access/solutions/GreetingDemo.java",
+      "chapters/14-packages-access/solutions/college/Greeting.java"
+    ],
+    "main": "GreetingDemo",
+    "input": "",
+    "expected": "Hello, student!"
+  },
+  {
+    "name": "SafeDivision",
+    "files": [
+      "chapters/15-exceptions/examples/SafeDivision.java"
+    ],
+    "main": "SafeDivision",
+    "input": "",
+    "expected": "People must be greater than zero.\nCalculation finished."
+  },
+  {
+    "name": "AgeValidation",
+    "files": [
+      "chapters/15-exceptions/examples/AgeValidation.java"
+    ],
+    "main": "AgeValidation",
+    "input": "",
+    "expected": "Minimum age is 18\nRegistered"
+  },
+  {
+    "name": "NumberInput",
+    "files": [
+      "chapters/15-exceptions/solutions/NumberInput.java"
+    ],
+    "main": "NumberInput",
+    "input": "",
+    "expected": "Invalid number"
+  },
+  {
+    "name": "AttendanceFile",
+    "files": [
+      "chapters/16-file-handling/examples/AttendanceFile.java"
+    ],
+    "main": "AttendanceFile",
+    "input": "",
+    "expected": "Anu\nRavi"
+  },
+  {
+    "name": "ReadLines",
+    "files": [
+      "chapters/16-file-handling/examples/ReadLines.java"
+    ],
+    "main": "ReadLines",
+    "input": "",
+    "expected": "Student: Anu\nStudent: Ravi"
+  },
+  {
+    "name": "GroceryCount",
+    "files": [
+      "chapters/16-file-handling/solutions/GroceryCount.java"
+    ],
+    "main": "GroceryCount",
+    "input": "",
+    "expected": "Items: 3"
+  },
+  {
+    "name": "BackgroundTask",
+    "files": [
+      "chapters/17-threads/examples/BackgroundTask.java"
+    ],
+    "main": "BackgroundTask",
+    "input": "",
+    "expected": "Download completed\nMain continues"
+  },
+  {
+    "name": "SharedCounter",
+    "files": [
+      "chapters/17-threads/examples/SharedCounter.java"
+    ],
+    "main": "SharedCounter",
+    "input": "",
+    "expected": "2000"
+  },
+  {
+    "name": "ReportTask",
+    "files": [
+      "chapters/17-threads/solutions/ReportTask.java"
+    ],
+    "main": "ReportTask",
+    "input": "",
+    "expected": "Report generated\nReport sent"
+  },
+  {
+    "name": "WrapperDemo",
+    "files": [
+      "chapters/18-wrappers-generics/examples/WrapperDemo.java"
+    ],
+    "main": "WrapperDemo",
+    "input": "",
+    "expected": "85\n127"
+  },
+  {
+    "name": "StorageBox",
+    "files": [
+      "chapters/18-wrappers-generics/examples/StorageBox.java"
+    ],
+    "main": "StorageBox",
+    "input": "",
+    "expected": "Anu\n90"
+  },
+  {
+    "name": "GenericDisplay",
+    "files": [
+      "chapters/18-wrappers-generics/solutions/GenericDisplay.java"
+    ],
+    "main": "GenericDisplay",
+    "input": "",
+    "expected": "Anu\n88"
+  },
+  {
+    "name": "AttendanceList",
+    "files": [
+      "chapters/19-collections-lists/examples/AttendanceList.java"
+    ],
+    "main": "AttendanceList",
+    "input": "",
+    "expected": "[Ananya, Priya, Meera]\nFirst: Ananya\nCount: 3"
+  },
+  {
+    "name": "TravelRoute",
+    "files": [
+      "chapters/19-collections-lists/examples/TravelRoute.java"
+    ],
+    "main": "TravelRoute",
+    "input": "",
+    "expected": "Home\nBus stop\nCollege\ntrue"
+  },
+  {
+    "name": "ScoreList",
+    "files": [
+      "chapters/19-collections-lists/solutions/ScoreList.java"
+    ],
+    "main": "ScoreList",
+    "input": "",
+    "expected": "[60, 90, 75]"
+  },
+  {
+    "name": "UniqueRegistration",
+    "files": [
+      "chapters/20-sets/examples/UniqueRegistration.java"
+    ],
+    "main": "UniqueRegistration",
+    "input": "",
+    "expected": "true\ntrue\nfalse\n[S101, S102]\nCount: 2"
+  },
+  {
+    "name": "UniqueSortedMarks",
+    "files": [
+      "chapters/20-sets/examples/UniqueSortedMarks.java"
+    ],
+    "main": "UniqueSortedMarks",
+    "input": "",
+    "expected": "true\n2\n[60, 70, 80]"
+  },
+  {
+    "name": "UniqueFruits",
+    "files": [
+      "chapters/20-sets/solutions/UniqueFruits.java"
+    ],
+    "main": "UniqueFruits",
+    "input": "",
+    "expected": "[apple, banana, mango]"
+  },
+  {
+    "name": "TicketCounter",
+    "files": [
+      "chapters/21-queues-deques/examples/TicketCounter.java"
+    ],
+    "main": "TicketCounter",
+    "input": "",
+    "expected": "Next: Anu\nServed: Anu\nNext: Ravi"
+  },
+  {
+    "name": "UndoAndPriority",
+    "files": [
+      "chapters/21-queues-deques/examples/UndoAndPriority.java"
+    ],
+    "main": "UndoAndPriority",
+    "input": "",
+    "expected": "Undo: Type address\n1\n2\n3"
+  },
+  {
+    "name": "PrintQueue",
+    "files": [
+      "chapters/21-queues-deques/solutions/PrintQueue.java"
+    ],
+    "main": "PrintQueue",
+    "input": "",
+    "expected": "Printing Report\nPrinting Resume\nPrinting Invoice"
+  },
+  {
+    "name": "RollNumberDirectory",
+    "files": [
+      "chapters/22-maps/examples/RollNumberDirectory.java"
+    ],
+    "main": "RollNumberDirectory",
+    "input": "",
+    "expected": "Anu\nRavindra\nfalse\n2"
+  },
+  {
+    "name": "WordFrequency",
+    "files": [
+      "chapters/22-maps/examples/WordFrequency.java"
+    ],
+    "main": "WordFrequency",
+    "input": "",
+    "expected": "java: 2\npython: 1\nsql: 1"
+  },
+  {
+    "name": "ProductPrices",
+    "files": [
+      "chapters/22-maps/solutions/ProductPrices.java"
+    ],
+    "main": "ProductPrices",
+    "input": "",
+    "expected": "Coffee: 40\nMilk: 30\nTea: 20"
+  },
+  {
+    "name": "RemoveWithdrawn",
+    "files": [
+      "chapters/23-iterate-and-sort/examples/RemoveWithdrawn.java"
+    ],
+    "main": "RemoveWithdrawn",
+    "input": "",
+    "expected": "[Anu, Meera]"
+  },
+  {
+    "name": "SortCandidates",
+    "files": [
+      "chapters/23-iterate-and-sort/examples/SortCandidates.java"
+    ],
+    "main": "SortCandidates",
+    "input": "",
+    "expected": "[Anu: 85, Ravi: 90]\n[Ravi: 90, Anu: 85]"
+  },
+  {
+    "name": "DescendingScores",
+    "files": [
+      "chapters/23-iterate-and-sort/solutions/DescendingScores.java"
+    ],
+    "main": "DescendingScores",
+    "input": "",
+    "expected": "[90, 78, 60, 45]"
+  },
+  {
+    "name": "StudentRegistry",
+    "files": [
+      "chapters/24-mini-project/examples/StudentRegistry.java"
+    ],
+    "main": "StudentRegistry",
+    "input": "",
+    "expected": "Find: 102 - Ravi - 92\nRegistered again: false\nPresent: 2\n102 - Ravi - 92\n103 - Meera - 85\n101 - Anu - 78"
+  },
+  {
+    "name": "CanteenFrequency",
+    "files": [
+      "chapters/24-mini-project/examples/CanteenFrequency.java"
+    ],
+    "main": "CanteenFrequency",
+    "input": "",
+    "expected": "Tea x 2\nCoffee x 1\nJuice x 1"
+  },
+  {
+    "name": "LibraryIssueQueue",
+    "files": [
+      "chapters/24-mini-project/solutions/LibraryIssueQueue.java"
+    ],
+    "main": "LibraryIssueQueue",
+    "input": "",
+    "expected": "Issued: Java\nIssued: DSA\nIssued: Java\nDistinct titles: 2"
+  }
+]
