@@ -4,7 +4,7 @@ You do not need any programming experience to begin this repository. Set up the 
 
 ## 1. What you need
 
-- A Java Development Kit (JDK), preferably JDK 17 or 21. A runtime alone may be missing development tools.
+- A Java Development Kit (JDK), preferably JDK 17, 21 or 25 (current long-term support releases). A runtime alone may be missing development tools.
 - A text editor or an IDE.
 - A terminal or command prompt.
 

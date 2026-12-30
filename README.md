@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="assets/banner.svg" alt="Core Java From Scratch banner" width="900">
 
 # Core Java From Scratch
 
@@ -93,7 +94,7 @@ Store, search, process, order and combine data using the Java Collections Framew
 
 ## Run the code
 
-Use a JDK, preferably a currently supported long-term release such as JDK 17 or 21. The source examples use Java 8-compatible language and library features.
+Use a JDK, preferably JDK 17, 21 or 25 (current long-term support releases). The source examples use Java 8-compatible language and library features.
 
 Compile and run from the first chapter's directory:
 

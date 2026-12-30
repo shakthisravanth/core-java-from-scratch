@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f89820"/>
+      <stop offset="100%" stop-color="#5382a1"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 48px 'Segoe UI', Arial, sans-serif; fill: url(#g); opacity: 0; animation: rise 1.2s ease forwards; }
+      .sub   { font: 400 22px 'Segoe UI', Arial, sans-serif; fill: #8b949e; opacity: 0; animation: rise 1.2s ease 0.6s forwards; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    </style>
+  </defs>
+  <rect width="900" height="200" rx="16" fill="#0d1117"/>
+  <text x="450" y="95" text-anchor="middle" class="title">Core Java From Scratch</text>
+  <text x="450" y="140" text-anchor="middle" class="sub">Understand first. Write code next. Practise until it feels natural.</text>
+</svg>

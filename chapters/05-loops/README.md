@@ -73,6 +73,8 @@ Initialise i once, check the condition before every iteration and increment afte
 #### WalletAndMenu.java
 
 ```java
+import java.util.Scanner;
+
 public class WalletAndMenu {
     public static void main(String[] args) {
         int balance = 30;
@@ -80,10 +82,18 @@ public class WalletAndMenu {
             balance -= 10;
             System.out.println("Remaining: " + balance);
         }
-        int choice = 0;
+        Scanner sc = new Scanner(System.in);
+        int choice;
         do {
-            System.out.println("Menu shown once");
+            System.out.println("Menu shown");
+            System.out.println("Enter choice (0 to exit):");
+            if (!sc.hasNextInt()) {
+                System.out.println("Please enter a whole number.");
+                break;
+            }
+            choice = sc.nextInt();
         } while (choice != 0);
+        sc.close();
         for (int n = 1; n <= 5; n++) {
             if (n == 2) continue;
             if (n == 4) break;
@@ -100,18 +110,28 @@ javac -d out examples/WalletAndMenu.java
 java -cp out WalletAndMenu
 ```
 
+**Input:**
+
+```text
+1
+0
+```
+
 **Output:**
 
 ```text
 Remaining: 20
 Remaining: 10
 Remaining: 0
-Menu shown once
+Menu shown
+Enter choice (0 to exit):
+Menu shown
+Enter choice (0 to exit):
 1
 3
 ```
 
-The wallet loop stops when the balance is too small. The menu runs once before checking its false condition. The last loop skips 2 and stops at 4.
+The wallet loop stops when the balance is too small. The menu always runs at least once, reads a choice each time, and repeats while the choice is non-zero. Entering 0 exits the menu; an invalid number also stops it. Here, 1 shows the menu again and 0 exits. The last loop skips 2 and stops at 4.
 
 ## A common mistake
 

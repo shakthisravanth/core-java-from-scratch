@@ -22,7 +22,7 @@ Use int for ordinary whole numbers and double for basic decimal examples. Use lo
 
 ### Reading input
 
-Scanner reads data from System.in. nextInt reads a whole number; nextDouble reads a decimal number; nextLine reads a whole line. Java needs import java.util.Scanner before we use it.
+Scanner reads data from System.in. nextInt reads a whole number; nextDouble reads a decimal number; nextLine reads a whole line. Java needs import java.util.Scanner before we use it. hasNextInt checks whether the next token can be read as an int without consuming it. If it cannot, display a clear message instead of calling nextInt.
 
 A useful way to understand any program is Input → Processing → Output. Start with the first two questions: what values are coming in? What type should each value have?
 
@@ -86,6 +86,12 @@ import java.util.Scanner;
 public class OrderQuantity {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        System.out.print("Enter quantity: ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Please enter a whole number.");
+            sc.close();
+            return;
+        }
         int quantity = sc.nextInt();
         int price = 25;
         System.out.println("Total: " + (quantity * price));
@@ -110,10 +116,10 @@ java -cp out OrderQuantity
 **Output:**
 
 ```text
-Total: 75
+Enter quantity: Total: 75
 ```
 
-The customer supplies quantity. The program multiplies it by a fixed price and displays the bill.
+The prompt tells the customer what to enter. If the next input is not an int, the program displays Please enter a whole number and exits. For valid input, the program multiplies quantity by a fixed price and displays the bill. The output block shows program output only; in an interactive terminal, you will also see your typed input.
 
 ## A common mistake
 

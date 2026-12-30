@@ -42,7 +42,7 @@
     ],
     "main": "OrderQuantity",
     "input": "3\n",
-    "expected": "Total: 75"
+    "expected": "Enter quantity: Total: 75"
   },
   {
     "name": "StudentInput",
@@ -51,7 +51,7 @@
     ],
     "main": "StudentInput",
     "input": "Meera\n19\n",
-    "expected": "Meera is 19 years old."
+    "expected": "Enter name: Enter age: Meera is 19 years old."
   },
   {
     "name": "ShoppingBill",
@@ -122,8 +122,8 @@
       "chapters/05-loops/examples/WalletAndMenu.java"
     ],
     "main": "WalletAndMenu",
-    "input": "",
-    "expected": "Remaining: 20\nRemaining: 10\nRemaining: 0\nMenu shown once\n1\n3"
+    "input": "1\n0\n",
+    "expected": "Remaining: 20\nRemaining: 10\nRemaining: 0\nMenu shown\nEnter choice (0 to exit):\nMenu shown\nEnter choice (0 to exit):\n1\n3"
   },
   {
     "name": "TotalNumbers",
