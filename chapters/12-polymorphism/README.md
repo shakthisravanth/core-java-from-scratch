@@ -6,6 +6,12 @@
 
 Different notification types send messages in different ways. An email notification and an SMS notification both send, but the actual work is different. One common reference type can represent either kind of notification.
 
+<!-- course-visual:start -->
+![An overridden instance method is selected using the runtime object's type.](../../assets/diagrams/12-polymorphism.svg)
+
+**Follow the visual:** An overridden instance method is selected using the runtime object's type.
+<!-- course-visual:end -->
+
 ### Same operation, different implementation
 
 **Method overloading:** same method name, different parameter lists; the compiler resolves a matching overload.

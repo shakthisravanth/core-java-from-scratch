@@ -6,6 +6,12 @@
 
 A college keeps student files, staff files and accounts files in separate sections. Large Java applications organise related classes in packages in much the same way. Packages help avoid naming conflicts and control accessibility.
 
+<!-- course-visual:start -->
+![Packages organize types; access modifiers control which members may be reached.](../../assets/diagrams/14-packages-access.svg)
+
+**Follow the visual:** Packages organize types; access modifiers control which members may be reached.
+<!-- course-visual:end -->
+
 ### Organising source files
 
 A package statement names a class's package. Keep the directory hierarchy aligned with that name. An import lets you refer to another accessible type using its simple name, instead of its fully qualified name.

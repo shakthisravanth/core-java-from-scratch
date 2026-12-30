@@ -1,16 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200">
-  <defs>
-    <linearGradient id="g" x1="0" x2="1">
-      <stop offset="0%" stop-color="#f89820"/>
-      <stop offset="100%" stop-color="#5382a1"/>
-    </linearGradient>
-    <style>
-      .title { font: 700 48px 'Segoe UI', Arial, sans-serif; fill: url(#g); opacity: 0; animation: rise 1.2s ease forwards; }
-      .sub   { font: 400 22px 'Segoe UI', Arial, sans-serif; fill: #8b949e; opacity: 0; animation: rise 1.2s ease 0.6s forwards; }
-      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    </style>
-  </defs>
-  <rect width="900" height="200" rx="16" fill="#0d1117"/>
-  <text x="450" y="95" text-anchor="middle" class="title">Core Java From Scratch</text>
-  <text x="450" y="140" text-anchor="middle" class="sub">Understand first. Write code next. Practise until it feels natural.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="185" viewBox="0 0 960 185" role="img" aria-labelledby="banner-title banner-desc">
+<title id="banner-title">Core Java From Scratch</title>
+<desc id="banner-desc">Understand first. Write code next. Practise until it feels natural.</desc>
+<defs><linearGradient id="hero" x1="0" x2="1"><stop offset="0%" stop-color="#F89820"/><stop offset="100%" stop-color="#91C7FF"/></linearGradient>
+<style>@keyframes slide {0%{transform:translateX(0)} 50%{transform:translateX(120px)} 100%{transform:translateX(0)}} .glide{animation:slide 5s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.glide{animation:none}}</style></defs>
+<rect x="1" y="1" width="958" height="183" rx="18" fill="#0B1424" stroke="#344960" stroke-width="1"/>
+<path d="M42 30 H165 M42 30 V72 M918 155 H795 M918 155 V113" stroke="#344960" stroke-width="1.5" fill="none"/>
+<text x="480" y="77" fill="url(#hero)" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="46" font-weight="800" text-anchor="middle">Core Java From Scratch</text>
+<text x="480" y="113" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Understand first. Write code next. Practise until it feels natural.</text>
+<rect x="360" y="145" width="240" height="4" rx="2" fill="#344960" stroke="none" stroke-width="1"/>
+<g class="glide"><rect x="360" y="145" width="120" height="4" rx="2" fill="url(#hero)"/></g>
 </svg>

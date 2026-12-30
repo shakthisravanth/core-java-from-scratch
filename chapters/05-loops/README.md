@@ -6,6 +6,12 @@
 
 Suppose you have to send a welcome message to five students. You could write the same print statement five times. But what if there are 6500 students? A loop lets one piece of code run repeatedly.
 
+<!-- course-visual:start -->
+![Check → execute → update repeats. The check happens before each for-loop iteration.](../../assets/diagrams/05-loops.svg)
+
+**Follow the visual:** Check → execute → update repeats. The check happens before each for-loop iteration.
+<!-- course-visual:end -->
+
 ### Choose the loop that matches the job
 
 - Use for when the number of repetitions is known.

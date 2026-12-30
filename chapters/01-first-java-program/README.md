@@ -6,6 +6,12 @@
 
 Imagine giving instructions to a friend: open the shop, greet the customer, and display the price. A program is a set of instructions for a computer. We are going to start by asking Java to display one message. Nothing more.
 
+<!-- course-visual:start -->
+![The source file goes through the compiler before the JVM executes its bytecode.](../../assets/diagrams/01-first-java-program.svg)
+
+**Follow the visual:** The source file goes through the compiler before the JVM executes its bytecode.
+<!-- course-visual:end -->
+
 ### From an instruction to a running program
 
 - **JDK (Java Development Kit):** tools for writing, compiling and running Java. Install a JDK, not only a runtime.

@@ -6,6 +6,12 @@
 
 An attendance system does not know how many students will arrive today. If you used an array of size 20, the twenty-first student would be a problem. A collection can manage a changing group of values.
 
+<!-- course-visual:start -->
+![A List supports positional access, insertions, replacements, removals and duplicates.](../../assets/diagrams/19-collections-lists.svg)
+
+**Follow the visual:** A List supports positional access, insertions, replacements, removals and duplicates.
+<!-- course-visual:end -->
+
 ### Understand the family first
 
 The Java Collections Framework provides interfaces and implementations for managing groups of objects. A collection is not just one class.

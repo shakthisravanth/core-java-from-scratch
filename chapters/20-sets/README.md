@@ -6,6 +6,12 @@
 
 At a workshop, a student may submit the attendance form twice. We want to count each registration ID once. A Set is ideal when the requirement is uniqueness rather than storing duplicate entries.
 
+<!-- course-visual:start -->
+![Duplicate additions do not increase Set size. Choose LinkedHashSet when insertion order matters.](../../assets/diagrams/20-sets.svg)
+
+**Follow the visual:** Duplicate additions do not increase Set size. Choose LinkedHashSet when insertion order matters.
+<!-- course-visual:end -->
+
 ### Set implementations
 
 | Implementation | Main property |

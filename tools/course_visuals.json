@@ -1,0 +1,1485 @@
+{
+  "theme": {
+    "background": "#0B1424",
+    "panel": "#111E32",
+    "border": "#344960",
+    "text": "#F0F5FC",
+    "muted": "#B9C9DA",
+    "blue": "#91C7FF",
+    "teal": "#62E4DD",
+    "amber": "#FFBF72",
+    "violet": "#C6B5FF",
+    "green": "#92E6AE",
+    "step_seconds": 3.0,
+    "trace_panel": "#192A41",
+    "banner_start": "#F89820",
+    "banner_end": "#91C7FF"
+  },
+  "banner": {
+    "title": "Core Java From Scratch",
+    "subtitle": "Understand first. Write code next. Practise until it feels natural."
+  },
+  "scenes": [
+    {
+      "chapter": "01-first-java-program",
+      "title": "From a Java file to a running program",
+      "subtitle": "Follow the same journey every time you write, compile and run.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "source",
+          "label": "SOURCE",
+          "value": "HelloJava.java",
+          "note": "Write instructions",
+          "tone": "amber"
+        },
+        {
+          "id": "compiler",
+          "label": "COMPILE",
+          "value": "javac",
+          "note": "Check syntax",
+          "tone": "blue"
+        },
+        {
+          "id": "bytecode",
+          "label": "BYTECODE",
+          "value": "HelloJava.class",
+          "note": "Portable instructions",
+          "tone": "violet"
+        },
+        {
+          "id": "jvm",
+          "label": "RUN",
+          "value": "JVM",
+          "note": "Hello, Java!",
+          "tone": "teal"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "source"
+          ],
+          "message": "Write readable Java source code."
+        },
+        {
+          "active": [
+            "compiler"
+          ],
+          "message": "The compiler checks the source and generates bytecode."
+        },
+        {
+          "active": [
+            "bytecode"
+          ],
+          "message": "The .class file contains bytecode, not native machine code."
+        },
+        {
+          "active": [
+            "jvm"
+          ],
+          "message": "The JVM runs the compiled class and displays the output."
+        }
+      ],
+      "caption": "The source file goes through the compiler before the JVM executes its bytecode."
+    },
+    {
+      "chapter": "02-variables-types-input",
+      "title": "Different values need different types",
+      "subtitle": "Each named variable stores a value that matches its Java type.",
+      "layout": "grid",
+      "nodes": [
+        {
+          "id": "name",
+          "label": "String name",
+          "value": "\"Anu\"",
+          "note": "Text",
+          "tone": "blue"
+        },
+        {
+          "id": "age",
+          "label": "int age",
+          "value": "20",
+          "note": "Whole number",
+          "tone": "teal"
+        },
+        {
+          "id": "grade",
+          "label": "char grade",
+          "value": "'A'",
+          "note": "Single code unit",
+          "tone": "amber"
+        },
+        {
+          "id": "enrolled",
+          "label": "boolean enrolled",
+          "value": "true",
+          "note": "Yes / no",
+          "tone": "violet"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "name"
+          ],
+          "message": "A String variable refers to the text Anu."
+        },
+        {
+          "active": [
+            "age"
+          ],
+          "message": "An int stores a whole-number value."
+        },
+        {
+          "active": [
+            "grade"
+          ],
+          "message": "A char literal uses single quotes."
+        },
+        {
+          "active": [
+            "enrolled"
+          ],
+          "message": "A boolean stores true or false."
+        }
+      ],
+      "caption": "A variable has a name, a declared type and a value. Different types support different operations."
+    },
+    {
+      "chapter": "03-operators-conversion",
+      "title": "Trace a shopping bill",
+      "subtitle": "Quantity = 3, unit price = 120, discount = 40.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "multiply",
+          "label": "MULTIPLY",
+          "value": "120 × 3 = 360",
+          "note": "Calculate subtotal",
+          "tone": "blue"
+        },
+        {
+          "id": "subtract",
+          "label": "SUBTRACT",
+          "value": "360 − 40 = 320",
+          "note": "Apply discount",
+          "tone": "amber"
+        },
+        {
+          "id": "compare",
+          "label": "COMPARE",
+          "value": "320 >= 300",
+          "note": "Free delivery rule",
+          "tone": "violet"
+        },
+        {
+          "id": "result",
+          "label": "RESULT",
+          "value": "true",
+          "note": "Free delivery",
+          "tone": "teal"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "multiply"
+          ],
+          "message": "First calculate the cost of all three items."
+        },
+        {
+          "active": [
+            "subtract"
+          ],
+          "message": "Subtract the discount from the subtotal."
+        },
+        {
+          "active": [
+            "compare"
+          ],
+          "message": "Compare the final bill with the delivery threshold."
+        },
+        {
+          "active": [
+            "result"
+          ],
+          "message": "The comparison produces a boolean value."
+        }
+      ],
+      "caption": "Arithmetic produces a bill amount; a comparison turns that amount into a decision."
+    },
+    {
+      "chapter": "04-conditions",
+      "title": "Follow the decision path",
+      "subtitle": "marks = 72  •  an if / else if chain checks conditions in order.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "marks",
+          "label": "INPUT",
+          "value": "marks = 72",
+          "note": "Start here",
+          "tone": "blue"
+        },
+        {
+          "id": "first",
+          "label": "FIRST IF",
+          "value": "72 >= 90",
+          "note": "false",
+          "tone": "amber"
+        },
+        {
+          "id": "second",
+          "label": "ELSE IF",
+          "value": "72 >= 60",
+          "note": "true",
+          "tone": "teal"
+        },
+        {
+          "id": "print",
+          "label": "OUTPUT",
+          "value": "\"Good\"",
+          "note": "Stop checking branches",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "marks"
+          ],
+          "message": "Start with the current marks."
+        },
+        {
+          "active": [
+            "first"
+          ],
+          "message": "72 is below 90, so the first branch is skipped."
+        },
+        {
+          "active": [
+            "second"
+          ],
+          "message": "72 is at least 60, so this branch is selected."
+        },
+        {
+          "active": [
+            "print"
+          ],
+          "message": "Print Good. Later else-if branches are not checked."
+        }
+      ],
+      "caption": "Only the first matching branch in an if / else-if chain runs."
+    },
+    {
+      "chapter": "05-loops",
+      "title": "Dry-run a for loop",
+      "subtitle": "for (int i = 1; i <= 3; i++) runs the body only while the condition is true.",
+      "layout": "array",
+      "nodes": [
+        {
+          "id": "one",
+          "label": "i = 1",
+          "value": "true",
+          "note": "Print 1",
+          "tone": "teal"
+        },
+        {
+          "id": "two",
+          "label": "i = 2",
+          "value": "true",
+          "note": "Print 2",
+          "tone": "teal"
+        },
+        {
+          "id": "three",
+          "label": "i = 3",
+          "value": "true",
+          "note": "Print 3",
+          "tone": "teal"
+        },
+        {
+          "id": "four",
+          "label": "i = 4",
+          "value": "false",
+          "note": "Exit loop",
+          "tone": "amber"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "one"
+          ],
+          "message": "Initialise i to 1; condition is true, so print 1."
+        },
+        {
+          "active": [
+            "two"
+          ],
+          "message": "After the update, i is 2; print 2."
+        },
+        {
+          "active": [
+            "three"
+          ],
+          "message": "After the next update, i is 3; print 3."
+        },
+        {
+          "active": [
+            "four"
+          ],
+          "message": "i becomes 4. The condition is false; the loop ends."
+        }
+      ],
+      "caption": "Check → execute → update repeats. The check happens before each for-loop iteration."
+    },
+    {
+      "chapter": "06-methods",
+      "title": "A method call is a round trip",
+      "subtitle": "The CafeBill example passes values into a method and returns a result.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "call",
+          "label": "CALL",
+          "value": "calculateTotal(25, 4)",
+          "note": "Arguments",
+          "tone": "blue"
+        },
+        {
+          "id": "work",
+          "label": "CALCULATE",
+          "value": "25 × 4",
+          "note": "Parameters at work",
+          "tone": "violet"
+        },
+        {
+          "id": "return",
+          "label": "RETURN",
+          "value": "100",
+          "note": "Return value",
+          "tone": "teal"
+        },
+        {
+          "id": "display",
+          "label": "CALLER",
+          "value": "Total: 100",
+          "note": "main calls printBill",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "call"
+          ],
+          "message": "main passes 25 and 4 as arguments."
+        },
+        {
+          "active": [
+            "work"
+          ],
+          "message": "The method multiplies price by quantity."
+        },
+        {
+          "active": [
+            "return"
+          ],
+          "message": "return sends 100 back to the caller."
+        },
+        {
+          "active": [
+            "display"
+          ],
+          "message": "main uses the result to display the bill."
+        }
+      ],
+      "caption": "Arguments travel into a method; return sends the computed answer back."
+    },
+    {
+      "chapter": "07-arrays",
+      "title": "Find the highest mark by scanning",
+      "subtitle": "An array has fixed, zero-based positions. The maximum changes only when a larger value appears.",
+      "layout": "array",
+      "nodes": [
+        {
+          "id": "i0",
+          "label": "INDEX 0",
+          "value": "78",
+          "note": "max so far: 78",
+          "tone": "blue"
+        },
+        {
+          "id": "i1",
+          "label": "INDEX 1",
+          "value": "90",
+          "note": "max so far: 90",
+          "tone": "teal"
+        },
+        {
+          "id": "i2",
+          "label": "INDEX 2",
+          "value": "65",
+          "note": "max so far: 90",
+          "tone": "blue"
+        },
+        {
+          "id": "i3",
+          "label": "INDEX 3",
+          "value": "82",
+          "note": "max so far: 90",
+          "tone": "blue"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "i0"
+          ],
+          "message": "Start with the first actual array value: max = 78."
+        },
+        {
+          "active": [
+            "i1"
+          ],
+          "message": "90 > 78, so update max to 90."
+        },
+        {
+          "active": [
+            "i2"
+          ],
+          "message": "65 is smaller. Keep max unchanged."
+        },
+        {
+          "active": [
+            "i3"
+          ],
+          "message": "82 is smaller. At the end, max is 90."
+        }
+      ],
+      "caption": "Trace each index and the running maximum. Indices start at zero."
+    },
+    {
+      "chapter": "08-strings",
+      "title": "Build a message one piece at a time",
+      "subtitle": "StringBuilder.append updates the same builder instead of replacing the entire message.",
+      "layout": "rows",
+      "nodes": [
+        {
+          "id": "first",
+          "label": "START",
+          "value": "Present:",
+          "note": "Initial text",
+          "tone": "blue"
+        },
+        {
+          "id": "anu",
+          "label": "APPEND Anu",
+          "value": "Present: Anu",
+          "note": "First student",
+          "tone": "teal"
+        },
+        {
+          "id": "ravi",
+          "label": "APPEND Ravi",
+          "value": "Present: Anu, Ravi",
+          "note": "Add a separator",
+          "tone": "teal"
+        },
+        {
+          "id": "meera",
+          "label": "APPEND Meera",
+          "value": "Present: Anu, Ravi, Meera",
+          "note": "Final message",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "first"
+          ],
+          "message": "Create a builder with the initial message."
+        },
+        {
+          "active": [
+            "anu"
+          ],
+          "message": "Append the first student without a comma."
+        },
+        {
+          "active": [
+            "ravi"
+          ],
+          "message": "Append a comma, space and the next student."
+        },
+        {
+          "active": [
+            "meera"
+          ],
+          "message": "Append the final name, then use toString()."
+        }
+      ],
+      "caption": "Each append changes the builder. A String itself is immutable."
+    },
+    {
+      "chapter": "09-classes-objects",
+      "title": "One class, two separate objects",
+      "subtitle": "The Student class describes the fields; new creates instances with their own values.",
+      "layout": "split",
+      "nodes": [
+        {
+          "id": "class",
+          "label": "CLASS",
+          "value": "Student",
+          "note": "fields: name, rollNo",
+          "tone": "blue"
+        },
+        {
+          "id": "s1",
+          "label": "REFERENCE s1",
+          "value": "Anu • 101",
+          "note": "Student object A",
+          "tone": "teal"
+        },
+        {
+          "id": "s2",
+          "label": "REFERENCE s2",
+          "value": "Ravi • 102",
+          "note": "Student object B",
+          "tone": "violet"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "class"
+          ],
+          "message": "Define the shared Student structure and constructor."
+        },
+        {
+          "active": [
+            "class",
+            "s1"
+          ],
+          "message": "new Student creates the first object, referenced by s1."
+        },
+        {
+          "active": [
+            "class",
+            "s2"
+          ],
+          "message": "Another new Student creates a separate object, referenced by s2."
+        }
+      ],
+      "caption": "Both objects share the class definition, but each stores its own state."
+    },
+    {
+      "chapter": "10-static-encapsulation",
+      "title": "One shared counter, separate student names",
+      "subtitle": "Each Admission object has a name; the static count belongs to the class.",
+      "layout": "hub",
+      "nodes": [
+        {
+          "id": "count",
+          "label": "CLASS MEMBER",
+          "value": "static count",
+          "note": "Shared value: 0 → 1 → 2",
+          "tone": "amber"
+        },
+        {
+          "id": "anu",
+          "label": "OBJECT A",
+          "value": "studentName: Anu",
+          "note": "Instance field",
+          "tone": "blue"
+        },
+        {
+          "id": "ravi",
+          "label": "OBJECT B",
+          "value": "studentName: Ravi",
+          "note": "Instance field",
+          "tone": "teal"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "count",
+            "anu"
+          ],
+          "message": "Creating Anu increments the shared count to 1."
+        },
+        {
+          "active": [
+            "count",
+            "ravi"
+          ],
+          "message": "Creating Ravi increments the same count to 2."
+        },
+        {
+          "active": [
+            "anu",
+            "ravi"
+          ],
+          "message": "Each object keeps its own name; the count stays shared."
+        }
+      ],
+      "caption": "Use static for genuinely shared class state, not for every field. Protect object state with encapsulation."
+    },
+    {
+      "chapter": "11-inheritance",
+      "title": "Reuse behavior through inheritance",
+      "subtitle": "Car extends Vehicle and adds its own behavior.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "parent",
+          "label": "SUPERCLASS",
+          "value": "Vehicle",
+          "note": "brand + start()",
+          "tone": "blue"
+        },
+        {
+          "id": "child",
+          "label": "SUBCLASS",
+          "value": "Car",
+          "note": "super(brand)",
+          "tone": "violet"
+        },
+        {
+          "id": "reuse",
+          "label": "INHERITED",
+          "value": "start()",
+          "note": "Vehicle behavior",
+          "tone": "teal"
+        },
+        {
+          "id": "extra",
+          "label": "ADDITIONAL",
+          "value": "openBoot()",
+          "note": "Car behavior",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "parent"
+          ],
+          "message": "Vehicle defines shared state and behavior."
+        },
+        {
+          "active": [
+            "child"
+          ],
+          "message": "Car calls the Vehicle constructor through super."
+        },
+        {
+          "active": [
+            "reuse"
+          ],
+          "message": "The Car object can call the inherited start method."
+        },
+        {
+          "active": [
+            "extra"
+          ],
+          "message": "The Car object can also use its own openBoot method."
+        }
+      ],
+      "caption": "Inheritance expresses an is-a relationship and reuses accessible behavior."
+    },
+    {
+      "chapter": "12-polymorphism",
+      "title": "Same reference type, different behavior",
+      "subtitle": "Notification n can reference different implementations at runtime.",
+      "layout": "split",
+      "nodes": [
+        {
+          "id": "ref",
+          "label": "REFERENCE TYPE",
+          "value": "Notification n",
+          "note": "Call n.send()",
+          "tone": "blue"
+        },
+        {
+          "id": "email",
+          "label": "ACTUAL OBJECT",
+          "value": "EmailNotification",
+          "note": "Sending email",
+          "tone": "teal"
+        },
+        {
+          "id": "sms",
+          "label": "ACTUAL OBJECT",
+          "value": "SmsNotification",
+          "note": "Sending SMS",
+          "tone": "violet"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "ref"
+          ],
+          "message": "The declared reference type exposes the send operation."
+        },
+        {
+          "active": [
+            "ref",
+            "email"
+          ],
+          "message": "When n refers to an EmailNotification, its send implementation runs."
+        },
+        {
+          "active": [
+            "ref",
+            "sms"
+          ],
+          "message": "After assigning an SmsNotification, its send implementation runs."
+        }
+      ],
+      "caption": "An overridden instance method is selected using the runtime object's type."
+    },
+    {
+      "chapter": "13-abstraction-interfaces",
+      "title": "A common contract, two implementations",
+      "subtitle": "Deliverable promises a deliver() operation. Implementations choose how to fulfil it.",
+      "layout": "hub",
+      "nodes": [
+        {
+          "id": "contract",
+          "label": "INTERFACE",
+          "value": "Deliverable",
+          "note": "void deliver()",
+          "tone": "blue"
+        },
+        {
+          "id": "food",
+          "label": "IMPLEMENTS",
+          "value": "FoodOrder",
+          "note": "Deliver food",
+          "tone": "teal"
+        },
+        {
+          "id": "book",
+          "label": "IMPLEMENTS",
+          "value": "BookOrder",
+          "note": "Deliver book",
+          "tone": "violet"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "contract"
+          ],
+          "message": "The interface defines a required operation."
+        },
+        {
+          "active": [
+            "contract",
+            "food"
+          ],
+          "message": "FoodOrder implements deliver with food-specific behavior."
+        },
+        {
+          "active": [
+            "contract",
+            "book"
+          ],
+          "message": "BookOrder implements the same operation differently."
+        }
+      ],
+      "caption": "The caller relies on the contract rather than knowing each implementation's details."
+    },
+    {
+      "chapter": "14-packages-access",
+      "title": "Organize code and expose a public API",
+      "subtitle": "PackageDemo imports the Course type from the training package.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "CALLER",
+          "value": "PackageDemo",
+          "note": "import training.Course",
+          "tone": "blue"
+        },
+        {
+          "id": "course",
+          "label": "PACKAGE training",
+          "value": "Course",
+          "note": "public constructor",
+          "tone": "violet"
+        },
+        {
+          "id": "display",
+          "label": "PUBLIC METHOD",
+          "value": "display()",
+          "note": "Accessible to caller",
+          "tone": "teal"
+        },
+        {
+          "id": "state",
+          "label": "PRIVATE FIELD",
+          "value": "name",
+          "note": "Not directly accessible",
+          "tone": "amber"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "caller"
+          ],
+          "message": "Import lets the caller use the simple type name."
+        },
+        {
+          "active": [
+            "course"
+          ],
+          "message": "Create Course using its public constructor."
+        },
+        {
+          "active": [
+            "display"
+          ],
+          "message": "Call the public display operation."
+        },
+        {
+          "active": [
+            "state"
+          ],
+          "message": "display() can read name internally; the caller cannot access it directly."
+        }
+      ],
+      "caption": "Packages organize types; access modifiers control which members may be reached."
+    },
+    {
+      "chapter": "15-exceptions",
+      "title": "What happens when division fails?",
+      "subtitle": "Integer division by zero transfers control to a matching catch block.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "try",
+          "label": "TRY",
+          "value": "100 / 0",
+          "note": "Attempt division",
+          "tone": "blue"
+        },
+        {
+          "id": "error",
+          "label": "EXCEPTION",
+          "value": "ArithmeticException",
+          "note": "Normal path skipped",
+          "tone": "amber"
+        },
+        {
+          "id": "catch",
+          "label": "CATCH",
+          "value": "Friendly message",
+          "note": "Handle problem",
+          "tone": "teal"
+        },
+        {
+          "id": "finally",
+          "label": "FINALLY",
+          "value": "Calculation finished",
+          "note": "Cleanup path",
+          "tone": "violet"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "try"
+          ],
+          "message": "Java attempts integer division inside the try block."
+        },
+        {
+          "active": [
+            "error"
+          ],
+          "message": "Dividing an integer by zero raises ArithmeticException."
+        },
+        {
+          "active": [
+            "catch"
+          ],
+          "message": "The matching catch block handles the exception."
+        },
+        {
+          "active": [
+            "finally"
+          ],
+          "message": "Control proceeds through finally after catch."
+        }
+      ],
+      "caption": "Handle a specific failure without losing control of the program."
+    },
+    {
+      "chapter": "16-file-handling",
+      "title": "Write, read and clean up a text file",
+      "subtitle": "The example uses a temporary file rather than overwriting the learner's files.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "write",
+          "label": "WRITE",
+          "value": "Anu / Ravi",
+          "note": "UTF-8 bytes",
+          "tone": "blue"
+        },
+        {
+          "id": "file",
+          "label": "TEMP FILE",
+          "value": "attendance…txt",
+          "note": "Stored outside memory",
+          "tone": "violet"
+        },
+        {
+          "id": "read",
+          "label": "READ",
+          "value": "Anu / Ravi",
+          "note": "Output text",
+          "tone": "teal"
+        },
+        {
+          "id": "delete",
+          "label": "CLEANUP",
+          "value": "deleteIfExists",
+          "note": "finally",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "write"
+          ],
+          "message": "Encode text as UTF-8 and write its bytes."
+        },
+        {
+          "active": [
+            "file"
+          ],
+          "message": "A temporary file stores those bytes."
+        },
+        {
+          "active": [
+            "read"
+          ],
+          "message": "Read the stored bytes and decode them as text."
+        },
+        {
+          "active": [
+            "delete"
+          ],
+          "message": "Delete the temporary file during cleanup."
+        }
+      ],
+      "caption": "Files persist outside a program. Reading and writing resources requires deliberate cleanup."
+    },
+    {
+      "chapter": "17-threads",
+      "title": "Main and worker have separate execution paths",
+      "subtitle": "start launches a worker. join keeps main waiting until that worker finishes.",
+      "layout": "timeline",
+      "nodes": [
+        {
+          "id": "start",
+          "label": "MAIN",
+          "value": "start()",
+          "note": "Launch worker",
+          "tone": "blue"
+        },
+        {
+          "id": "join",
+          "label": "MAIN",
+          "value": "join()",
+          "note": "Wait for worker",
+          "tone": "amber"
+        },
+        {
+          "id": "continue",
+          "label": "MAIN",
+          "value": "Main continues",
+          "note": "After worker ends",
+          "tone": "green"
+        },
+        {
+          "id": "worker",
+          "label": "WORKER",
+          "value": "run()",
+          "note": "Download completed",
+          "tone": "teal"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "start"
+          ],
+          "message": "Main requests a separate worker thread."
+        },
+        {
+          "active": [
+            "join",
+            "worker"
+          ],
+          "message": "The worker runs while main waits in join."
+        },
+        {
+          "active": [
+            "worker"
+          ],
+          "message": "The worker completes its task."
+        },
+        {
+          "active": [
+            "continue"
+          ],
+          "message": "join returns and main continues."
+        }
+      ],
+      "caption": "start creates a new execution path; join waits for that path to finish."
+    },
+    {
+      "chapter": "18-wrappers-generics",
+      "title": "Box values with the right type",
+      "subtitle": "Generics make the type a contract: a String box and an Integer box store different types.",
+      "layout": "grid",
+      "nodes": [
+        {
+          "id": "primitive",
+          "label": "PRIMITIVE",
+          "value": "int = 85",
+          "note": "Raw whole number",
+          "tone": "blue"
+        },
+        {
+          "id": "wrapper",
+          "label": "AUTOBOXING",
+          "value": "Integer = 85",
+          "note": "Reference type",
+          "tone": "teal"
+        },
+        {
+          "id": "strings",
+          "label": "Box<String>",
+          "value": "\"Anu\"",
+          "note": "Accepts String",
+          "tone": "violet"
+        },
+        {
+          "id": "ints",
+          "label": "Box<Integer>",
+          "value": "90",
+          "note": "Accepts Integer",
+          "tone": "amber"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "primitive",
+            "wrapper"
+          ],
+          "message": "Autoboxing converts an int value to its Integer wrapper when needed."
+        },
+        {
+          "active": [
+            "strings"
+          ],
+          "message": "Box<String> keeps the value type as String."
+        },
+        {
+          "active": [
+            "ints"
+          ],
+          "message": "Box<Integer> can store an Integer, not arbitrary text."
+        }
+      ],
+      "caption": "Generic type parameters are reference types. Integer allows int values to be used with generic collections.",
+      "edges": [
+        {
+          "from": "primitive",
+          "to": "wrapper"
+        }
+      ]
+    },
+    {
+      "chapter": "19-collections-lists",
+      "title": "A list changes position and size",
+      "subtitle": "Trace insert, replace and remove in the AttendanceList example.",
+      "layout": "rows",
+      "nodes": [
+        {
+          "id": "initial",
+          "label": "ADD",
+          "value": "[Anu, Ravi, Meera]",
+          "note": "Initial elements in order",
+          "tone": "blue"
+        },
+        {
+          "id": "insert",
+          "label": "INSERT AT 1",
+          "value": "[Anu, Priya, Ravi, Meera]",
+          "note": "Subsequent elements shift",
+          "tone": "teal"
+        },
+        {
+          "id": "replace",
+          "label": "SET AT 0",
+          "value": "[Ananya, Priya, Ravi, Meera]",
+          "note": "Replace one element",
+          "tone": "violet"
+        },
+        {
+          "id": "remove",
+          "label": "REMOVE Ravi",
+          "value": "[Ananya, Priya, Meera]",
+          "note": "Size becomes 3",
+          "tone": "amber"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "initial"
+          ],
+          "message": "A List keeps indexed elements in order."
+        },
+        {
+          "active": [
+            "insert"
+          ],
+          "message": "Insert Priya at index 1; the later elements shift."
+        },
+        {
+          "active": [
+            "replace"
+          ],
+          "message": "set replaces Anu with Ananya at index 0."
+        },
+        {
+          "active": [
+            "remove"
+          ],
+          "message": "Removing Ravi reduces the size to three."
+        }
+      ],
+      "caption": "A List supports positional access, insertions, replacements, removals and duplicates."
+    },
+    {
+      "chapter": "20-sets",
+      "title": "A Set keeps unique registration IDs",
+      "subtitle": "LinkedHashSet also preserves the order of first insertion.",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "first",
+          "label": "add(S101)",
+          "value": "true",
+          "note": "[S101]",
+          "tone": "teal"
+        },
+        {
+          "id": "second",
+          "label": "add(S102)",
+          "value": "true",
+          "note": "[S101, S102]",
+          "tone": "blue"
+        },
+        {
+          "id": "again",
+          "label": "add(S101)",
+          "value": "false",
+          "note": "[S101, S102]",
+          "tone": "amber"
+        },
+        {
+          "id": "count",
+          "label": "RESULT",
+          "value": "size() = 2",
+          "note": "No duplicate ID",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "first"
+          ],
+          "message": "S101 is new, so add returns true."
+        },
+        {
+          "active": [
+            "second"
+          ],
+          "message": "S102 is new, so it is inserted."
+        },
+        {
+          "active": [
+            "again"
+          ],
+          "message": "S101 already exists, so add returns false."
+        },
+        {
+          "active": [
+            "count"
+          ],
+          "message": "Only two distinct IDs remain in the set."
+        }
+      ],
+      "caption": "Duplicate additions do not increase Set size. Choose LinkedHashSet when insertion order matters."
+    },
+    {
+      "chapter": "21-queues-deques",
+      "title": "Serve the person at the front",
+      "subtitle": "A normal ArrayDeque-backed Queue processes items in FIFO order.",
+      "layout": "rows",
+      "nodes": [
+        {
+          "id": "waiting",
+          "label": "QUEUE",
+          "value": "FRONT → [Anu, Ravi, Meera]",
+          "note": "First arrival is at the front",
+          "tone": "blue"
+        },
+        {
+          "id": "peek",
+          "label": "peek()",
+          "value": "Anu  |  [Anu, Ravi, Meera]",
+          "note": "Inspect without removing",
+          "tone": "violet"
+        },
+        {
+          "id": "poll",
+          "label": "poll()",
+          "value": "Anu  |  [Ravi, Meera]",
+          "note": "Remove and return the head",
+          "tone": "teal"
+        },
+        {
+          "id": "next",
+          "label": "NEXT peek()",
+          "value": "Ravi  |  [Ravi, Meera]",
+          "note": "Ravi is now first",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "waiting"
+          ],
+          "message": "The queue contains three students in arrival order."
+        },
+        {
+          "active": [
+            "peek"
+          ],
+          "message": "peek returns Anu without changing the queue."
+        },
+        {
+          "active": [
+            "poll"
+          ],
+          "message": "poll removes and returns Anu."
+        },
+        {
+          "active": [
+            "next"
+          ],
+          "message": "Now Ravi is the head of the queue."
+        }
+      ],
+      "caption": "FIFO means first in, first out. peek reads the head; poll removes it."
+    },
+    {
+      "chapter": "22-maps",
+      "title": "Count words with a Map",
+      "subtitle": "Each word is a key. The corresponding value is the number of occurrences.",
+      "layout": "rows",
+      "nodes": [
+        {
+          "id": "java1",
+          "label": "READ java",
+          "value": "{java=1}",
+          "note": "Absent key starts at zero",
+          "tone": "blue"
+        },
+        {
+          "id": "python",
+          "label": "READ python",
+          "value": "{java=1, python=1}",
+          "note": "New key",
+          "tone": "violet"
+        },
+        {
+          "id": "java2",
+          "label": "READ java",
+          "value": "{java=2, python=1}",
+          "note": "Existing key updated",
+          "tone": "teal"
+        },
+        {
+          "id": "sql",
+          "label": "READ sql",
+          "value": "{java=2, python=1, sql=1}",
+          "note": "Final counts",
+          "tone": "green"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "java1"
+          ],
+          "message": "getOrDefault returns zero for the absent java key."
+        },
+        {
+          "active": [
+            "python"
+          ],
+          "message": "python becomes a second map key."
+        },
+        {
+          "active": [
+            "java2"
+          ],
+          "message": "Read java's current count and increase it from 1 to 2."
+        },
+        {
+          "active": [
+            "sql"
+          ],
+          "message": "Insert sql with count 1."
+        }
+      ],
+      "caption": "A Map associates unique keys with values. Updating a key replaces its value."
+    },
+    {
+      "chapter": "23-iterate-and-sort",
+      "title": "The same list can use different sort orders",
+      "subtitle": "Comparable orders by name. A Comparator can separately order by marks.",
+      "layout": "rows",
+      "nodes": [
+        {
+          "id": "original",
+          "label": "ORIGINAL",
+          "value": "[Ravi: 90, Anu: 85]",
+          "note": "Insertion order",
+          "tone": "blue"
+        },
+        {
+          "id": "name",
+          "label": "NATURAL ORDER",
+          "value": "[Anu: 85, Ravi: 90]",
+          "note": "Comparable: by name",
+          "tone": "violet"
+        },
+        {
+          "id": "marks",
+          "label": "CUSTOM ORDER",
+          "value": "[Ravi: 90, Anu: 85]",
+          "note": "Comparator: descending marks",
+          "tone": "teal"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "original"
+          ],
+          "message": "The original list stores candidates in insertion order."
+        },
+        {
+          "active": [
+            "name"
+          ],
+          "message": "Collections.sort uses Candidate.compareTo, ordering by name."
+        },
+        {
+          "active": [
+            "marks"
+          ],
+          "message": "The alternate Comparator orders higher marks first."
+        }
+      ],
+      "caption": "Comparable supplies a natural order; Comparator lets a caller choose another order."
+    },
+    {
+      "chapter": "24-mini-project",
+      "title": "Choose a collection for each job",
+      "subtitle": "The Student Registry combines objects, a map, a set and a list.",
+      "layout": "hub",
+      "nodes": [
+        {
+          "id": "registry",
+          "label": "SERVICE",
+          "value": "Registry",
+          "note": "Register • attend • rank",
+          "tone": "blue"
+        },
+        {
+          "id": "map",
+          "label": "STORE",
+          "value": "Map<Integer,Learner>",
+          "note": "Unique roll-number keys",
+          "tone": "violet"
+        },
+        {
+          "id": "set",
+          "label": "TRACK",
+          "value": "Set<Integer>",
+          "note": "Unique attendance IDs",
+          "tone": "teal"
+        },
+        {
+          "id": "list",
+          "label": "REPORT",
+          "value": "List<Learner>",
+          "note": "Sort by marks",
+          "tone": "amber"
+        }
+      ],
+      "steps": [
+        {
+          "active": [
+            "registry"
+          ],
+          "message": "The registry manages student operations."
+        },
+        {
+          "active": [
+            "registry",
+            "map"
+          ],
+          "message": "A Map stores and retrieves learners by roll number."
+        },
+        {
+          "active": [
+            "registry",
+            "set"
+          ],
+          "message": "A Set prevents duplicate attendance."
+        },
+        {
+          "active": [
+            "registry",
+            "list"
+          ],
+          "message": "A List supports sorting learners for a ranking."
+        }
+      ],
+      "caption": "Model one learner as an object; select a data structure based on each operation's requirement."
+    }
+  ]
+}

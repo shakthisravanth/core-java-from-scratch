@@ -6,6 +6,12 @@
 
 A library wants a box that stores books, and a classroom wants a box that stores notebooks. Rather than writing a new storage class for every kind of object, we can describe the type of contents when we use it. This is what generics allow.
 
+<!-- course-visual:start -->
+![Generic type parameters are reference types. Integer allows int values to be used with generic collections.](../../assets/diagrams/18-wrappers-generics.svg)
+
+**Follow the visual:** Generic type parameters are reference types. Integer allows int values to be used with generic collections.
+<!-- course-visual:end -->
+
 ### Primitive and wrapper types
 
 Java provides classes for primitive values: Integer for int, Double for double, Boolean for boolean, Character for char and similar wrappers for the other primitives.

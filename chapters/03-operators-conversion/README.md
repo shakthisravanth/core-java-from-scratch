@@ -6,6 +6,12 @@
 
 Imagine a supermarket bill: calculate total cost, subtract a discount, check whether the customer qualifies for an offer, and split the bill. All four actions rely on operators.
 
+<!-- course-visual:start -->
+![Arithmetic produces a bill amount; a comparison turns that amount into a decision.](../../assets/diagrams/03-operators-conversion.svg)
+
+**Follow the visual:** Arithmetic produces a bill amount; a comparison turns that amount into a decision.
+<!-- course-visual:end -->
+
 ### Arithmetic and comparisons
 
 | Operator | Meaning | Sample |

@@ -6,6 +6,12 @@
 
 When you order food online, the application remembers your name, quantity, price and whether payment is complete. Each value needs a place to live. In Java, that place has a name and a type.
 
+<!-- course-visual:start -->
+![A variable has a name, a declared type and a value. Different types support different operations.](../../assets/diagrams/02-variables-types-input.svg)
+
+**Follow the visual:** A variable has a name, a declared type and a value. Different types support different operations.
+<!-- course-visual:end -->
+
 ### Variables are named places for values
 
 A declaration tells Java the type and name of a variable; assignment gives it a value. Initialisation means giving a variable its first value. You can change the value later unless the variable is final.

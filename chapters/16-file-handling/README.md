@@ -6,6 +6,12 @@
 
 Attendance may be useful during class, but after closing the application we still need the data. A file stores information outside the running program. Java can read and write text files.
 
+<!-- course-visual:start -->
+![Files persist outside a program. Reading and writing resources requires deliberate cleanup.](../../assets/diagrams/16-file-handling.svg)
+
+**Follow the visual:** Files persist outside a program. Reading and writing resources requires deliberate cleanup.
+<!-- course-visual:end -->
+
 ### Streams, files and cleanup
 
 Data stored in a text file can be read as text. Use java.nio.file.Files with Path for common file operations. For streaming many lines, a BufferedReader can read a line at a time.

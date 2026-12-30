@@ -6,6 +6,12 @@
 
 At a railway ticket counter, the person who arrived first should normally be served first. In an undo operation, the most recent action should be undone first. These are two different requirements, and Java offers suitable collections for them.
 
+<!-- course-visual:start -->
+![FIFO means first in, first out. peek reads the head; poll removes it.](../../assets/diagrams/21-queues-deques.svg)
+
+**Follow the visual:** FIFO means first in, first out. peek reads the head; poll removes it.
+<!-- course-visual:end -->
+
 ### Queue: first in, first out
 
 For a normal FIFO queue, items enter at the rear and leave at the front.

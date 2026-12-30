@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="508" viewBox="0 0 960 508" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Count words with a Map</title>
+<desc id="diagram-desc">A Map associates unique keys with values. Updating a key replaces its value. getOrDefault returns zero for the absent java key. python becomes a second map key. Read java's current count and increase it from 1 to 2. Insert sql with count 1.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 8 5 L 0 9 z" fill="#B9C9DA"/></marker>
+<style>
+@keyframes phase0 {0%,23.600%{opacity:1} 25.000%,98.600%{opacity:0} 100%{opacity:1}}
+.phase0 { animation: phase0 12s linear infinite; }
+@keyframes phase1 {0%,23.600%{opacity:0} 25.000%,48.600%{opacity:1} 50.000%,100%{opacity:0}}
+.phase1 { animation: phase1 12s linear infinite; }
+@keyframes phase2 {0%,48.600%{opacity:0} 50.000%,73.600%{opacity:1} 75.000%,100%{opacity:0}}
+.phase2 { animation: phase2 12s linear infinite; }
+@keyframes phase3 {0%,73.600%{opacity:0} 75.000%,98.600%{opacity:1} 100%{opacity:0}}
+.phase3 { animation: phase3 12s linear infinite; }
+@media (prefers-reduced-motion: reduce) { [class^="phase"] { animation: none !important; } }
+</style>
+</defs>
+<rect x="1" y="1" width="958" height="506" rx="18" fill="#0B1424" stroke="#344960" stroke-width="1"/>
+<text x="34" y="42" fill="#F0F5FC" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" text-anchor="start">Count words with a Map</text>
+<text x="34" y="72" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Each word is a key. The corresponding value is the number of occurrences.</text>
+<path d="M34 87 H926" stroke="#344960"/>
+<rect x="34" y="105" width="892" height="73" rx="13" fill="#111E32" stroke="#344960" stroke-width="1"/>
+<rect x="48" y="120" width="4" height="43" rx="2" fill="#91C7FF" stroke="none" stroke-width="1"/>
+<text x="62" y="144" fill="#91C7FF" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">READ java</text>
+<text x="268" y="135" fill="#F0F5FC" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="22" font-weight="650" text-anchor="start">{java=1}</text>
+<text x="268" y="160" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Absent key starts at zero</text>
+<rect x="34" y="190" width="892" height="73" rx="13" fill="#111E32" stroke="#344960" stroke-width="1"/>
+<rect x="48" y="205" width="4" height="43" rx="2" fill="#C6B5FF" stroke="none" stroke-width="1"/>
+<text x="62" y="229" fill="#C6B5FF" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">READ python</text>
+<text x="268" y="220" fill="#F0F5FC" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="22" font-weight="650" text-anchor="start">{java=1, python=1}</text>
+<text x="268" y="245" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">New key</text>
+<rect x="34" y="275" width="892" height="73" rx="13" fill="#111E32" stroke="#344960" stroke-width="1"/>
+<rect x="48" y="290" width="4" height="43" rx="2" fill="#62E4DD" stroke="none" stroke-width="1"/>
+<text x="62" y="314" fill="#62E4DD" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">READ java</text>
+<text x="268" y="305" fill="#F0F5FC" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="22" font-weight="650" text-anchor="start">{java=2, python=1}</text>
+<text x="268" y="330" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Existing key updated</text>
+<rect x="34" y="360" width="892" height="73" rx="13" fill="#111E32" stroke="#344960" stroke-width="1"/>
+<rect x="48" y="375" width="4" height="43" rx="2" fill="#92E6AE" stroke="none" stroke-width="1"/>
+<text x="62" y="399" fill="#92E6AE" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">READ sql</text>
+<text x="268" y="390" fill="#F0F5FC" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="22" font-weight="650" text-anchor="start">{java=2, python=1, sql=1}</text>
+<text x="268" y="415" fill="#B9C9DA" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Final counts</text>
+<rect x="34" y="451" width="892" height="40" rx="9" fill="#192A41" stroke="#344960" stroke-width="1"/>
+<g class="phase0" opacity="1">
+<rect x="32" y="103" width="896" height="77" rx="15" fill="none" stroke="#91C7FF" stroke-width="2.7"/>
+<text x="49" y="476" fill="#62E4DD" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start">STEP 1/4</text>
+<text x="138" y="476" fill="#F0F5FC" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" text-anchor="start">getOrDefault returns zero for the absent java key.</text>
+</g>
+<g class="phase1" opacity="0">
+<rect x="32" y="188" width="896" height="77" rx="15" fill="none" stroke="#C6B5FF" stroke-width="2.7"/>
+<text x="49" y="476" fill="#62E4DD" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start">STEP 2/4</text>
+<text x="138" y="476" fill="#F0F5FC" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" text-anchor="start">python becomes a second map key.</text>
+</g>
+<g class="phase2" opacity="0">
+<rect x="32" y="273" width="896" height="77" rx="15" fill="none" stroke="#62E4DD" stroke-width="2.7"/>
+<text x="49" y="476" fill="#62E4DD" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start">STEP 3/4</text>
+<text x="138" y="476" fill="#F0F5FC" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" text-anchor="start">Read java's current count and increase it from 1 to 2.</text>
+</g>
+<g class="phase3" opacity="0">
+<rect x="32" y="358" width="896" height="77" rx="15" fill="none" stroke="#92E6AE" stroke-width="2.7"/>
+<text x="49" y="476" fill="#62E4DD" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start">STEP 4/4</text>
+<text x="138" y="476" fill="#F0F5FC" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" text-anchor="start">Insert sql with count 1.</text>
+</g>
+</svg>

@@ -6,6 +6,12 @@
 
 Imagine a video application playing a video while downloading the next part and responding to a pause button. These activities can make progress concurrently. A thread is a path of execution inside a process.
 
+<!-- course-visual:start -->
+![start creates a new execution path; join waits for that path to finish.](../../assets/diagrams/17-threads.svg)
+
+**Follow the visual:** start creates a new execution path; join waits for that path to finish.
+<!-- course-visual:end -->
+
 ### Process, thread and concurrency
 
 A process is a running program, with its own resources. Threads within a process share many resources but have their own execution stacks. Concurrency means activities overlap in progress; parallelism means activities execute at the same instant. A single CPU core may interleave threads; multiple cores can run work in parallel.

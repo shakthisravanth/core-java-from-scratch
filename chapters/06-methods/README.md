@@ -6,6 +6,12 @@
 
 A cafe cashier can calculate a bill, apply a discount and print a receipt. These are three different jobs. Instead of putting all instructions in one long main method, we can give each job its own name.
 
+<!-- course-visual:start -->
+![Arguments travel into a method; return sends the computed answer back.](../../assets/diagrams/06-methods.svg)
+
+**Follow the visual:** Arguments travel into a method; return sends the computed answer back.
+<!-- course-visual:end -->
+
 ### A method performs a named task
 
 A method can receive inputs called parameters and send an answer back with return. When you call it, the values you pass are arguments. A method declared void returns no value.

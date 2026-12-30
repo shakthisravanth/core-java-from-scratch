@@ -6,6 +6,12 @@
 
 Think about the student admission form used in a college. The form has a common design: name, roll number and course. Every student has different values. A class describes the design; each student admitted is a separate object.
 
+<!-- course-visual:start -->
+![Both objects share the class definition, but each stores its own state.](../../assets/diagrams/09-classes-objects.svg)
+
+**Follow the visual:** Both objects share the class definition, but each stores its own state.
+<!-- course-visual:end -->
+
 ### From class to object
 
 A class defines fields (state) and methods (behavior). An object is an instance of a class created with new. A reference variable lets you access that object.

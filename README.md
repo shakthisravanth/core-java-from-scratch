@@ -6,7 +6,7 @@
 
 Java Backend Developer · Technical Trainer & Mentor
 
-**24 Chapters · 48 Explained Examples · 72 Tested Programs**
+**24 Chapters · 24 Visual Walkthroughs · 72 Tested Programs**
 
 [Start Learning](START_HERE.md) · [Course Contents](#learning-path) · [Quick Reference](QUICK_REFERENCE.md)
 
@@ -20,7 +20,7 @@ If this is your first programming language, you are in the right place.
 
 You do not need to memorise hundreds of lines of code. Start by understanding what a program is asking the computer to do. We will use everyday situations — shopping bills, classrooms, wallets, ticket counters and student records — so each concept has a reason to exist.
 
-This repository takes you from your first Java program to object-oriented programming, error handling, generics and the Collections Framework. The examples are deliberately small. Once the fundamentals are clear, larger projects become much easier to understand.
+This repository takes you from your first Java program to object-oriented programming, error handling, file handling, multithreading, generics and the Collections Framework. The examples are deliberately small. Once the fundamentals are clear, larger projects become much easier to understand.
 
 **24 chapters · 48 explained examples · 24 worked practice problems · 24 independent challenges · 1 integrated mini project**
 
@@ -28,12 +28,12 @@ This repository takes you from your first Java program to object-oriented progra
 
 1. Start with [Start Here](START_HERE.md) and run your first program.
 2. Follow the chapters in sequence. Each chapter introduces the concept before its code.
-3. Read the example, predict the output, then execute it yourself.
+3. Follow the visual walkthrough one step at a time. Read the example, predict the output, then execute it yourself.
 4. Change the program without copying a solution. This is where understanding grows.
 5. Complete the practice problem, check the worked solution and attempt the independent challenge.
 6. Use the [Quick Reference](QUICK_REFERENCE.md) for revision, not as a substitute for practice.
 
-You can read the whole course directly on GitHub. Each example is also available as a standalone Java source file.
+You can read the whole course directly on GitHub. Every chapter has an animated concept walkthrough to help you see what changes at each step — values, objects, threads or collections. You can read the diagram even when animation is disabled. Each example is also available as a standalone Java source file.
 
 ---
 
@@ -108,7 +108,7 @@ java -cp out HelloJava
 
 If you prefer an IDE, open one chapter or one standalone example at a time. The examples are independent programs, not pieces of a single Java application.
 
-For contributors or instructors, [run the automated example checker](tools/README.md).
+For contributors or instructors, [run the automated example checker](tools/README.md) or [update the visual walkthroughs](tools/VISUALS.md).
 
 ## A word before you begin
 

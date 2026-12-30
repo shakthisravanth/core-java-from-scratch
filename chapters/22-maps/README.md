@@ -6,6 +6,12 @@
 
 A college needs to find a student's name using their unique roll number. If you search every name in a long list each time, that is unnecessary work. A Map lets you associate a key with a value.
 
+<!-- course-visual:start -->
+![A Map associates unique keys with values. Updating a key replaces its value.](../../assets/diagrams/22-maps.svg)
+
+**Follow the visual:** A Map associates unique keys with values. Updating a key replaces its value.
+<!-- course-visual:end -->
+
 ### Think in key → value pairs
 
 A Map stores associations. Keys must be unique but values can repeat. put adds a key/value pair or replaces the old value for an existing key. get retrieves the associated value.

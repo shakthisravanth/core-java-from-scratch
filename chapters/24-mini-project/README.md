@@ -6,6 +6,12 @@
 
 You now know how to write small programs, make objects and choose collections. Let's combine those ideas. A training center wants to manage student registrations, look students up by roll number, count attendance and display students sorted by marks. We can build the first version without a database or a frontend.
 
+<!-- course-visual:start -->
+![Model one learner as an object; select a data structure based on each operation's requirement.](../../assets/diagrams/24-mini-project.svg)
+
+**Follow the visual:** Model one learner as an object; select a data structure based on each operation's requirement.
+<!-- course-visual:end -->
+
 ### Think through the requirement before coding
 
 1. Student has a roll number, name and marks: use a class to represent one student.

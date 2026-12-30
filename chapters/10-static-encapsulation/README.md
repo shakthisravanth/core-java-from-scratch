@@ -6,6 +6,12 @@
 
 Every student has an individual admission number, but the college may want one shared count of total admissions. Similarly, a wallet has a balance, but allowing anyone to change it to -500 is a bad design. These two situations introduce static and encapsulation.
 
+<!-- course-visual:start -->
+![Use static for genuinely shared class state, not for every field. Protect object state with encapsulation.](../../assets/diagrams/10-static-encapsulation.svg)
+
+**Follow the visual:** Use static for genuinely shared class state, not for every field. Protect object state with encapsulation.
+<!-- course-visual:end -->
+
 ### Instance vs static
 
 An instance field belongs to an individual object. A static field belongs to the loaded class and is shared by instances of that class. Call static members through the class name. An instance method can work with the current object's fields; a static method has no current object (this).

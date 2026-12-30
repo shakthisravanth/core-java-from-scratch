@@ -6,6 +6,12 @@
 
 A placement team needs to remove candidates who withdrew and sort the remaining candidates by marks. Collections become especially useful when you traverse or reorder them safely.
 
+<!-- course-visual:start -->
+![Comparable supplies a natural order; Comparator lets a caller choose another order.](../../assets/diagrams/23-iterate-and-sort.svg)
+
+**Follow the visual:** Comparable supplies a natural order; Comparator lets a caller choose another order.
+<!-- course-visual:end -->
+
 ### Different ways to traverse
 
 - For-each is convenient for reading each element.

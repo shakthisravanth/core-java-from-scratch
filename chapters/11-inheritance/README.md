@@ -6,6 +6,12 @@
 
 A car and a bike are both vehicles. Both have a brand and can start, but only a car may have a boot. It is wasteful to rewrite common behavior in every vehicle class. Inheritance describes an is-a relationship.
 
+<!-- course-visual:start -->
+![Inheritance expresses an is-a relationship and reuses accessible behavior.](../../assets/diagrams/11-inheritance.svg)
+
+**Follow the visual:** Inheritance expresses an is-a relationship and reuses accessible behavior.
+<!-- course-visual:end -->
+
 ### Reuse a common type
 
 The extends keyword declares a subclass of another class. The superclass contains shared behavior and state; the subclass adds or specialises behavior.

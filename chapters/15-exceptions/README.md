@@ -6,6 +6,12 @@
 
 Imagine an ATM where someone enters text instead of an amount. The application should not simply disappear; it should handle the problem and respond appropriately. Exceptions describe exceptional conditions during program execution.
 
+<!-- course-visual:start -->
+![Handle a specific failure without losing control of the program.](../../assets/diagrams/15-exceptions.svg)
+
+**Follow the visual:** Handle a specific failure without losing control of the program.
+<!-- course-visual:end -->
+
 ### Recover from a problem deliberately
 
 A try block contains code that may fail. A matching catch handles a specific exception. A finally block normally runs as control leaves try/catch, whether an exception occurred or not. Use it for cleanup when appropriate; try-with-resources is often better for closeable resources.

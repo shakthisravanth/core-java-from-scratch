@@ -6,6 +6,12 @@
 
 When you pay at a supermarket, you only need to know that the payment terminal accepts the payment. You do not need to know its internal network communication. Good code exposes what can be done and hides unnecessary implementation detail.
 
+<!-- course-visual:start -->
+![The caller relies on the contract rather than knowing each implementation's details.](../../assets/diagrams/13-abstraction-interfaces.svg)
+
+**Follow the visual:** The caller relies on the contract rather than knowing each implementation's details.
+<!-- course-visual:end -->
+
 ### Abstract classes
 
 An abstract class cannot be instantiated directly. It can contain fields, constructors, concrete methods and abstract methods. An abstract method declares a required operation without a body. A concrete subclass must provide implementations of inherited abstract methods unless they are already implemented.

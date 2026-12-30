@@ -6,6 +6,12 @@
 
 A movie theatre checks your age before selling a ticket. A result application checks marks before displaying Pass or Fail. The application needs to choose one action based on a condition.
 
+<!-- course-visual:start -->
+![Only the first matching branch in an if / else-if chain runs.](../../assets/diagrams/04-conditions.svg)
+
+**Follow the visual:** Only the first matching branch in an if / else-if chain runs.
+<!-- course-visual:end -->
+
 ### Boolean decisions
 
 An if block runs when its condition is true. An else block runs only if the if condition is false. When several ranges are involved, an if / else if / else chain checks from top to bottom and runs the first matching block.

@@ -6,6 +6,12 @@
 
 A student types a name with extra spaces, and the application must clean it before showing a valid ID. A message may need to be built from several pieces. Text processing is a daily part of software.
 
+<!-- course-visual:start -->
+![Each append changes the builder. A String itself is immutable.](../../assets/diagrams/08-strings.svg)
+
+**Follow the visual:** Each append changes the builder. A String itself is immutable.
+<!-- course-visual:end -->
+
 ### A String represents text
 
 String objects are immutable: their contents cannot change after construction. Operations such as trim, toUpperCase and replace return a String; use the returned value.

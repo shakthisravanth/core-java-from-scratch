@@ -6,6 +6,12 @@
 
 You have marks for five students. Five separate variables are possible, but finding the highest mark becomes unnecessarily difficult. An array allows you to keep related values together in fixed-size indexed storage.
 
+<!-- course-visual:start -->
+![Trace each index and the running maximum. Indices start at zero.](../../assets/diagrams/07-arrays.svg)
+
+**Follow the visual:** Trace each index and the running maximum. Indices start at zero.
+<!-- course-visual:end -->
+
 ### Index, length and traversal
 
 An array stores elements of one declared type. Its length is fixed after creation. Indexing starts at 0 and the last valid index is length - 1.
