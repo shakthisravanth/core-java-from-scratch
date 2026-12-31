@@ -46,20 +46,16 @@ def _lessons(chapters, outputs):
                               "  ·  ".join(changes), console if isinstance(console, str) else "\n".join(console), delay * 1000, state, line_no])
             ends[-1] += 2.5
             name = Path(scene["source"]).stem
-            needs_stdin = "System.in" in source_text or "Scanner" in source_text
-            companion_files = sorted({s["source_file"] for s in scene["steps"] if s.get("source_file")})
-            needs_companion = bool(companion_files)
-            cmds = [s["command"] for s in scene["steps"] if s.get("command")]
-            sources = [f"examples/{scene['source']}"] + [f"examples/{cf}" for cf in companion_files]
+            cmds = [step["command"] for step in scene["steps"] if step.get("command")]
             local_cmd = f"cd chapters/{chapter}\n" + (
-                "\n".join(cmds) if cmds else f"javac -d out {' '.join(sources)}\njava -cp out {name}"
+                "\n".join(cmds) if cmds else
+                f"javac -d out examples/{scene['source']}\njava -cp out {name}"
             )
-            if needs_stdin:
-                meta = {"runOnline": False, "reason": "Needs keyboard input (Scanner)", "localCmd": local_cmd}
-            elif needs_companion:
-                meta = {"runOnline": False, "reason": "Uses a companion package file", "localCmd": local_cmd}
-            else:
-                meta = {"runOnline": True, "reason": "", "localCmd": local_cmd}
+            meta = {
+                "runOnline": False,
+                "reason": "Run Java on your computer. Copy browser edits into the local source file first.",
+                "localCmd": local_cmd,
+            }
             lessons.append([chapter[:2] + " / " + name + " • " + scene["title"], svg,
                             [100 * end / ends[-1] for end in ends], lines, chapter, name, scene["question"], source_text, meta])
     return lessons

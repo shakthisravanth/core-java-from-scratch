@@ -5,58 +5,6 @@
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var compact = window.matchMedia('(max-width: 660px)');
 
-  function runJavaOnline(sourceCode) {
-    // Strip leading `public` on top-level class so single-file runners (e.g. prog.java) compile any class name.
-    var normalized = sourceCode.replace(/\bpublic\s+(class|interface|enum|record)\b/g, '$1');
-    return fetch('https://wandbox.org/api/compile.json', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ compiler: 'openjdk-head', code: normalized })
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Runner HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (json) {
-        var out = (json.program_output || '') + (json.program_error || '');
-        var cmp = (json.compiler_output || '') + (json.compiler_error || '');
-        var exitOk = json.status === '0' && !json.program_error;
-        if (!exitOk) {
-          return { ok: false, text: (cmp || out || 'Compilation or runtime failed').trim() };
-        }
-        return { ok: true, text: (out || cmp || '(Program finished with no output)').trim() };
-      })
-      .catch(function () {
-        return fetch('https://emkc.org/api/v2/piston/execute', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            language: 'java',
-            version: '*',
-            files: [{ name: 'Main.java', content: normalized }]
-          })
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('Runner HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (json) {
-            var run = json.run || {};
-            var cmp = json.compile || {};
-            if (cmp.code && cmp.code !== 0) {
-              return { ok: false, text: (cmp.stderr || cmp.stdout || 'Compilation failed').trim() };
-            }
-            if (run.code && run.code !== 0) {
-              return { ok: false, text: (run.stderr || run.stdout || ('Runtime error (exit code ' + run.code + ')')).trim() };
-            }
-            if (run.stderr && !run.stdout) {
-              return { ok: false, text: run.stderr.trim() };
-            }
-            return { ok: true, text: ((run.stdout || '') + (run.stderr || '') || '(Program finished with no output)').trim() };
-          });
-      });
-  }
-
   document.querySelectorAll('.inline-lab[data-example]').forEach(function (root) {
     var key = root.getAttribute('data-example');
     var entry = data[key];
@@ -111,7 +59,7 @@
       '<div class="lab-editor-actions">' +
       '<button type="button" class="lab-edit-btn">Edit Code</button>' +
       (meta.runOnline
-        ? '<button type="button" class="lab-run-btn" title="Sends code to external sandbox (Wandbox, fallback Piston)">▶ Run Online</button>'
+        ? '<button type="button" class="lab-run-btn lab-local-btn" title="Show the local Java commands">Show Run Commands</button>'
         : '<button type="button" class="lab-run-btn lab-local-btn" title="' + meta.reason + '">Run Locally</button>') +
       '<button type="button" class="lab-restore-btn" hidden>Reset</button>' +
       '</div>';
@@ -206,30 +154,11 @@
         outputEl.textContent = meta.localCmd;
         return;
       }
-      var codeToRun = editing ? textarea.value : sourceText;
-      runBtn.disabled = true;
-      runBtn.textContent = 'Running…';
-      codeEl.textContent = 'External Sandbox · ' + key + '.java';
-      explainEl.textContent = 'Sending code to external sandbox (Wandbox, fallback Piston)…';
+      codeEl.textContent = 'Run locally · ' + key + '.java';
+      explainEl.textContent = meta.reason;
       changesEl.textContent = '';
       stateEl.replaceChildren();
-      outputEl.textContent = 'Compiling…';
-
-      runJavaOnline(codeToRun)
-        .then(function (result) {
-          explainEl.textContent = result.ok
-            ? 'External sandbox run finished. Edit the code on the left to experiment!'
-            : 'Compiler or runtime reported an error — fix the code and click ▶ Run Online again.';
-          outputEl.textContent = result.text;
-        })
-        .catch(function () {
-          explainEl.textContent = 'Could not reach external sandbox (offline or rate-limited).';
-          outputEl.textContent = meta.localCmd;
-        })
-        .finally(function () {
-          runBtn.disabled = false;
-          runBtn.textContent = '▶ Run Online';
-        });
+      outputEl.textContent = meta.localCmd;
     });
 
     // Isolate SVG <style> keyframes and #arrow IDs per example via Shadow DOM.
