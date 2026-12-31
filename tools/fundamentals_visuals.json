@@ -3482,7 +3482,7 @@
             "seconds": 1.7
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[0][0] = 1 and print it.",
             "set": {
               "row": "0",
@@ -3509,7 +3509,7 @@
             "seconds": 2.2
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[0][1] = 2 and print it.",
             "set": {
               "row": "0",
@@ -3536,7 +3536,7 @@
             "seconds": 2.2
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[0][2] = 3 and print it.",
             "set": {
               "row": "0",
@@ -3599,7 +3599,7 @@
             "seconds": 1.7
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[1][0] = 4 and print it.",
             "set": {
               "row": "1",
@@ -3627,7 +3627,7 @@
             "seconds": 2.2
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[1][1] = 5 and print it.",
             "set": {
               "row": "1",
@@ -3655,7 +3655,7 @@
             "seconds": 2.2
           },
           {
-            "code": "System.out.print(seats[row][col] + \" \");",
+            "code": "System.out.print(seats[row][col]);",
             "say": "Read seats[1][2] = 6 and print it.",
             "set": {
               "row": "1",

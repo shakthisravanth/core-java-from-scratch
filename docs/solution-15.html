@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Exception handling · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-exception-handling">Worked solution — Exception handling</h1>
+<p><a href="practice-15.html">← Practice</a> · <a href="lesson-15.html">← Chapter</a></p>
+<p>Convert the text abc into an int with Integer.parseInt; handle the exception and print Invalid number.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/15-exceptions/solutions/NumberInput.java">NumberInput.java</a></p>
+<h4 id="numberinputjava">NumberInput.java</h4>
+<pre><code class="language-java">public class NumberInput {
+    public static void main(String[] args) {
+        try {
+            int value = Integer.parseInt(&quot;abc&quot;);
+            System.out.println(value);
+        } catch (NumberFormatException e) {
+            System.out.println(&quot;Invalid number&quot;);
+        }
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/NumberInput.java
+java -cp out NumberInput
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Invalid number
+</code></pre>
+<p>NumberFormatException indicates that the text cannot be parsed as an integer.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

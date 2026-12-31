@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Inheritance and super · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-inheritance-and-super">Worked solution — Inheritance and super</h1>
+<p><a href="practice-11.html">← Practice</a> · <a href="lesson-11.html">← Chapter</a></p>
+<p>Create Person with a name and introduce method. Create Employee extending Person and adding a work method. Demonstrate both for Nila.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/11-inheritance/solutions/EmployeeDemo.java">EmployeeDemo.java</a></p>
+<h4 id="employeedemojava">EmployeeDemo.java</h4>
+<pre><code class="language-java">class PersonInfo {
+    String name;
+
+    PersonInfo(String name) {
+        this.name = name;
+    }
+
+    void introduce() {
+        System.out.println(&quot;Name: &quot; + name);
+    }
+}
+
+class Employee extends PersonInfo {
+    Employee(String name) {
+        super(name);
+    }
+
+    void work() {
+        System.out.println(&quot;Working&quot;);
+    }
+}
+
+public class EmployeeDemo {
+    public static void main(String[] args) {
+        Employee e = new Employee(&quot;Nila&quot;);
+        e.introduce();
+        e.work();
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/EmployeeDemo.java
+java -cp out EmployeeDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Name: Nila
+Working
+</code></pre>
+<p>Employee is a PersonInfo, so introduce is inherited; work belongs to Employee.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

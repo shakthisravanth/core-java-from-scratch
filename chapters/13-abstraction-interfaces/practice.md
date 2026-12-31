@@ -24,8 +24,14 @@ Run both pay implementations through the same abstract reference.
 
 Write down your prediction, run the program and explain the first place where the result differs.
 
+## Mini project · Payroll report
+
+Define a Payable interface. Implement fixed monthly pay and hourly pay. Loop through both using Payable references and total the returned amounts.
+
+**Acceptance check** — A salary of 1000 and 3 hours at 50 should yield 1150. Add a third implementation without changing the loop.
+
 ### One last experiment
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Polymorphism, override, Object and final](../12-polymorphism/README.md) · [Course index](../../README.md) · [Packages, imports and access modifiers →](../14-packages-access/README.md)
+[← Previous](../12-polymorphism/README.md) · [All chapters](../../README.md) · [Next →](../14-packages-access/README.md)

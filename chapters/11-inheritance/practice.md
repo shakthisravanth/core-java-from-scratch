@@ -29,4 +29,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Static members and encapsulation](../10-static-encapsulation/README.md) · [Course index](../../README.md) · [Polymorphism, override, Object and final →](../12-polymorphism/README.md)
+[← Previous](../10-static-encapsulation/README.md) · [All chapters](../../README.md) · [Next →](../12-polymorphism/README.md)

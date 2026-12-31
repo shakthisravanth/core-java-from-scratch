@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. Arrays: storing several values under one name · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="07-arrays-storing-several-values-under-one-name">07. Arrays: storing several values under one name</h1>
+<p><a href="lesson-06.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-08.html">Next →</a></p>
+<p><strong>Your goal</strong> — Create indexed storage and traverse it without reading past the end.</p>
+<h2 id="the-problem">The problem</h2>
+<p>You have marks of 78, 90, 65 and 82 for four students. Four separate variables are possible, but finding the highest mark becomes unnecessarily difficult. An array allows you to keep related values together in fixed-size indexed storage.</p>
+<h3 id="index-length-and-traversal">Index, length and traversal</h3>
+<p>An array stores elements of one declared type. Its length is fixed after creation. Indexing starts at 0 and the last valid index is length - 1.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>marks</td>
+<td>78</td>
+<td>90</td>
+<td>65</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<p>marks[1] is 90, not 78. marks.length is 4. The standard loop to visit every element uses i &lt; marks.length.</p>
+<p>Enhanced for works well when you need each value and don't need its index.</p>
+<p>A two-dimensional Java array is an array of arrays. For a rectangular table, the first index selects the row, the second selects the column. Rows can also have different lengths. Use the selected row's length while traversing.</p>
+<hr />
+<h2 id="what-does-an-index-measure">What does an index measure?</h2>
+<p>An index counts the positions from the start. The first value is zero positions away, so four slots have indices 0, 1, 2 and 3. The length is 4. Reading index 4 would ask for a fifth slot.</p>
+<p>With <code>int[] marks = new int[4];</code> every slot starts at zero. The assignment <code>marks[1] = 90;</code> replaces one slot and leaves the length at four. Reading <code>int copy = marks[1];</code> gives copy its own number. Changing copy later leaves the slot alone. An enhanced for loop is convenient for reading. Use an index when you need to replace a value.</p>
+<p>A two-dimensional Java array holds references to rows. Each row has its own length, so an inner loop should use <code>seats[row].length</code>.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/07-arrays</code> for the commands below.</p>
+<h3 id="ClassMarks">Example 1 · ClassMarks</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/07-arrays/examples/ClassMarks.java">ClassMarks.java</a></p>
+<pre><code class="language-java">public class ClassMarks {
+    public static void main(String[] args) {
+        int[] marks = {78, 90, 65, 82};
+        int max = marks[0];
+        int sum = 0;
+        for (int mark : marks) {
+            sum += mark;
+            if (mark &gt; max) {
+                max = mark;
+            }
+        }
+        System.out.println(&quot;Highest: &quot; + max);
+        System.out.println(&quot;Average: &quot; + (double) sum / marks.length);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What is in slots 0 through 3 after the third store?</p>
+<p><a class="cta" href="player.html#ClassMarks"><strong>Play ClassMarks.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Allocate four int slots. Each starts at 0 before the initializer stores its values.</li>
+<li>Copy 78 into marks[0]. The other slots keep their values.</li>
+<li>Copy 90 into marks[1]. The other slots keep their values.</li>
+<li>Copy 65 into marks[2]. The other slots keep their values.</li>
+<li>Copy 82 into marks[3]. The other slots keep their values.</li>
+<li>Read index 0 and initialise max to 78.</li>
+<li>Start the running sum at zero.</li>
+<li>Visit the next element (78); mark receives its value.</li>
+<li>Add 78 to the running total: sum becomes 78.</li>
+<li>78 is not larger than 78; keep max unchanged.</li>
+<li>Visit the next element (90); mark receives its value.</li>
+<li>Add 90 to the running total: sum becomes 168.</li>
+<li>90 is larger than the previous max, so replace max with 90.</li>
+<li>Visit the next element (65); mark receives its value.</li>
+<li>Add 65 to the running total: sum becomes 233.</li>
+<li>65 is not larger than 90; keep max unchanged.</li>
+<li>Visit the next element (82); mark receives its value.</li>
+<li>Add 82 to the running total: sum becomes 315.</li>
+<li>82 is not larger than 90; keep max unchanged.</li>
+<li>Traversal finished. Print the highest mark, 90.</li>
+<li>Divide sum 315 by length 4, giving 78.75.</li>
+</ol>
+</details>
+<details>
+<summary>Reveal each array state</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th style="text-align: right;">Index 0</th>
+<th style="text-align: right;">Index 1</th>
+<th style="text-align: right;">Index 2</th>
+<th style="text-align: right;">Index 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocate the array</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Store 78</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Store 90</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Store 65</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Store 82</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">82</td>
+</tr>
+</tbody>
+</table></div>
+<p>The zeros show the default values during initialization. The next Java statement sees the fully initialized array.</p>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ClassMarks.java
+java -cp out ClassMarks
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Highest: 90
+Average: 78.75
+</code></pre>
+<p>Start max with a real array element, not an assumed value like 0. The loop visits each mark, updates the total, and updates max only when necessary. This example assumes a non-empty array.</p>
+<h3 id="ClassroomSeats">Example 2 · ClassroomSeats</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/07-arrays/examples/ClassroomSeats.java">ClassroomSeats.java</a></p>
+<pre><code class="language-java">public class ClassroomSeats {
+    public static void main(String[] args) {
+        int[][] seats = {
+            {1, 2, 3},
+            {4, 5, 6}
+        };
+        for (int row = 0; row &lt; seats.length; row++) {
+            for (int col = 0; col &lt; seats[row].length; col++) {
+                if (col &gt; 0) System.out.print(&quot; &quot;);
+                System.out.print(seats[row][col]);
+            }
+            System.out.println();
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What happens to the column index after the first row?</p>
+<p><a class="cta" href="player.html#ClassroomSeats"><strong>Play ClassroomSeats.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Initialise row 0, column 0 with 1.</li>
+<li>Initialise row 0, column 1 with 2.</li>
+<li>Initialise row 0, column 2 with 3.</li>
+<li>Initialise row 1, column 0 with 4.</li>
+<li>Initialise row 1, column 1 with 5.</li>
+<li>Initialise row 1, column 2 with 6.</li>
+<li>Start at the first row. The inner loop visits its columns.</li>
+<li>Initialise the inner loop at column 0 for row 0.</li>
+<li>Read seats[0][0] = 1 and print it.</li>
+<li>Read seats[0][1] = 2 and print it.</li>
+<li>Read seats[0][2] = 3 and print it.</li>
+<li>The first row is complete. println moves the console to the next line.</li>
+<li>Advance to row 1, then initialise its inner loop.</li>
+<li>The inner loop starts again at column 0.</li>
+<li>Read seats[1][0] = 4 and print it.</li>
+<li>Read seats[1][1] = 5 and print it.</li>
+<li>Read seats[1][2] = 6 and print it.</li>
+<li>After the last column of each row, println ends that row.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ClassroomSeats.java
+java -cp out ClassroomSeats
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">1 2 3
+4 5 6
+</code></pre>
+<p>The outer loop selects a row and the inner loop visits the seats in that row. A newline separates the rows.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>A maximum calculation returns zero for [-8, -3]. What happened?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Initialising max to zero assumes a nonnegative result. Check that the array is nonempty, then initialise max from its first value.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>i &lt;= marks.length tries to access an invalid index. Use i &lt; marks.length. If the array could be empty, check its length before accessing marks[0] or calculating an average.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-07.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What is the first array index?</summary>
+<p>0.</p>
+</details>
+<details>
+<summary>Can an array's length change?</summary>
+<p>No. Create another array or use an appropriate collection.</p>
+</details>
+<hr />
+<p><a href="lesson-06.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-08.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

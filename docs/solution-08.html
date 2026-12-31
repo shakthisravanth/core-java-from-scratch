@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Strings and StringBuilder · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-strings-and-stringbuilder">Worked solution — Strings and StringBuilder</h1>
+<p><a href="practice-08.html">← Practice</a> · <a href="lesson-08.html">← Chapter</a></p>
+<p>Given the text java, count how many times the letter a appears.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/08-strings/solutions/LetterCount.java">LetterCount.java</a></p>
+<h4 id="lettercountjava">LetterCount.java</h4>
+<pre><code class="language-java">public class LetterCount {
+    public static void main(String[] args) {
+        String word = &quot;java&quot;;
+        int count = 0;
+        for (int i = 0; i &lt; word.length(); i++) {
+            if (word.charAt(i) == 'a') count++;
+        }
+        System.out.println(count);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/LetterCount.java
+java -cp out LetterCount
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">2
+</code></pre>
+<p>charAt returns a char, so comparing it with a char literal using == is appropriate.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

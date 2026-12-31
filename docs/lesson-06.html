@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06. Methods: break a problem into smaller tasks · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="06-methods-break-a-problem-into-smaller-tasks">06. Methods: break a problem into smaller tasks</h1>
+<p><a href="lesson-05.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-07.html">Next →</a></p>
+<p><strong>Your goal</strong> — Follow a call into a method and bring its result back to the caller.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A cafe cashier can calculate a bill, apply a discount and print a receipt. These are three different jobs. Instead of putting all instructions in one long main method, we can give each job its own name.</p>
+<h3 id="a-method-performs-a-named-task">A method performs a named task</h3>
+<p>A method can receive inputs called parameters and send an answer back with return. When you call it, the values you pass are arguments. A method declared void returns no value.</p>
+<p>A local variable belongs to the block where it is declared. It cannot be accessed everywhere in a program.</p>
+<p>For these examples we use static methods so they can be called directly from static main. Object methods will come later.</p>
+<p>Java passes all arguments by value. For a primitive, the value itself is copied. For a reference, the reference value is copied; the object is not cloned.</p>
+<h3 id="method-overloading">Method overloading</h3>
+<p>Two methods may share a name when their parameter lists differ by number, type or order of types. A return type alone does not create a distinct overload.</p>
+<hr />
+<h2 id="where-does-a-returned-value-go">Where does a returned value go?</h2>
+<p>At <code>calculateTotal(25, 4)</code>, Java copies 25 into the parameter price and 4 into quantity. Those names belong to the call. The caller pauses while the method calculates 100. The return statement ends the call and supplies 100 to the assignment in main. A second call gets its own parameters.</p>
+<p>Java passes arguments by value. For a primitive, the copy contains the number itself. For an object, the copy contains a reference. Two references can reach the same object, a distinction you will test in Chapter 09.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/06-methods</code> for the commands below.</p>
+<h3 id="CafeBill">Example 1 · CafeBill</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/06-methods/examples/CafeBill.java">CafeBill.java</a></p>
+<pre><code class="language-java">public class CafeBill {
+    static int calculateTotal(int price, int quantity) {
+        return price * quantity;
+    }
+
+    static void printBill(int total) {
+        System.out.println(&quot;Total: &quot; + total);
+    }
+
+    public static void main(String[] args) {
+        int amount = calculateTotal(25, 4);
+        printBill(amount);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Where does the returned total go?</p>
+<p><a class="cta" href="player.html#CafeBill"><strong>Play CafeBill.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>main calls calculateTotal; a separate method frame appears.</li>
+<li>Pass argument 25 by value into parameter price.</li>
+<li>Pass argument 4 by value into parameter quantity.</li>
+<li>Multiply the two parameter values to produce 100.</li>
+<li>Return 100 and assign it to amount in main.</li>
+<li>calculateTotal returns. printBill gets a copy of amount in parameter total.</li>
+<li>printBill receives the value and displays the result.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/CafeBill.java
+java -cp out CafeBill
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Total: 100
+</code></pre>
+<p>main sends 25 and 4 to calculateTotal. The method returns 100. main stores that answer and passes it to printBill.</p>
+<h3 id="AreaCalculator">Example 2 · AreaCalculator</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/06-methods/examples/AreaCalculator.java">AreaCalculator.java</a></p>
+<pre><code class="language-java">public class AreaCalculator {
+    static int area(int side) {
+        return side * side;
+    }
+
+    static int area(int length, int width) {
+        return length * width;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(area(5));
+        System.out.println(area(5, 3));
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which arguments select the second overload?</p>
+<p><a class="cta" href="player.html#AreaCalculator"><strong>Play AreaCalculator.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>One int argument matches area(int side).</li>
+<li>Calculate 5 × 5 and return 25.</li>
+<li>The first println prints the returned area.</li>
+<li>Two int arguments match the second overload.</li>
+<li>Calculate 5 × 3 and return 15.</li>
+<li>The second println writes 15.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AreaCalculator.java
+java -cp out AreaCalculator
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">25
+15
+</code></pre>
+<p>area(5) matches the one-parameter method, while area(5, 3) matches the two-parameter method.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can you print the result of area(5) but fail to assign the result of printBill(100)?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The first method returns an int. The second declares void and only produces output. Keep the numeric value in a variable before printing.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>If a method promises to return an int, every reachable completion path must return a value. Do not assume that printing an answer is the same as returning it.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-06.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What is the difference between return and println?</summary>
+<p>return sends a value to the caller; println displays a value.</p>
+</details>
+<details>
+<summary>Can return type alone overload a method?</summary>
+<p>No. The parameter list must differ.</p>
+</details>
+<hr />
+<p><a href="lesson-05.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-07.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

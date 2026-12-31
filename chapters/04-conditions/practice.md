@@ -24,8 +24,14 @@ Select 4 in the three-choice ATM. Only Invalid option should appear.
 
 Write down your prediction, run the program and explain the first place where the result differs.
 
+## Mini project · Café checkout
+
+Read a quantity and apply a 10 rupee discount when the subtotal reaches 100. Each tea costs 25. Reject zero and negative quantities.
+
+**Acceptance check** — Three teas cost 75. Four cost 90 after discount. Zero must show a message.
+
 ### One last experiment
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Operators and type conversion](../03-operators-conversion/README.md) · [Course index](../../README.md) · [Loops: repeating work without repeating code →](../05-loops/README.md)
+[← Previous](../03-operators-conversion/README.md) · [All chapters](../../README.md) · [Next →](../05-loops/README.md)

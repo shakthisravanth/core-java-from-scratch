@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08. Strings and StringBuilder · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="08-strings-and-stringbuilder">08. Strings and StringBuilder</h1>
+<p><a href="lesson-07.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-09.html">Next →</a></p>
+<p><strong>Your goal</strong> — Explain how text operations affect the original string.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A student types a name with extra spaces, and the application must clean it before showing a valid ID. A message may need to be built from several pieces. Text processing is a daily part of software.</p>
+<h3 id="a-string-represents-text">A String represents text</h3>
+<p>String objects are immutable: their contents cannot change after construction. Operations such as trim, toUpperCase and replace return a String; use the returned value.</p>
+<p>Useful methods:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>length()</td>
+<td>Number of UTF-16 code units; for ordinary English text, character count</td>
+</tr>
+<tr>
+<td>charAt(i)</td>
+<td>Code unit at position i</td>
+</tr>
+<tr>
+<td>substring(start, end)</td>
+<td>Part of a string; end is excluded</td>
+</tr>
+<tr>
+<td>equals(other)</td>
+<td>Content equality</td>
+</tr>
+<tr>
+<td>equalsIgnoreCase(other)</td>
+<td>Case-insensitive comparison</td>
+</tr>
+<tr>
+<td>trim()</td>
+<td>Remove leading/trailing basic whitespace</td>
+</tr>
+<tr>
+<td>contains(text)</td>
+<td>Check for part of the string</td>
+</tr>
+<tr>
+<td>split(regex)</td>
+<td>Split using a regular expression</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use equals, not ==, for content comparison. == compares references for objects.</p>
+<h3 id="stringbuilder">StringBuilder</h3>
+<p>If you need to repeatedly build text, use a StringBuilder. Its append method changes that builder; toString converts it to a String. It is mutable.</p>
+<hr />
+<h2 id="which-characters-does-a-slice-include">Which characters does a slice include?</h2>
+<p>For <code>"Anu"</code>, the positions are A at 0, n at 1 and u at 2. The call <code>substring(0, 2)</code> starts at 0 and stops before 2. The difference between the endpoints gives the length. The original text still has three characters.</p>
+<p>Java can share string literals through a pool. Two references can therefore compare equal with <code>==</code> in one example and differ when one string comes from input. Use <code>equals</code> to compare text. Use a StringBuilder for repeated edits, then call <code>toString()</code> when you need a String.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/08-strings</code> for the commands below.</p>
+<h3 id="StudentId">Example 1 · StudentId</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/08-strings/examples/StudentId.java">StudentId.java</a></p>
+<pre><code class="language-java">public class StudentId {
+    public static void main(String[] args) {
+        String name = &quot;  Anu  &quot;;
+        String cleaned = name.trim();
+        System.out.println(cleaned);
+        System.out.println(cleaned.length());
+        System.out.println(cleaned.substring(0, 2));
+        System.out.println(cleaned.equals(&quot;Anu&quot;));
+        System.out.println(cleaned.charAt(0));
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which character is at index zero?</p>
+<p><a class="cta" href="player.html#StudentId"><strong>Play StudentId.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>name refers to text with leading and trailing spaces.</li>
+<li>trim removes the surrounding spaces from the returned value; name remains unchanged.</li>
+<li>Print the cleaned text, Anu.</li>
+<li>There are three characters in cleaned.</li>
+<li>Take index 0 up to, but not including, index 2: An.</li>
+<li>equals compares the text content, so this is true.</li>
+<li>Index 0 contains A. Read the character, not the whole String.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/StudentId.java
+java -cp out StudentId
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+3
+An
+true
+A
+</code></pre>
+<p>trim returns a cleaned String. The original name variable still refers to the original text. substring(0, 2) includes positions 0 and 1.</p>
+<h3 id="AttendanceMessage">Example 2 · AttendanceMessage</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/08-strings/examples/AttendanceMessage.java">AttendanceMessage.java</a></p>
+<pre><code class="language-java">public class AttendanceMessage {
+    public static void main(String[] args) {
+        String[] names = {&quot;Anu&quot;, &quot;Ravi&quot;, &quot;Meera&quot;};
+        StringBuilder message = new StringBuilder(&quot;Present: &quot;);
+        for (int i = 0; i &lt; names.length; i++) {
+            if (i &gt; 0) message.append(&quot;, &quot;);
+            message.append(names[i]);
+        }
+        System.out.println(message.toString());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What changes each time append runs?</p>
+<p><a class="cta" href="player.html#AttendanceMessage"><strong>Play AttendanceMessage.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create one builder containing the prefix Present:.</li>
+<li>Append Anu to the same builder. The prefix stays in place.</li>
+<li>Next iteration: append a separator before the next name.</li>
+<li>Append Ravi after the separator.</li>
+<li>Append another separator.</li>
+<li>Append Meera; the existing text stays unchanged.</li>
+<li>toString returns the completed String, then println prints it.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AttendanceMessage.java
+java -cp out AttendanceMessage
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Present: Anu, Ravi, Meera
+</code></pre>
+<p>Build the message one name at a time. The separator goes before every name except the first, so there is no trailing comma.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does calling name.trim() alone leave spaces in the next printout?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>String methods return a result. Store it in a variable and print that variable.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>String indexes start at 0, just like array indexes, but length() is a method. Use equals for content. Calling name.trim() without storing its result does not change name.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-08.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Does trim modify a String object?</summary>
+<p>No. It returns a String result.</p>
+</details>
+<details>
+<summary>What compares String contents?</summary>
+<p>equals (or equalsIgnoreCase if that is intended).</p>
+</details>
+<hr />
+<p><a href="lesson-07.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-09.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

@@ -1,25 +1,12 @@
 # 08. Strings and StringBuilder
 
-[← Arrays: storing several values under one name](../07-arrays/README.md) · [Course index](../../README.md) · [Classes, objects and constructors →](../09-classes-objects/README.md)
+[← Previous](../07-arrays/README.md) · [All chapters](../../README.md) · [Next →](../09-classes-objects/README.md)
 
-## Let's understand it first
+**Your goal** — Explain how text operations affect the original string.
+
+## The problem
 
 A student types a name with extra spaces, and the application must clean it before showing a valid ID. A message may need to be built from several pieces. Text processing is a daily part of software.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which character is at index zero?
-
-<details>
-<summary>Watch StudentId.java step by step</summary>
-
-![trim returns a String value without changing name; length, substring, equals and charAt read cleaned.](../../assets/diagrams/08-strings.svg)
-
-trim returns a String value without changing name; length, substring, equals and charAt read cleaned.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#StudentId) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### A String represents text
 
@@ -46,15 +33,19 @@ If you need to repeatedly build text, use a StringBuilder. Its append method cha
 
 ---
 
-## Learn by writing code
+## Which characters does a slice include?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+For `"Anu"`, the positions are A at 0, n at 1 and u at 2. The call `substring(0, 2)` starts at 0 and stops before 2. The difference between the endpoints gives the length. The original text still has three characters.
+
+Java can share string literals through a pool. Two references can therefore compare equal with `==` in one example and differ when one string comes from input. Use `equals` to compare text. Use a StringBuilder for repeated edits, then call `toString()` when you need a String.
+
+## Worked examples
+
+Open a terminal in `chapters/08-strings` for the commands below.
 
 ### Example 1: StudentId
 
-**Source:** [StudentId.java](examples/StudentId.java)
-
-#### StudentId.java
+[StudentId.java](examples/StudentId.java)
 
 ```java
 public class StudentId {
@@ -70,7 +61,35 @@ public class StudentId {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which character is at index zero?
+
+[**Play StudentId.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#StudentId)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![trim returns a String value without changing name; length, substring, equals and charAt read cleaned.](../../assets/diagrams/08-strings.svg)
+
+trim returns a String value without changing name; length, substring, equals and charAt read cleaned.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. name refers to text with leading and trailing spaces.
+2. trim removes the surrounding spaces from the returned value; name remains unchanged.
+3. Print the cleaned text, Anu.
+4. There are three characters in cleaned.
+5. Take index 0 up to, but not including, index 2: An.
+6. equals compares the text content, so this is true.
+7. Index 0 contains A. Read the character, not the whole String.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/StudentId.java
@@ -91,24 +110,7 @@ trim returns a cleaned String. The original name variable still refers to the or
 
 ### Example 2: AttendanceMessage
 
-**Source:** [AttendanceMessage.java](examples/AttendanceMessage.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** What changes each time append runs?
-
-<details>
-<summary>Watch AttendanceMessage.java step by step</summary>
-
-![The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.](../../assets/diagrams/08-strings-example-2.svg)
-
-The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#AttendanceMessage) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### AttendanceMessage.java
+[AttendanceMessage.java](examples/AttendanceMessage.java)
 
 ```java
 public class AttendanceMessage {
@@ -124,7 +126,35 @@ public class AttendanceMessage {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** What changes each time append runs?
+
+[**Play AttendanceMessage.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#AttendanceMessage)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.](../../assets/diagrams/08-strings-example-2.svg)
+
+The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create one builder containing the prefix Present:.
+2. Append Anu to the same builder. The prefix stays in place.
+3. Next iteration: append a separator before the next name.
+4. Append Ravi after the separator.
+5. Append another separator.
+6. Append Meera; the existing text stays unchanged.
+7. toString returns the completed String, then println prints it.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/AttendanceMessage.java
@@ -139,7 +169,18 @@ Present: Anu, Ravi, Meera
 
 Build the message one name at a time. The separator goes before every name except the first, so there is no trailing comma.
 
-## A common mistake
+## Debug it
+
+Why does calling name.trim() alone leave spaces in the next printout?
+
+<details>
+<summary>Check your reasoning</summary>
+
+String methods return a result. Store it in a variable and print that variable.
+
+</details>
+
+### A common mistake
 
 String indexes start at 0, just like array indexes, but length() is a method. Use equals for content. Calling name.trim() without storing its result does not change name.
 
@@ -165,4 +206,4 @@ equals (or equalsIgnoreCase if that is intended).
 
 ---
 
-[← Arrays: storing several values under one name](../07-arrays/README.md) · [Course index](../../README.md) · [Classes, objects and constructors →](../09-classes-objects/README.md)
+[← Previous](../07-arrays/README.md) · [All chapters](../../README.md) · [Next →](../09-classes-objects/README.md)

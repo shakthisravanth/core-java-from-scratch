@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. Static members and encapsulation · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="10-static-members-and-encapsulation">10. Static members and encapsulation</h1>
+<p><a href="lesson-09.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-11.html">Next →</a></p>
+<p><strong>Your goal</strong> — Separate shared class state from rules enforced by each object.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Every student has an individual admission number, but the college may want one shared count of total admissions. Similarly, a wallet has a balance, but allowing anyone to change it to -500 is a bad design. These two situations introduce static and encapsulation.</p>
+<h3 id="instance-vs-static">Instance vs static</h3>
+<p>An instance field belongs to an individual object. A static field belongs to the loaded class and is shared by instances of that class. Call static members through the class name. An instance method can work with the current object's fields; a static method has no current object (this).</p>
+<h3 id="encapsulation-is-more-than-getters-and-setters">Encapsulation is more than getters and setters</h3>
+<p>Keep a class's internal state private and expose meaningful operations. Instead of public balance, provide deposit and withdraw methods that maintain the object's rules. Give a getter when someone needs to read the value, not a setter merely because a field exists.</p>
+<h3 id="access-modifiers-at-a-glance">Access modifiers at a glance</h3>
+<p>private members are accessible within the declaring class (and its nest). public gives general access, subject to the class being accessible. We will distinguish protected and package-private access in the packages chapter.</p>
+<hr />
+<h2 id="who-should-control-a-balance">Who should control a balance?</h2>
+<p>A wallet should decide whether a withdrawal is valid. Making the balance private forces callers to use the methods you expose. Start with 100, deposit 50, then request 200. A failed request must leave 150 available for the next valid withdrawal. Test both the return value and the remaining balance.</p>
+<p>An admission counter has a different owner. All admissions contribute to one total, so the counter belongs to the class. The student name belongs to each admission. Ask whether changing a value should affect every instance before choosing static.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/10-static-encapsulation</code> for the commands below.</p>
+<h3 id="AdmissionCounter">Example 1 · AdmissionCounter</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/10-static-encapsulation/examples/AdmissionCounter.java">AdmissionCounter.java</a></p>
+<pre><code class="language-java">class Admission {
+    static int count = 0;
+    String studentName;
+
+    Admission(String studentName) {
+        this.studentName = studentName;
+        count++;
+    }
+}
+
+public class AdmissionCounter {
+    public static void main(String[] args) {
+        Admission a = new Admission(&quot;Anu&quot;);
+        Admission b = new Admission(&quot;Ravi&quot;);
+        System.out.println(a.studentName);
+        System.out.println(b.studentName);
+        System.out.println(&quot;Admissions: &quot; + Admission.count);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> How many counters do the two admissions share?</p>
+<p><a class="cta" href="player.html#AdmissionCounter"><strong>Play AdmissionCounter.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The class-level counter begins at zero.</li>
+<li>Create the first admission object.</li>
+<li>Store Anu in object #1.</li>
+<li>Increment the shared counter from 0 to 1.</li>
+<li>Create a separate object for Ravi.</li>
+<li>Store Ravi in object #2; Anu stays unchanged.</li>
+<li>The second constructor increments the same class variable to 2.</li>
+<li>Read the name belonging to a.</li>
+<li>Read the name belonging to b.</li>
+<li>Both admissions share one count: 2.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AdmissionCounter.java
+java -cp out AdmissionCounter
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+Ravi
+Admissions: 2
+</code></pre>
+<p>Names belong to individual objects. count is shared and increases whenever this constructor runs.</p>
+<h3 id="WalletDemo">Example 2 · WalletDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/10-static-encapsulation/examples/WalletDemo.java">WalletDemo.java</a></p>
+<pre><code class="language-java">class Wallet {
+    private int balance = 100;
+
+    public void deposit(int amount) {
+        if (amount &gt; 0) balance += amount;
+    }
+
+    public boolean withdraw(int amount) {
+        if (amount &lt;= 0 || amount &gt; balance) return false;
+        balance -= amount;
+        return true;
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+}
+
+public class WalletDemo {
+    public static void main(String[] args) {
+        Wallet wallet = new Wallet();
+        wallet.deposit(50);
+        System.out.println(wallet.withdraw(200));
+        System.out.println(wallet.withdraw(30));
+        System.out.println(wallet.getBalance());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Does a rejected withdrawal change the balance?</p>
+<p><a class="cta" href="player.html#WalletDemo"><strong>Play WalletDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create a Wallet whose balance starts at 100.</li>
+<li>Pass the amount through the public deposit method.</li>
+<li>50 is positive, so update the private balance to 150.</li>
+<li>Request a withdrawal of 200 through the public method.</li>
+<li>200 exceeds 150. Return false without changing balance.</li>
+<li>A new withdrawal request of 30 is valid.</li>
+<li>Subtract 30 from 150, leaving 120.</li>
+<li>Return true to the caller and print it.</li>
+<li>getBalance reads the private field and returns 120.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/WalletDemo.java
+java -cp out WalletDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">false
+true
+120
+</code></pre>
+<p>The first withdrawal is rejected because 200 exceeds the balance. The second is accepted. No outside code can directly assign a negative value to balance.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does a static wallet balance make a second customer see the first customer’s deposits?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>All instances access the same field. Keep each balance on its own instance and reserve static for intentionally shared state.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not make every field static just to access it from main. Make a member static only if it belongs to the class rather than an individual object. A public setter for balance would bypass the wallet's validation.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-10.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Where does an instance field belong?</summary>
+<p>To a particular object.</p>
+</details>
+<details>
+<summary>Why keep balance private?</summary>
+<p>So the class controls how balance is changed and protects its rules.</p>
+</details>
+<hr />
+<p><a href="lesson-09.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-11.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

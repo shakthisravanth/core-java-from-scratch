@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Multithreading fundamentals · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-multithreading-fundamentals">Worked solution — Multithreading fundamentals</h1>
+<p><a href="practice-17.html">← Practice</a> · <a href="lesson-17.html">← Chapter</a></p>
+<p>Start a worker that prints Report generated. Wait for it to finish and then print Report sent.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/17-threads/solutions/ReportTask.java">ReportTask.java</a></p>
+<h4 id="reporttaskjava">ReportTask.java</h4>
+<pre><code class="language-java">public class ReportTask {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable report = new Runnable() {
+            public void run() {
+                System.out.println(&quot;Report generated&quot;);
+            }
+        };
+        Thread worker = new Thread(report);
+        worker.start();
+        worker.join();
+        System.out.println(&quot;Report sent&quot;);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/ReportTask.java
+java -cp out ReportTask
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Report generated
+Report sent
+</code></pre>
+<p>The anonymous Runnable supplies the task. Waiting with join ensures the two messages appear in the intended order.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

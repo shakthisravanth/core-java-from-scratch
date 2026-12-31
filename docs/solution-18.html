@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Wrapper classes and generics · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-wrapper-classes-and-generics">Worked solution — Wrapper classes and generics</h1>
+<p><a href="practice-18.html">← Practice</a> · <a href="lesson-18.html">← Chapter</a></p>
+<p>Write a generic method display that takes any reference type and prints it. Call it with a name and a mark.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/18-wrappers-generics/solutions/GenericDisplay.java">GenericDisplay.java</a></p>
+<h4 id="genericdisplayjava">GenericDisplay.java</h4>
+<pre><code class="language-java">public class GenericDisplay {
+    static &lt;T&gt; void display(T value) {
+        System.out.println(value);
+    }
+    public static void main(String[] args) {
+        display(&quot;Anu&quot;);
+        display(88);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/GenericDisplay.java
+java -cp out GenericDisplay
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+88
+</code></pre>
+<p>The compiler infers the type for each call. The numeric literal is boxed into Integer.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

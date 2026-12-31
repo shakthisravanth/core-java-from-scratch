@@ -8,7 +8,7 @@ On GitHub choose **Code → Download ZIP** and extract it. Open the folder conta
 
 ## Animation controls
 
-Open the extracted `docs/index.html` in your browser. On GitHub the HTML link opens the file preview. Download the raw file and open it locally to play. Select the example by name, make a prediction and use Next to inspect a single step. Play runs a recorded example. To try different values, edit the Java file and run it again.
+[Open the player](https://shakthisravanth.github.io/core-java-from-scratch/player.html#HelloJava) or open `docs/player.html` in the extracted course. Select a program and predict the output. **Next** shows one completed step. **Replay step** repeats the movement once. Choose **Play** to follow the whole example. The player uses recorded examples. Edit the Java file and compile it again to test your own changes.
 
 ## 1. What you need
 

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16. Reading and writing text files · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="16-reading-and-writing-text-files">16. Reading and writing text files</h1>
+<p><a href="lesson-15.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-17.html">Next →</a></p>
+<p><strong>Your goal</strong> — Track a file from creation through reading and cleanup.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Attendance may be useful during class, but after closing the application we still need the data. A file stores information outside the running program. Java can read and write text files.</p>
+<h3 id="streams-files-and-cleanup">Streams, files and cleanup</h3>
+<p>Data stored in a text file can be read as text. Use java.nio.file.Files with Path for common file operations. For streaming many lines, a BufferedReader can read a line at a time.</p>
+<p>Reading and writing may fail for reasons beyond the program's control, such as a missing file or insufficient permission. Many file operations throw IOException, a checked exception.</p>
+<p>A try-with-resources block closes a resource that implements AutoCloseable, even when an exception occurs. Always choose a character encoding explicitly when text may contain non-ASCII characters; UTF-8 is suitable for these examples.</p>
+<p>The examples create a temporary file, so they do not overwrite your personal files. A real app may choose a permanent file path and decide whether to overwrite or append.</p>
+<hr />
+<h2 id="when-is-the-file-safe-to-remove">When is the file safe to remove?</h2>
+<p>A Path identifies a location. Writing text converts characters into bytes using an encoding. Reading with the same encoding reconstructs the characters. UTF-8 makes this choice explicit and keeps names with accents readable.</p>
+<p>A buffered reader returns one line at a time. An empty string represents a blank line, while null means the reader reached the end. A try-with-resources block closes the reader when control leaves the block. The outer finally then removes the temporary file, so the example can be repeated.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/16-file-handling</code> for the commands below.</p>
+<h3 id="AttendanceFile">Example 1 · AttendanceFile</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/16-file-handling/examples/AttendanceFile.java">AttendanceFile.java</a></p>
+<pre><code class="language-java">import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+
+public class AttendanceFile {
+    public static void main(String[] args) throws IOException {
+        Path file = Files.createTempFile(&quot;attendance&quot;, &quot;.txt&quot;);
+        try {
+            Files.write(file, &quot;Anu\nRavi\n&quot;.getBytes(StandardCharsets.UTF_8));
+            String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+            System.out.print(text);
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What happens to the file after reading?</p>
+<p><a class="cta" href="player.html#AttendanceFile"><strong>Play AttendanceFile.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create a temporary text file with a platform-generated name.</li>
+<li>Encode the text as UTF-8 and write the two lines to the file.</li>
+<li>Read the file bytes and decode them back into a String.</li>
+<li>The stored newline characters produce two console lines.</li>
+<li>finally deletes the temporary file after the read completes.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AttendanceFile.java
+java -cp out AttendanceFile
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+Ravi
+</code></pre>
+<p>createTempFile creates a safe temporary file. Files.write saves bytes and Files.readAllBytes reads them back. The finally block deletes the temporary file.</p>
+<h3 id="ReadLines">Example 2 · ReadLines</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/16-file-handling/examples/ReadLines.java">ReadLines.java</a></p>
+<pre><code class="language-java">import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+public class ReadLines {
+    public static void main(String[] args) throws IOException {
+        Path file = Files.createTempFile(&quot;students&quot;, &quot;.txt&quot;);
+        try {
+            Files.write(file, Arrays.asList(&quot;Anu&quot;, &quot;Ravi&quot;), StandardCharsets.UTF_8);
+            try (BufferedReader br = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    System.out.println(&quot;Student: &quot; + line);
+                }
+            }
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> When does the reader close?</p>
+<p><a class="cta" href="player.html#ReadLines"><strong>Play ReadLines.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Open a reader for the temporary file in a try-with-resources block.</li>
+<li>Read the first line, Anu; it is not null.</li>
+<li>Print the returned line with the prefix.</li>
+<li>Move to the next line and read Ravi.</li>
+<li>Print the second student's name.</li>
+<li>At end-of-file, readLine returns null and the loop exits.</li>
+<li>The reader has closed; finally deletes the temporary file.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ReadLines.java
+java -cp out ReadLines
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Student: Anu
+Student: Ravi
+</code></pre>
+<p>readLine returns the line without its line separator, or null at end of file. The reader is closed automatically before temporary-file cleanup.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does a loop that calls readLine twice per iteration skip names?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Each call consumes a line. Store the result of the first call and use that value for both the test and the processing.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Files.readAllBytes is convenient for small files but can be unsuitable for very large files. Use streaming for large data. Never assume a relative path is the file you intended: it resolves relative to the running process's working directory.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-16.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Why close a reader?</summary>
+<p>It releases resource handles.</p>
+</details>
+<details>
+<summary>What is the purpose of throws IOException?</summary>
+<p>It declares that the checked exception may propagate to the caller.</p>
+</details>
+<hr />
+<p><a href="lesson-15.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-17.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01. Your first Java program · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="01-your-first-java-program">01. Your first Java program</h1>
+<p><a href="start.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-02.html">Next →</a></p>
+<p><strong>Your goal</strong> — Compile a source file and explain where execution starts.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Imagine giving instructions to a friend: open the shop, greet the customer, and display the price. A program is a set of instructions for a computer. We are going to start by asking Java to display one message. Nothing more.</p>
+<h3 id="from-an-instruction-to-a-running-program">From an instruction to a running program</h3>
+<ul>
+<li><strong>JDK (Java Development Kit):</strong> tools for writing, compiling and running Java. Install a JDK, not only a runtime.</li>
+<li><strong>JRE (Java Runtime Environment):</strong> the JVM and supporting libraries needed to run Java programs. In modern JDK distributions the runtime components are included in the JDK; a separate JRE installation is not required for this course.</li>
+<li><strong>Source code:</strong> what you write in a file ending in .java.</li>
+<li><strong>Compiler:</strong> checks the source and creates bytecode in a .class file.</li>
+<li><strong>JVM (Java Virtual Machine):</strong> runs the compiled bytecode on your machine.</li>
+</ul>
+<p>The basic journey is: Write .java → compile → run bytecode.</p>
+<h3 id="read-the-first-program-slowly">Read the first program slowly</h3>
+<p>Java needs a class to contain the program. For now, think of the class as a named container. The main method is where execution begins. System.out.println displays a message on a new line.</p>
+<p>Do not worry about memorising every word in the main declaration today. You will understand public, static, void and String later.</p>
+<p>A Java statement usually ends with a semicolon. Java is case-sensitive: Hello and hello are different names. A public class and its file must have the same name.</p>
+<hr />
+<h2 id="what-happens-after-you-save">What happens after you save?</h2>
+<p>Saving writes text to <code>HelloJava.java</code>. Running <code>javac</code> checks that text and builds <code>HelloJava.class</code>. Running <code>java</code> loads the compiled class. If you edit the greeting and only repeat the last command, Java can still print the old greeting. Recompile after each edit.</p>
+<p>Read <code>public static void main(String[] args)</code> from the middle out. <code>main</code> names the entry method. <code>void</code> means it returns no value to the caller. <code>static</code> lets Java call it without creating a HelloJava object. <code>public</code> makes it accessible, and <code>String[] args</code> receives words supplied after the class name on the command line. In <code>System.out.println</code>, <code>out</code> is the output stream and <code>println</code> writes a value followed by a line break.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/01-first-java-program</code> for the commands below.</p>
+<h3 id="HelloJava">Example 1 · HelloJava</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/01-first-java-program/examples/HelloJava.java">HelloJava.java</a></p>
+<pre><code class="language-java">public class HelloJava {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello, Java!&quot;);
+        System.out.println(&quot;Today I started programming.&quot;);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which command creates the class file, and which runs it?</p>
+<p><a class="cta" href="player.html#HelloJava"><strong>Play HelloJava.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The source file contains the instructions you wrote.</li>
+<li>javac checks and compiles the Java source.</li>
+<li>A .class file containing bytecode is produced.</li>
+<li>The JVM loads the compiled class and starts main.</li>
+<li>The first println writes a line to the console.</li>
+<li>The second println writes the next line.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/HelloJava.java
+java -cp out HelloJava
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Hello, Java!
+Today I started programming.
+</code></pre>
+<p>The JVM starts inside main. It executes the first print statement, then the second. Notice that println moves to the next line.</p>
+<h3 id="BillDisplay">Example 2 · BillDisplay</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/01-first-java-program/examples/BillDisplay.java">BillDisplay.java</a></p>
+<pre><code class="language-java">public class BillDisplay {
+    public static void main(String[] args) {
+        System.out.println(&quot;Tea Shop&quot;);
+        System.out.print(&quot;Total: &quot;);
+        System.out.println(30);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which two pieces of output share a line?</p>
+<p><a class="cta" href="player.html#BillDisplay"><strong>Play BillDisplay.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Write Tea Shop and move to the beginning of the next line.</li>
+<li>print writes Total: without ending this line.</li>
+<li>30 joins Total: on the same line, then the cursor advances.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/BillDisplay.java
+java -cp out BillDisplay
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Tea Shop
+Total: 30
+</code></pre>
+<p>print stays on the current line; println prints and moves to the next line. This is useful when building a readable bill.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Replace the first <code>println</code> with <code>print</code>. Why do the messages touch?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The first call leaves the cursor after the exclamation mark. Add a space inside the first string or restore the line break.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Don't put the filename extension in the java command. Compile HelloJava.java, then run HelloJava. A compiler error often includes a line number; start there rather than rewriting the entire program.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-01.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What does the compiler produce?</summary>
+<p>Bytecode stored in a .class file.</p>
+</details>
+<details>
+<summary>Where does execution begin?</summary>
+<p>Inside main.</p>
+</details>
+<hr />
+<p><a href="start.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-02.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

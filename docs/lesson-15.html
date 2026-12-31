@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15. Exception handling · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="15-exception-handling">15. Exception handling</h1>
+<p><a href="lesson-14.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-16.html">Next →</a></p>
+<p><strong>Your goal</strong> — Follow an exception from its origin to the matching handler.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Imagine an ATM where someone enters text instead of an amount. The application should not simply disappear; it should handle the problem and respond appropriately. Exceptions describe exceptional conditions during program execution.</p>
+<h3 id="recover-from-a-problem-deliberately">Recover from a problem deliberately</h3>
+<p>A try block contains code that may fail. A matching catch handles a specific exception. A finally block normally runs as control leaves try/catch, whether an exception occurred or not. Use it for cleanup when appropriate; try-with-resources is often better for closeable resources.</p>
+<p>Checked exceptions (for example IOException) must be caught or declared if they can escape a method. RuntimeException subclasses such as NumberFormatException and ArithmeticException are unchecked. Many unchecked exceptions signal incorrect input or programming errors.</p>
+<p>throw actually raises an exception. throws in a method declaration describes exceptions that may propagate to the caller. Exception handling does not eliminate the need to validate input.</p>
+<p>Catch the most specific exception you can handle. Do not catch and silently ignore every problem.</p>
+<hr />
+<h2 id="where-does-execution-resume">Where does execution resume?</h2>
+<p>When integer division by zero throws ArithmeticException, the assignment cannot finish. Java skips the rest of that try block and searches for a matching catch. If the current method has no matching handler, the search continues in its caller. After a handled exception, execution ordinarily continues after the try, catch and finally structure.</p>
+<p>Use throw to signal a particular failure, such as an invalid age. A throws clause declares potential exceptions to a caller. Catch specific exceptions where you can explain the problem or recover.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/15-exceptions</code> for the commands below.</p>
+<h3 id="SafeDivision">Example 1 · SafeDivision</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/15-exceptions/examples/SafeDivision.java">SafeDivision.java</a></p>
+<pre><code class="language-java">public class SafeDivision {
+    public static void main(String[] args) {
+        int bill = 100;
+        int people = 0;
+        try {
+            System.out.println(bill / people);
+        } catch (ArithmeticException e) {
+            System.out.println(&quot;People must be greater than zero.&quot;);
+        } finally {
+            System.out.println(&quot;Calculation finished.&quot;);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What still runs after division fails?</p>
+<p><a class="cta" href="player.html#SafeDivision"><strong>Play SafeDivision.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The try block evaluates integer division with divisor zero.</li>
+<li>ArithmeticException is thrown before println can produce a number.</li>
+<li>Control transfers to the matching catch block.</li>
+<li>The catch block explains the invalid divisor.</li>
+<li>The finally block is executed after the handled exception.</li>
+<li>finally prints the completion message.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/SafeDivision.java
+java -cp out SafeDivision
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">People must be greater than zero.
+Calculation finished.
+</code></pre>
+<p>Integer division by zero raises ArithmeticException. Java skips the print operation, enters catch, and then executes finally. Always validate the divisor in real application logic.</p>
+<h3 id="AgeValidation">Example 2 · AgeValidation</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/15-exceptions/examples/AgeValidation.java">AgeValidation.java</a></p>
+<pre><code class="language-java">public class AgeValidation {
+    static void register(int age) {
+        if (age &lt; 18) {
+            throw new IllegalArgumentException(&quot;Minimum age is 18&quot;);
+        }
+        System.out.println(&quot;Registered&quot;);
+    }
+    public static void main(String[] args) {
+        try {
+            register(15);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        register(20);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which call reaches the normal output?</p>
+<p><a class="cta" href="player.html#AgeValidation"><strong>Play AgeValidation.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Pass 15 to the register method.</li>
+<li>15 &lt; 18 is true; enter the invalid-age branch.</li>
+<li>Throw the exception; the current register call ends before printing Registered.</li>
+<li>main catches the exception and prints its message.</li>
+<li>Pass valid age 20 into a new method call.</li>
+<li>20 &lt; 18 is false; skip the throw statement.</li>
+<li>The valid call reaches the print statement.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AgeValidation.java
+java -cp out AgeValidation
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Minimum age is 18
+Registered
+</code></pre>
+<p>register rejects invalid age by throwing an exception. The caller decides how to handle that specific error. The valid call proceeds normally.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does a second input never get checked when the first input throws?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>If both calls are inside the same try, the first failure skips the second call. Give each attempt its own handling boundary.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not place catch (Exception e) before a catch for one of its subclasses: the latter becomes unreachable. finally is not an unconditional guarantee in unusual situations such as a JVM terminating abruptly.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-15.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Which keyword raises an exception?</summary>
+<p>throw.</p>
+</details>
+<details>
+<summary>Do unchecked exceptions have to be declared or caught by the compiler?</summary>
+<p>No.</p>
+</details>
+<hr />
+<p><a href="lesson-14.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-16.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

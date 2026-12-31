@@ -29,4 +29,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Start here](../../START_HERE.md) · [Course index](../../README.md) · [Variables, data types and user input →](../02-variables-types-input/README.md)
+[← Previous](../../START_HERE.md) · [All chapters](../../README.md) · [Next →](../02-variables-types-input/README.md)

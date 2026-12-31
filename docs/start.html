@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: your first step towards Java · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="start-here-your-first-step-towards-java">Start here: your first step towards Java</h1>
+<p>You do not need any programming experience to begin this repository. Set up the tools, write one small program, and take the next chapter only after you can explain what the previous program does.</p>
+<h2 id="download-the-course">Download the course</h2>
+<p>On GitHub choose <strong>Code → Download ZIP</strong> and extract it. Open the folder containing <code>chapters</code> and <code>START_HERE.md</code>. In VS Code choose <strong>File → Open Folder</strong>, then <strong>Terminal → New Terminal</strong>. Alternatively, open Terminal or PowerShell in that folder. Run <code>ls</code> to check that you see <code>chapters</code>.</p>
+<h2 id="animation-controls">Animation controls</h2>
+<p><a class="cta" href="player.html#HelloJava">Open the player</a> or open <code>docs/player.html</code> in the extracted course. Select a program and predict the output. <strong>Next</strong> shows one completed step. <strong>Replay step</strong> repeats the movement once. Choose <strong>Play</strong> to follow the whole example. The player uses recorded examples. Edit the Java file and compile it again to test your own changes.</p>
+<h2 id="1-what-you-need">1. What you need</h2>
+<ul>
+<li>A Java Development Kit (JDK), preferably JDK 17, 21 or 25 (current long-term support releases). A runtime alone may be missing development tools.</li>
+<li>A text editor or an IDE.</li>
+<li>A terminal or command prompt.</li>
+</ul>
+<p>If you need a JDK, visit <a href="https://adoptium.net/temurin/releases/">Eclipse Temurin</a>, choose JDK 21 for your system and install it. Reopen the terminal after installation.</p>
+<p>Verify your installation:</p>
+<pre><code class="language-bash">java -version
+javac -version
+</code></pre>
+<p>Both commands should return a version. If javac is not found, ensure a JDK is installed and its bin directory is configured in your PATH, then reopen the terminal.</p>
+<h2 id="2-create-and-run-a-java-program">2. Create and run a Java program</h2>
+<p>Open a new terminal in this repository and move into the first chapter:</p>
+<pre><code class="language-bash">cd chapters/01-first-java-program
+javac -d out examples/HelloJava.java
+java -cp out HelloJava
+</code></pre>
+<p>A successful compile can finish silently. The second command that starts with <code>java</code> prints</p>
+<pre><code class="language-text">Hello, Java!
+Today I started programming.
+</code></pre>
+<p>Change the second message inside the quotation marks in <code>examples/HelloJava.java</code>, save, and repeat the compile and run commands. If the old message appears, check that you saved and recompiled. Run <code>cd ../..</code> to return to the course root before choosing the next chapter.</p>
+<p>The -d out option places generated class files in an out folder (created as needed). The -cp out option tells Java where those classes are. Notice that the java command uses the class name, not the .java filename.</p>
+<p>If you have JDK 11 or later, a standalone single-source example without external source dependencies can also be launched directly, for example:</p>
+<pre><code class="language-bash">java examples/HelloJava.java
+</code></pre>
+<p>The compile-then-run method works for all repository examples, including the packages lesson. Use the commands provided with each program.</p>
+<h2 id="3-when-the-program-does-not-run">3. When the program does not run</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Message or symptom</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">javac not found</td>
+<td style="text-align: left;">Is a JDK installed and available on PATH?</td>
+</tr>
+<tr>
+<td style="text-align: left;">class is public, should be declared in a file named ...</td>
+<td style="text-align: left;">Does the filename exactly match the public class?</td>
+</tr>
+<tr>
+<td style="text-align: left;">cannot find symbol</td>
+<td style="text-align: left;">Check spelling, case, imports and variable scope.</td>
+</tr>
+<tr>
+<td style="text-align: left;">';' expected</td>
+<td style="text-align: left;">Inspect the indicated line and the line immediately before it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Could not find or load main class</td>
+<td style="text-align: left;">Use the correct class name, package name and classpath.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Program runs but answer is wrong</td>
+<td style="text-align: left;">Dry-run the logic with one small input.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A compilation error means Java could not compile the program. A runtime exception occurs during execution. A logical error occurs when the program runs but gives an incorrect result. These are three different situations.</p>
+<h2 id="4-the-habit-that-matters">4. The habit that matters</h2>
+<p>Before typing code, write three things:</p>
+<ul>
+<li>What values will come in?</li>
+<li>What steps should happen?</li>
+<li>What answer should come out?</li>
+</ul>
+<p>After writing code, test one normal case, one boundary case, and an invalid case when relevant. Never copy a program without understanding why each line exists.</p>
+<p>Start with <a href="lesson-01.html">Chapter 01 — Your first Java program</a>.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

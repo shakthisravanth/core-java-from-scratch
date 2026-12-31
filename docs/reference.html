@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core Java quick reference · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="core-java-quick-reference">Core Java quick reference</h1>
+<p>Use this page after you have worked through the course, when you need to remember a concept quickly.</p>
+<h2 id="beginner-syntax">Beginner syntax</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Java expression or construct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Whole number</td>
+<td style="text-align: left;">int quantity = 3;</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decimal</td>
+<td style="text-align: left;">double rate = 7.5;</td>
+</tr>
+<tr>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">String name = "Anu";</td>
+</tr>
+<tr>
+<td style="text-align: left;">Yes/no</td>
+<td style="text-align: left;">boolean paid = true;</td>
+</tr>
+<tr>
+<td style="text-align: left;">Array</td>
+<td style="text-align: left;">int[] values = {10, 20, 30};</td>
+</tr>
+<tr>
+<td style="text-align: left;">Array length</td>
+<td style="text-align: left;">values.length</td>
+</tr>
+<tr>
+<td style="text-align: left;">String length</td>
+<td style="text-align: left;">name.length()</td>
+</tr>
+<tr>
+<td style="text-align: left;">List length</td>
+<td style="text-align: left;">list.size()</td>
+</tr>
+<tr>
+<td style="text-align: left;">Content comparison</td>
+<td style="text-align: left;">name.equals("Anu")</td>
+</tr>
+<tr>
+<td style="text-align: left;">Repeat known count</td>
+<td style="text-align: left;">for (int i = 0; i &lt; 5; i++)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Repeat while true</td>
+<td style="text-align: left;">while (condition)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Read each array/list value</td>
+<td style="text-align: left;">for (String item : names)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="oop-relationships">OOP relationships</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">The idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Class</td>
+<td style="text-align: left;">Defines a type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Object</td>
+<td style="text-align: left;">An instance of a class</td>
+</tr>
+<tr>
+<td style="text-align: left;">Constructor</td>
+<td style="text-align: left;">Initialises an object</td>
+</tr>
+<tr>
+<td style="text-align: left;">this</td>
+<td style="text-align: left;">The current object</td>
+</tr>
+<tr>
+<td style="text-align: left;">static</td>
+<td style="text-align: left;">Member belongs to the class</td>
+</tr>
+<tr>
+<td style="text-align: left;">Encapsulation</td>
+<td style="text-align: left;">Protect internal state through useful operations</td>
+</tr>
+<tr>
+<td style="text-align: left;">Inheritance</td>
+<td style="text-align: left;">Is-a relationship</td>
+</tr>
+<tr>
+<td style="text-align: left;">Overloading</td>
+<td style="text-align: left;">Same method name with different parameter lists</td>
+</tr>
+<tr>
+<td style="text-align: left;">Overriding</td>
+<td style="text-align: left;">Subclass implementation of inherited instance method</td>
+</tr>
+<tr>
+<td style="text-align: left;">Abstract class</td>
+<td style="text-align: left;">Shared base with optional incomplete operations</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">Contract or capability</td>
+</tr>
+<tr>
+<td style="text-align: left;">final</td>
+<td style="text-align: left;">Prevent reassignment, overriding or subclassing depending on use</td>
+</tr>
+<tr>
+<td style="text-align: left;">toString</td>
+<td style="text-align: left;">Textual representation of an object</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="choosing-collections">Choosing collections</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Problem</th>
+<th style="text-align: left;">Start with</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Students in arrival order, duplicates allowed</td>
+<td style="text-align: left;">ArrayList</td>
+<td style="text-align: left;">Indexed, ordered, growable</td>
+</tr>
+<tr>
+<td style="text-align: left;">Track unique student IDs</td>
+<td style="text-align: left;">HashSet</td>
+<td style="text-align: left;">Membership and uniqueness</td>
+</tr>
+<tr>
+<td style="text-align: left;">Remove duplicates, preserve first appearance</td>
+<td style="text-align: left;">LinkedHashSet</td>
+<td style="text-align: left;">Insertion order</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sorted unique values</td>
+<td style="text-align: left;">TreeSet</td>
+<td style="text-align: left;">Natural or comparator order</td>
+</tr>
+<tr>
+<td style="text-align: left;">Print jobs in arrival order</td>
+<td style="text-align: left;">ArrayDeque as Queue</td>
+<td style="text-align: left;">FIFO</td>
+</tr>
+<tr>
+<td style="text-align: left;">Undo the latest operation</td>
+<td style="text-align: left;">ArrayDeque as Deque</td>
+<td style="text-align: left;">LIFO</td>
+</tr>
+<tr>
+<td style="text-align: left;">Next highest priority job</td>
+<td style="text-align: left;">PriorityQueue</td>
+<td style="text-align: left;">Retrieval according to ordering</td>
+</tr>
+<tr>
+<td style="text-align: left;">Roll number to student</td>
+<td style="text-align: left;">HashMap</td>
+<td style="text-align: left;">Key-value lookup</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preserve insertion order of keys</td>
+<td style="text-align: left;">LinkedHashMap</td>
+<td style="text-align: left;">Predictable traversal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sort keys</td>
+<td style="text-align: left;">TreeMap</td>
+<td style="text-align: left;">Ordered keys</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="method-reminders">Method reminders</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Frequently used methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">List</td>
+<td style="text-align: left;">add, get, set, remove, size, contains</td>
+</tr>
+<tr>
+<td style="text-align: left;">Set</td>
+<td style="text-align: left;">add, remove, contains, size</td>
+</tr>
+<tr>
+<td style="text-align: left;">Queue</td>
+<td style="text-align: left;">offer, peek, poll</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deque as stack</td>
+<td style="text-align: left;">push, pop, peek</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">put, get, getOrDefault, containsKey, remove, entrySet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Iterator</td>
+<td style="text-align: left;">hasNext, next, remove (when supported)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Collections</td>
+<td style="text-align: left;">sort, reverse, reverseOrder</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="check-whether-you-truly-understand">Check whether you truly understand</h2>
+<ol>
+<li>Explain what happens between writing a .java file and running a program.</li>
+<li>Trace a nested loop using a 2-by-2 table.</li>
+<li>Explain why == is not the right general comparison for String contents.</li>
+<li>Explain the difference between an object and a reference to it.</li>
+<li>Show how a private field and a public method enforce a rule.</li>
+<li>Predict which overridden method executes when a parent reference points to a child object.</li>
+<li>Explain why a class can implement multiple interfaces.</li>
+<li>Tell the difference between checked and unchecked exceptions.</li>
+<li>Describe the difference between start() and run() for a Thread.</li>
+<li>Choose a suitable collection for a real requirement and justify your choice.</li>
+</ol>
+<p>If you cannot explain an answer yet, return to that chapter, run its examples and change something. Understanding is more useful than memorising an answer.</p>
+<p><a href="index.html">← Course index</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

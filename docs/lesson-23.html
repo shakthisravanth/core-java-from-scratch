@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23. Iterators, sorting and choosing a collection · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="23-iterators-sorting-and-choosing-a-collection">23. Iterators, sorting and choosing a collection</h1>
+<p><a href="lesson-22.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-24.html">Next →</a></p>
+<p><strong>Your goal</strong> — Remove entries safely and explain what a comparator returns.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A placement team needs to remove candidates who withdrew and sort the remaining candidates by marks. Collections become especially useful when you traverse or reorder them safely.</p>
+<h3 id="different-ways-to-traverse">Different ways to traverse</h3>
+<ul>
+<li>For-each is convenient for reading each element.</li>
+<li>A normal indexed loop works for List, especially when you need a position.</li>
+<li>Iterator offers hasNext() and next() and, when supported, remove() to remove the last returned element while iterating.</li>
+</ul>
+<p>Do not structurally modify an ordinary ArrayList directly while traversing it with for-each. It may throw ConcurrentModificationException or behave unexpectedly. Use Iterator.remove, removeIf or a suitable separate result list.</p>
+<h3 id="sorting">Sorting</h3>
+<p>Collections.sort(list) sorts a mutable list using natural order. Comparable describes a class's natural order with compareTo. Comparator specifies an alternative order and is particularly useful when sorting by a particular field.</p>
+<p>A lambda is a concise way to implement a functional interface (an interface with one abstract method). A Comparator has a single abstract compare operation; lambdas let us express how two items should be ordered. Prefer Integer.compare(a, b) over subtracting values, which could overflow.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>First choice to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growable ordered data</td>
+<td>ArrayList</td>
+</tr>
+<tr>
+<td>Unique items with no order requirement</td>
+<td>HashSet</td>
+</tr>
+<tr>
+<td>Unique items in insertion order</td>
+<td>LinkedHashSet</td>
+</tr>
+<tr>
+<td>Unique sorted items</td>
+<td>TreeSet</td>
+</tr>
+<tr>
+<td>FIFO tasks or stack behavior</td>
+<td>ArrayDeque</td>
+</tr>
+<tr>
+<td>Priority-based retrieval</td>
+<td>PriorityQueue</td>
+</tr>
+<tr>
+<td>Key → value lookup</td>
+<td>HashMap</td>
+</tr>
+<tr>
+<td>Keys in insertion/sorted order</td>
+<td>LinkedHashMap / TreeMap</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="which-candidate-comes-first">Which candidate comes first?</h2>
+<p>An iterator remembers its current position. Calling next returns the next item and establishes which item remove can delete. Removing through that iterator lets it adjust its own position. Avoid another remove until next succeeds again.</p>
+<p>For comparison, a negative result puts the first argument earlier, zero means a tie and a positive result puts it later. Comparing b’s marks with a’s reverses the normal order. Use thenComparing to decide how a tie should be broken. A stable list sort preserves input order when the comparison returns zero.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/23-iterate-and-sort</code> for the commands below.</p>
+<h3 id="RemoveWithdrawn">Example 1 · RemoveWithdrawn</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/23-iterate-and-sort/examples/RemoveWithdrawn.java">RemoveWithdrawn.java</a></p>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+
+public class RemoveWithdrawn {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;(Arrays.asList(&quot;Ravi&quot;, &quot;Anu&quot;, &quot;Meera&quot;));
+        Iterator&lt;String&gt; it = names.iterator();
+        while (it.hasNext()) {
+            if (it.next().equals(&quot;Ravi&quot;)) {
+                it.remove();
+            }
+        }
+        Collections.sort(names);
+        System.out.println(names);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which element does the iterator remove?</p>
+<p><a class="cta" href="player.html#RemoveWithdrawn"><strong>Play RemoveWithdrawn.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create an iterator positioned before the first element.</li>
+<li>next returns Ravi and equals matches the withdrawn name.</li>
+<li>Remove the last returned element through the iterator; Anu and Meera shift left.</li>
+<li>Continue iteration: Anu is not Ravi, so keep it.</li>
+<li>Next is Meera; no removal is needed. Iteration ends afterward.</li>
+<li>Sort the remaining names in natural order; they are already ordered.</li>
+<li>Print the final list.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/RemoveWithdrawn.java
+java -cp out RemoveWithdrawn
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[Anu, Meera]
+</code></pre>
+<p>The iterator removes the item it just returned. Collections.sort then sorts the remaining names alphabetically.</p>
+<h3 id="SortCandidates">Example 2 · SortCandidates</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/23-iterate-and-sort/examples/SortCandidates.java">SortCandidates.java</a></p>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+class Candidate implements Comparable&lt;Candidate&gt; {
+    String name;
+    int marks;
+    Candidate(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+    @Override
+    public int compareTo(Candidate other) {
+        return name.compareTo(other.name);
+    }
+    @Override
+    public String toString() {
+        return name + &quot;: &quot; + marks;
+    }
+}
+
+public class SortCandidates {
+    public static void main(String[] args) {
+        List&lt;Candidate&gt; candidates = new ArrayList&lt;&gt;();
+        candidates.add(new Candidate(&quot;Ravi&quot;, 90));
+        candidates.add(new Candidate(&quot;Anu&quot;, 85));
+        Collections.sort(candidates);
+        System.out.println(candidates);
+        Comparator&lt;Candidate&gt; byMarks = (a, b) -&gt; Integer.compare(b.marks, a.marks);
+        candidates.sort(byMarks);
+        System.out.println(candidates);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What changes when you sort by marks?</p>
+<p><a class="cta" href="player.html#SortCandidates"><strong>Play SortCandidates.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Add a reference to Ravi's Candidate object at index 0.</li>
+<li>Append a reference to Anu's Candidate object at index 1.</li>
+<li>compareTo orders by name: Anu comes before Ravi.</li>
+<li>Print the name-ordered list.</li>
+<li>Create a separate comparator for higher marks first.</li>
+<li>90 is greater than 85, so Ravi moves ahead of Anu.</li>
+<li>Print the descending-marks order.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/SortCandidates.java
+java -cp out SortCandidates
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[Anu: 85, Ravi: 90]
+[Ravi: 90, Anu: 85]
+</code></pre>
+<p>Comparable defines the natural order by name. The Comparator defines a separate descending-marks order. The lambda receives two candidates and returns their comparison result.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can subtracting two scores produce the wrong order for very large signed values?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The subtraction can overflow. Integer.compare expresses the ordering directly and handles both extremes.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not assume Collections.sort works on an unmodifiable list. A Comparator result of zero means the elements compare equally for that ordering, not necessarily that their objects are equal. Changing fields used in hashing or ordering while an object is in a set or map key can break lookups.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-23.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>When is an Iterator particularly useful?</summary>
+<p>When traversing a collection and safely removing elements through its supported removal operation.</p>
+</details>
+<details>
+<summary>What is the difference between Comparable and Comparator?</summary>
+<p>Comparable defines natural order on a class; Comparator defines an alternative comparison.</p>
+</details>
+<hr />
+<p><a href="lesson-22.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-24.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

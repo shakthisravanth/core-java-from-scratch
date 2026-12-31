@@ -67,4 +67,4 @@ After editing, run the visual checker and [verify the example programs](README.m
 
 ## Offline player
 
-Edit the question in the scene JSON and playback controls in `tools/player.html`. The generator uses `tools/player.py` to bundle all scenes into `docs/index.html`. Regenerate after changing a scene or template. Use Next to inspect a settled step and Replay step to see its movement once. A URL fragment such as `#ClassMarks` opens that example. The full file works locally without a server. Run a full generation before a chapter-only update when starting without generated assets.
+Edit the question in the scene JSON and playback controls in `tools/player.html`. The generator uses `tools/player.py` to bundle all scenes into `docs/player.html`. Regenerate after changing a scene or template. Use Next to inspect a settled step and Replay step to see its movement once. A URL fragment such as `#ClassMarks` opens that example. The full file works locally without a server. Run a full generation before a chapter-only update when starting without generated assets.

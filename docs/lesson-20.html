@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20. Sets: uniqueness and ordering · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="20-sets-uniqueness-and-ordering">20. Sets: uniqueness and ordering</h1>
+<p><a href="lesson-19.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-21.html">Next →</a></p>
+<p><strong>Your goal</strong> — Explain how a set decides whether to accept a value.</p>
+<h2 id="the-problem">The problem</h2>
+<p>At a workshop, a student may submit the attendance form twice. We want to count each registration ID once. A Set is ideal when the requirement is uniqueness rather than storing duplicate entries.</p>
+<h3 id="set-implementations">Set implementations</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Main property</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashSet</td>
+<td>Unique elements, no guaranteed iteration order</td>
+</tr>
+<tr>
+<td>LinkedHashSet</td>
+<td>Unique elements, preserves insertion order</td>
+</tr>
+<tr>
+<td>TreeSet</td>
+<td>Unique elements in sorted order</td>
+</tr>
+</tbody>
+</table></div>
+<p>add returns false if the set already contains an equivalent element. contains checks whether an element is present; remove removes an element. size counts unique elements.</p>
+<p>Hash-based collections depend on equality and hashing. For custom objects, a correct equals and hashCode implementation is important. TreeSet uses its ordering to decide when elements compare as equal.</p>
+<p>Use a Set instead of repeatedly searching a List for duplicate detection when uniqueness is your main goal.</p>
+<hr />
+<h2 id="what-makes-two-entries-duplicates">What makes two entries duplicates?</h2>
+<p>A HashSet first uses a hash code to narrow the search, then checks equality among candidates. Equal objects must have the same hash code. Different objects can share a hash code. For a student identified by roll number, define equals and hashCode consistently from that stable identifier.</p>
+<p>LinkedHashSet keeps insertion order. TreeSet uses its ordering comparison to decide whether an entry is already present. If a comparison uses marks alone, two students with equal marks could collapse into a single entry. Add a roll number tie-breaker when both students must remain.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/20-sets</code> for the commands below.</p>
+<h3 id="UniqueRegistration">Example 1 · UniqueRegistration</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/20-sets/examples/UniqueRegistration.java">UniqueRegistration.java</a></p>
+<pre><code class="language-java">import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class UniqueRegistration {
+    public static void main(String[] args) {
+        Set&lt;String&gt; ids = new LinkedHashSet&lt;&gt;();
+        System.out.println(ids.add(&quot;S101&quot;));
+        System.out.println(ids.add(&quot;S102&quot;));
+        System.out.println(ids.add(&quot;S101&quot;));
+        System.out.println(ids);
+        System.out.println(&quot;Count: &quot; + ids.size());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Will registering the same ID twice increase the size?</p>
+<p><a class="cta" href="player.html#UniqueRegistration"><strong>Play UniqueRegistration.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The set begins empty.</li>
+<li>S101 is not present: insert it and return true.</li>
+<li>S102 is new, so insert it after S101.</li>
+<li>S101 reaches the membership check. It is already present.</li>
+<li>Reject the duplicate; add returns false and size stays 2.</li>
+<li>LinkedHashSet displays unique IDs in insertion order.</li>
+<li>The duplicate never increased the count.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/UniqueRegistration.java
+java -cp out UniqueRegistration
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">true
+true
+false
+[S101, S102]
+Count: 2
+</code></pre>
+<p>Adding S101 twice does not increase the size. LinkedHashSet preserves the order of the first insertion.</p>
+<h3 id="UniqueSortedMarks">Example 2 · UniqueSortedMarks</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/20-sets/examples/UniqueSortedMarks.java">UniqueSortedMarks.java</a></p>
+<pre><code class="language-java">import java.util.HashSet;
+import java.util.TreeSet;
+import java.util.Set;
+
+public class UniqueSortedMarks {
+    public static void main(String[] args) {
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        seen.add(80);
+        seen.add(60);
+        seen.add(80);
+        System.out.println(seen.contains(60));
+        System.out.println(seen.size());
+        Set&lt;Integer&gt; sorted = new TreeSet&lt;&gt;(seen);
+        sorted.add(70);
+        System.out.println(sorted);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Where do duplicate marks appear in the result?</p>
+<p><a class="cta" href="player.html#UniqueSortedMarks"><strong>Play UniqueSortedMarks.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Add 80 to the HashSet.</li>
+<li>Add 60 as a separate unique member.</li>
+<li>The second 80 is rejected; there are still only two members.</li>
+<li>60 is a member, so contains returns true.</li>
+<li>Two unique values remain.</li>
+<li>Construct a TreeSet whose iteration order is 60, then 80.</li>
+<li>Insert the new value into its sorted position between 60 and 80.</li>
+<li>TreeSet's iteration order produces the ascending values.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/UniqueSortedMarks.java
+java -cp out UniqueSortedMarks
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">true
+2
+[60, 70, 80]
+</code></pre>
+<p>We do not depend on HashSet iteration order. TreeSet orders the unique numbers in natural ascending order.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does the first printed value change after switching set implementations?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>A HashSet makes no iteration-order promise. Choose LinkedHashSet for arrival order or TreeSet for sorted order.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>A HashSet does not promise insertion or sorted order. Choose LinkedHashSet or TreeSet when that requirement is important. A Set has no List-style get(index) method.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-20.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Which Set preserves insertion order?</summary>
+<p>LinkedHashSet.</p>
+</details>
+<details>
+<summary>Which Set sorts its elements?</summary>
+<p>TreeSet.</p>
+</details>
+<hr />
+<p><a href="lesson-19.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-21.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

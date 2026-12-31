@@ -6,7 +6,8 @@ public class ClassroomSeats {
         };
         for (int row = 0; row < seats.length; row++) {
             for (int col = 0; col < seats[row].length; col++) {
-                System.out.print(seats[row][col] + " ");
+                if (col > 0) System.out.print(" ");
+                System.out.print(seats[row][col]);
             }
             System.out.println();
         }

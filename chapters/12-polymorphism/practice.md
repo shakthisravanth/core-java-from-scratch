@@ -29,4 +29,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Inheritance and super](../11-inheritance/README.md) · [Course index](../../README.md) · [Abstraction and interfaces →](../13-abstraction-interfaces/README.md)
+[← Previous](../11-inheritance/README.md) · [All chapters](../../README.md) · [Next →](../13-abstraction-interfaces/README.md)

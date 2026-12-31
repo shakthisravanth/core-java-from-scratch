@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22. Maps: key-value pairs and frequency · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="22-maps-key-value-pairs-and-frequency">22. Maps: key-value pairs and frequency</h1>
+<p><a href="lesson-21.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-23.html">Next →</a></p>
+<p><strong>Your goal</strong> — Use a map to update a value without duplicating a key.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A college needs to find a student's name using their unique roll number. If you search every name in a long list each time, that is unnecessary work. A Map lets you associate a key with a value.</p>
+<h3 id="think-in-key-value-pairs">Think in key → value pairs</h3>
+<p>A Map stores associations. Keys must be unique but values can repeat. put adds a key/value pair or replaces the old value for an existing key. get retrieves the associated value.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>put(key, value)</td>
+<td>Store or replace</td>
+</tr>
+<tr>
+<td>get(key)</td>
+<td>Retrieve value or null if absent</td>
+</tr>
+<tr>
+<td>getOrDefault(key, defaultValue)</td>
+<td>Retrieve or return the supplied default for an absent key</td>
+</tr>
+<tr>
+<td>containsKey(key)</td>
+<td>Check existence</td>
+</tr>
+<tr>
+<td>remove(key)</td>
+<td>Remove association</td>
+</tr>
+<tr>
+<td>keySet(), values(), entrySet()</td>
+<td>Views of keys, values or key-value entries</td>
+</tr>
+<tr>
+<td>size(), isEmpty()</td>
+<td>Size and emptiness</td>
+</tr>
+</tbody>
+</table></div>
+<p>HashMap has no guaranteed iteration order. LinkedHashMap preserves insertion order in its usual configuration. TreeMap sorts by keys. Choose a Map based on your ordering needs.</p>
+<h3 id="frequency-counting">Frequency counting</h3>
+<p>If you see a word again, increase its previous count by one. If it has not appeared, treat its count as zero. Map makes this pattern simple: count.put(word, count.getOrDefault(word, 0) + 1).</p>
+<hr />
+<h2 id="how-does-a-frequency-table-grow">How does a frequency table grow?</h2>
+<p>Read java, python and java in order. The first lookup for java uses the default count 0. Add one and store 1. The second occurrence reads 1, calculates 2 and replaces the earlier count. There are two keys and three observations.</p>
+<p>A HashMap depends on stable equality and hash codes for keys. Changing a field involved in a key’s hash can make an existing entry difficult to find. A LinkedHashMap is useful when the report should follow the order in which each key first appeared.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/22-maps</code> for the commands below.</p>
+<h3 id="RollNumberDirectory">Example 1 · RollNumberDirectory</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/22-maps/examples/RollNumberDirectory.java">RollNumberDirectory.java</a></p>
+<pre><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+public class RollNumberDirectory {
+    public static void main(String[] args) {
+        Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();
+        students.put(101, &quot;Anu&quot;);
+        students.put(102, &quot;Ravi&quot;);
+        students.put(102, &quot;Ravindra&quot;);
+        System.out.println(students.get(101));
+        System.out.println(students.get(102));
+        System.out.println(students.containsKey(105));
+        System.out.println(students.size());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What happens when a roll number is used again?</p>
+<p><a class="cta" href="player.html#RollNumberDirectory"><strong>Play RollNumberDirectory.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Associate key 101 with value Anu.</li>
+<li>Create a second mapping for key 102.</li>
+<li>Key 102 is already present. Replace its value, not the key.</li>
+<li>Look up key 101 and retrieve Anu.</li>
+<li>Look up key 102 and retrieve the replacement value.</li>
+<li>No mapping has key 105, so containsKey returns false.</li>
+<li>There are only two unique keys in the map.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/RollNumberDirectory.java
+java -cp out RollNumberDirectory
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+Ravindra
+false
+2
+</code></pre>
+<p>102 already exists, so put updates its value instead of creating another key. We deliberately access individual values rather than assuming HashMap order.</p>
+<h3 id="WordFrequency">Example 2 · WordFrequency</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/22-maps/examples/WordFrequency.java">WordFrequency.java</a></p>
+<pre><code class="language-java">import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class WordFrequency {
+    public static void main(String[] args) {
+        String[] words = {&quot;java&quot;, &quot;python&quot;, &quot;java&quot;, &quot;sql&quot;};
+        Map&lt;String, Integer&gt; count = new LinkedHashMap&lt;&gt;();
+        for (String word : words) {
+            int old = count.getOrDefault(word, 0);
+            count.put(word, old + 1);
+        }
+        for (Map.Entry&lt;String, Integer&gt; entry : count.entrySet()) {
+            System.out.println(entry.getKey() + &quot;: &quot; + entry.getValue());
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which word causes an existing count to increase?</p>
+<p><a class="cta" href="player.html#WordFrequency"><strong>Play WordFrequency.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Read java at index 0. The key is absent, so old is zero.</li>
+<li>Create the java mapping with count 1.</li>
+<li>Read python at index 1; old defaults to zero.</li>
+<li>Create python with count 1.</li>
+<li>java appears again. Read the existing count of 1.</li>
+<li>Update the existing java entry to 2; no new key is created.</li>
+<li>Read sql, a new key; old is zero.</li>
+<li>Create sql with count 1.</li>
+<li>Iterate the first inserted key, java.</li>
+<li>Next comes python.</li>
+<li>Finally, print sql.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/WordFrequency.java
+java -cp out WordFrequency
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">java: 2
+python: 1
+sql: 1
+</code></pre>
+<p>The first time java appears its old count is 0. The next time it appears its old count is 1. LinkedHashMap makes the first-appearance order predictable.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can getOrDefault leave the map empty?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>It only returns a value. Store the new count using put or use merge to combine the update.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Map is not a List and has no positional get(index) operation unless its key type happens to be Integer. A missing key generally returns null; a null value may also be stored by some implementations, so containsKey can be important. Do not depend on HashMap order.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-22.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Can two keys have the same value?</summary>
+<p>Yes.</p>
+</details>
+<details>
+<summary>What happens when you put an existing key?</summary>
+<p>Its value is replaced.</p>
+</details>
+<hr />
+<p><a href="lesson-21.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-23.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

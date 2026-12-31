@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14. Packages, imports and access modifiers · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="14-packages-imports-and-access-modifiers">14. Packages, imports and access modifiers</h1>
+<p><a href="lesson-13.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-15.html">Next →</a></p>
+<p><strong>Your goal</strong> — Connect a package name to its source path and classpath root.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A college keeps student files, staff files and accounts files in separate sections. Large Java applications organise related classes in packages in much the same way. Packages help avoid naming conflicts and control accessibility.</p>
+<h3 id="organising-source-files">Organising source files</h3>
+<p>A package statement names a class's package. Keep the directory hierarchy aligned with that name. An import lets you refer to another accessible type using its simple name, instead of its fully qualified name.</p>
+<p>A top-level public class is visible across packages. A top-level class without public is package-private. Members have four common access levels:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Same class</th>
+<th>Same package</th>
+<th>Subclass in another package</th>
+<th>Other package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>public</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, through permitted subclass access</td>
+<td>No</td>
+</tr>
+<tr>
+<td>no modifier (package-private)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>private</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table assumes ordinary accessible classes and straightforward member access. Protected access across packages is not a general permit to access a member on any arbitrary superclass object.</p>
+<p>Compile a package program with -d out to place class files in package directories. Run it using its fully qualified class name when the main class itself is in a package.</p>
+<hr />
+<h2 id="where-does-java-look-for-a-class">Where does Java look for a class?</h2>
+<p>The declaration <code>package training;</code> gives Course the full name training.Course. The import lets another file use the shorter name Course. Compiling with <code>-d out</code> creates the package directories under out. Check for <code>out/training/Course.class</code> after compilation.</p>
+<p>The classpath points at the folder above training. Java appends the package path when looking for the class. Imports help the compiler resolve names. Access modifiers still govern whether the caller can use a field, method or constructor.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/14-packages-access</code> for the commands below.</p>
+<h3 id="PackageDemo">Example 1 · PackageDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/14-packages-access/examples/PackageDemo.java">PackageDemo.java</a> · <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/14-packages-access/examples/training/Course.java">Course.java</a></p>
+<h4 id="packagedemojava">PackageDemo.java</h4>
+<pre><code class="language-java">import training.Course;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        Course c = new Course(&quot;Core Java&quot;);
+        c.display();
+    }
+}
+</code></pre>
+<h4 id="coursejava">Course.java</h4>
+<pre><code class="language-java">package training;
+
+public class Course {
+    private String name;
+
+    public Course(String name) {
+        this.name = name;
+    }
+
+    public void display() {
+        System.out.println(&quot;Course: &quot; + name);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Where can the private field be read?</p>
+<p><a class="cta" href="player.html#PackageDemo"><strong>Play PackageDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The import lets PackageDemo use the simple class name Course.</li>
+<li>Call Course's public constructor with the name Core Java.</li>
+<li>Code inside Course sets the private field.</li>
+<li>The public display method is accessible from PackageDemo.</li>
+<li>Course itself can read its private field and print the result.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/PackageDemo.java examples/training/Course.java
+java -cp out PackageDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Course: Core Java
+</code></pre>
+<p>Course lives in the training package. The public constructor and method allow the default-package demo to create and use it. The field remains private.</p>
+<h3 id="AccessDemo">Example 2 · AccessDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/14-packages-access/examples/AccessDemo.java">AccessDemo.java</a></p>
+<h4 id="accessdemojava">AccessDemo.java</h4>
+<pre><code class="language-java">class LocalDetails {
+    private String secret = &quot;internal&quot;;
+    String department = &quot;Training&quot;;
+    public String getSecret() {
+        return secret;
+    }
+}
+
+public class AccessDemo {
+    public static void main(String[] args) {
+        LocalDetails d = new LocalDetails();
+        System.out.println(d.department);
+        System.out.println(d.getSecret());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which method gives the caller access?</p>
+<p><a class="cta" href="player.html#AccessDemo"><strong>Play AccessDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create LocalDetails. Both fields are initialized in the object.</li>
+<li>The caller is in the same package, so department is accessible.</li>
+<li>Use the public getter rather than directly accessing private secret.</li>
+<li>Inside LocalDetails, the method can read secret and return its value.</li>
+<li>The caller prints the returned value, internal.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AccessDemo.java
+java -cp out AccessDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Training
+internal
+</code></pre>
+<p>LocalDetails.department has package-private access and the two classes are in the same package. The private field is reached through an accessible method.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can an imported class still reject access to a private field?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Importing resolves the type name. Read the value through an accessible method supplied by the class.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>A package statement is not the same as import. The package declares where a type belongs; import lets you refer to a type defined elsewhere. Keep public class names and file names aligned.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-14.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What does import do?</summary>
+<p>Allows an accessible type to be named by its simple name.</p>
+</details>
+<details>
+<summary>What access is used when no modifier is written?</summary>
+<p>Package-private.</p>
+</details>
+<hr />
+<p><a href="lesson-13.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-15.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

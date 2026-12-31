@@ -1,25 +1,12 @@
 # 17. Multithreading fundamentals
 
-[← Reading and writing text files](../16-file-handling/README.md) · [Course index](../../README.md) · [Wrapper classes and generics →](../18-wrappers-generics/README.md)
+[← Previous](../16-file-handling/README.md) · [All chapters](../../README.md) · [Next →](../18-wrappers-generics/README.md)
 
-## Let's understand it first
+**Your goal** — Explain how two workers can lose an update and how to prevent it.
+
+## The problem
 
 Imagine a video application playing a video while downloading the next part and responding to a pause button. These activities can make progress concurrently. A thread is a path of execution inside a process.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which message must come after join?
-
-<details>
-<summary>Watch BackgroundTask.java step by step</summary>
-
-![main starts worker, joins it, and prints Main continues only after the worker has completed.](../../assets/diagrams/17-threads.svg)
-
-main starts worker, joins it, and prints Main continues only after the worker has completed.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#BackgroundTask) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Process, thread and concurrency
 
@@ -37,15 +24,21 @@ Thread execution order is not automatically predictable. We use join in the exam
 
 ---
 
-## Learn by writing code
+## Why can two increments produce only one change?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Suppose count starts at 7. Worker A reads 7, then worker B also reads 7. Both calculate 8 and both write 8. Two increments should have produced 9. This sequence is one possible schedule, so a successful run alone cannot prove safety.
+
+A synchronized instance method acquires the receiver’s monitor before executing. Both workers must use the same counter for this protection to work. The second worker waits while the first reads and updates the count. Joining the workers makes main wait for completion. Waiting alone cannot repair a lost update.
+
+A worker may be runnable, blocked waiting for a monitor or waiting for another thread. A timed sleep pauses the current thread and keeps any held monitor. Two workers that each hold a lock the other needs can deadlock. Acquire multiple locks in a consistent order.
+
+## Worked examples
+
+Open a terminal in `chapters/17-threads` for the commands below.
 
 ### Example 1: BackgroundTask
 
-**Source:** [BackgroundTask.java](examples/BackgroundTask.java)
-
-#### BackgroundTask.java
+[BackgroundTask.java](examples/BackgroundTask.java)
 
 ```java
 class DownloadTask implements Runnable {
@@ -65,7 +58,34 @@ public class BackgroundTask {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which message must come after join?
+
+[**Play BackgroundTask.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#BackgroundTask)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![main starts worker, joins it, and prints Main continues only after the worker has completed.](../../assets/diagrams/17-threads.svg)
+
+main starts worker, joins it, and prints Main continues only after the worker has completed.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create the worker Thread object; it has not started executing run yet.
+2. start makes the worker eligible to run on a separate execution path.
+3. In this illustrated schedule, main waits in join while the worker runs.
+4. The worker executes run and prints Download completed.
+5. The worker finishes. join returns and main can continue.
+6. main prints its message after the worker output.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/BackgroundTask.java
@@ -83,24 +103,7 @@ start launches the worker. join ensures the download message is printed before m
 
 ### Example 2: SharedCounter
 
-**Source:** [SharedCounter.java](examples/SharedCounter.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** What count do you expect after both workers finish?
-
-<details>
-<summary>Watch SharedCounter.java step by step</summary>
-
-![The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.](../../assets/diagrams/17-threads-example-2.svg)
-
-The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#SharedCounter) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### SharedCounter.java
+[SharedCounter.java](examples/SharedCounter.java)
 
 ```java
 class Counter {
@@ -129,7 +132,38 @@ public class SharedCounter {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** What count do you expect after both workers finish?
+
+[**Play SharedCounter.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#SharedCounter)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.](../../assets/diagrams/17-threads-example-2.svg)
+
+The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Start t1; t2 is still NEW.
+2. Start t2; both threads may now execute.
+3. One possible schedule: t1 owns the monitor, so t2 is blocked when it tries to enter.
+4. t1 increments the shared count from 0 to 1 while holding the monitor.
+5. After t1 exits, t2 acquires the monitor and enters increment.
+6. t2 sees the new count and increments it to 2.
+7. Skip visual repetition: the remaining 999 increments from each thread are also serialized.
+8. main waits until t1 has finished (or returns immediately if already done).
+9. main also waits for t2 to finish.
+10. Both threads have completed. The synchronized getter returns 2000.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/SharedCounter.java
@@ -144,7 +178,18 @@ java -cp out SharedCounter
 
 Both workers share one Counter. The synchronized method allows one worker at a time to update that object's count. The lambda is a short implementation of Runnable.run; lambdas are covered again in the sorting chapter.
 
-## A common mistake
+## Debug it
+
+What changes if you call run directly instead of start?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The current thread executes run like a normal method call. Start schedules a new thread to execute it.
+
+</details>
+
+### A common mistake
 
 Do not call start twice on the same Thread instance. Calling run directly does not create a new thread. Do not depend on a particular interleaving of two threads unless your program establishes the order.
 
@@ -170,4 +215,4 @@ To wait until the worker completes.
 
 ---
 
-[← Reading and writing text files](../16-file-handling/README.md) · [Course index](../../README.md) · [Wrapper classes and generics →](../18-wrappers-generics/README.md)
+[← Previous](../16-file-handling/README.md) · [All chapters](../../README.md) · [Next →](../18-wrappers-generics/README.md)

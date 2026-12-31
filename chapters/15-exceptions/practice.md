@@ -28,4 +28,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Packages, imports and access modifiers](../14-packages-access/README.md) · [Course index](../../README.md) · [Reading and writing text files →](../16-file-handling/README.md)
+[← Previous](../14-packages-access/README.md) · [All chapters](../../README.md) · [Next →](../16-file-handling/README.md)

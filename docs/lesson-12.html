@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. Polymorphism, override, Object and final · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="12-polymorphism-override-object-and-final">12. Polymorphism, override, Object and final</h1>
+<p><a href="lesson-11.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-13.html">Next →</a></p>
+<p><strong>Your goal</strong> — Predict the implementation selected for an overridden method.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Different notification types send messages in different ways. An email notification and an SMS notification both send, but the actual work is different. One common reference type can represent either kind of notification.</p>
+<h3 id="same-operation-different-implementation">Same operation, different implementation</h3>
+<p><strong>Method overloading:</strong> same method name, different parameter lists; the compiler resolves a matching overload.</p>
+<p><strong>Method overriding:</strong> a subclass supplies an implementation of an inherited instance method with a compatible signature. Java selects the appropriate overridden instance method at runtime based on the actual object. Use @Override so the compiler checks your intention.</p>
+<p>A parent-type reference can point to a child object. It can invoke operations visible through the declared type, while overridden behavior is chosen from the actual object.</p>
+<h3 id="object-and-final">Object and final</h3>
+<p>Every ordinary class ultimately inherits from Object. toString returns a textual representation. When printing an object through println, Java normally uses its string representation.</p>
+<p>final on a variable/reference prevents reassignment after initialisation (it does not necessarily make the referenced object's contents immutable). A final method cannot be overridden. A final class cannot be subclassed.</p>
+<hr />
+<h2 id="what-does-java-know-at-each-stage">What does Java know at each stage?</h2>
+<p>At compile time Java checks whether Notification declares a compatible send method. At runtime it follows the reference to the receiving object. An EmailNotification supplies one implementation. Reassigning the same variable to an SmsNotification changes the receiver of the next call.</p>
+<p>Overloading works differently. The compiler selects a signature from the declared argument types. Overriding keeps the signature and supplies a new implementation. The annotation <code>@Override</code> asks the compiler to verify that relationship.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/12-polymorphism</code> for the commands below.</p>
+<h3 id="NotificationDemo">Example 1 · NotificationDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/12-polymorphism/examples/NotificationDemo.java">NotificationDemo.java</a></p>
+<pre><code class="language-java">class Notification {
+    void send() {
+        System.out.println(&quot;Sending notification&quot;);
+    }
+}
+
+class EmailNotification extends Notification {
+    @Override
+    void send() {
+        System.out.println(&quot;Sending email&quot;);
+    }
+}
+
+class SmsNotification extends Notification {
+    @Override
+    void send() {
+        System.out.println(&quot;Sending SMS&quot;);
+    }
+}
+
+public class NotificationDemo {
+    public static void main(String[] args) {
+        Notification n = new EmailNotification();
+        n.send();
+        n = new SmsNotification();
+        n.send();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which implementation handles each notification?</p>
+<p><a class="cta" href="player.html#NotificationDemo"><strong>Play NotificationDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The reference type is Notification, but the object is EmailNotification.</li>
+<li>The runtime receiver selects EmailNotification.send().</li>
+<li>The overridden email implementation produces its own output.</li>
+<li>Assign a new SmsNotification reference to n. The old object is no longer referenced by n.</li>
+<li>Same source call, different receiver: select SmsNotification.send().</li>
+<li>The SMS override prints the second line.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/NotificationDemo.java
+java -cp out NotificationDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Sending email
+Sending SMS
+</code></pre>
+<p>The reference type is Notification, but at runtime the actual object determines which overridden send method runs.</p>
+<h3 id="ProductDescription">Example 2 · ProductDescription</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/12-polymorphism/examples/ProductDescription.java">ProductDescription.java</a></p>
+<pre><code class="language-java">class Item {
+    private final String name;
+    private final int price;
+
+    Item(String name, int price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return name + &quot; costs &quot; + price;
+    }
+}
+
+public class ProductDescription {
+    public static void main(String[] args) {
+        Item item = new Item(&quot;Notebook&quot;, 50);
+        System.out.println(item);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What string does printing the product request?</p>
+<p><a class="cta" href="player.html#ProductDescription"><strong>Play ProductDescription.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Construct one Item and initialize its final fields.</li>
+<li>Store Notebook in the name field.</li>
+<li>Store 50 in the final price field.</li>
+<li>println needs a String representation of the Item.</li>
+<li>The override builds Notebook costs 50 from the object's fields.</li>
+<li>The returned String is printed.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ProductDescription.java
+java -cp out ProductDescription
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Notebook costs 50
+</code></pre>
+<p>toString produces a useful representation instead of the default Object representation. The final fields are initialised once in the constructor.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does adding send(String message) leave a call to send() unchanged?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Adding a parameter creates another signature. Keep the parent signature to override the original operation.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>An overridden method should have compatible access and return type; @Override catches accidental signature mismatches. Static methods are hidden, not dynamically overridden. A parent reference cannot call a child-only method without an appropriate type conversion.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-12.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Is overloading resolved at compile time or runtime?</summary>
+<p>Compile time.</p>
+</details>
+<details>
+<summary>Which object decides overridden instance behavior?</summary>
+<p>The actual runtime object.</p>
+</details>
+<hr />
+<p><a href="lesson-11.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-13.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

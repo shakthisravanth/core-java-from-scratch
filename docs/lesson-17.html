@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17. Multithreading fundamentals · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="17-multithreading-fundamentals">17. Multithreading fundamentals</h1>
+<p><a href="lesson-16.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-18.html">Next →</a></p>
+<p><strong>Your goal</strong> — Explain how two workers can lose an update and how to prevent it.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Imagine a video application playing a video while downloading the next part and responding to a pause button. These activities can make progress concurrently. A thread is a path of execution inside a process.</p>
+<h3 id="process-thread-and-concurrency">Process, thread and concurrency</h3>
+<p>A process is a running program, with its own resources. Threads within a process share many resources but have their own execution stacks. Concurrency means activities overlap in progress; parallelism means activities execute at the same instant. A single CPU core may interleave threads; multiple cores can run work in parallel.</p>
+<p>Every Java application begins with a main thread. Use Thread.start() to request a new thread of execution. Calling run() directly is just a regular method call on the current thread. A Runnable represents a task that a thread can run.</p>
+<p>join() waits for a worker to finish. It can throw InterruptedException. An interrupt is a cooperative signal, not a safe forced termination command.</p>
+<h3 id="shared-data">Shared data</h3>
+<p>count++ is a read-modify-write operation, not one indivisible action. If two threads update the same counter, their steps can overlap. synchronized can protect a critical section when all competing operations coordinate on the same monitor.</p>
+<p>Thread execution order is not automatically predictable. We use join in the examples to make the observed output reliable.</p>
+<hr />
+<h2 id="why-can-two-increments-produce-only-one-change">Why can two increments produce only one change?</h2>
+<p>Suppose count starts at 7. Worker A reads 7, then worker B also reads 7. Both calculate 8 and both write 8. Two increments should have produced 9. This sequence is one possible schedule, so a successful run alone cannot prove safety.</p>
+<p>A synchronized instance method acquires the receiver’s monitor before executing. Both workers must use the same counter for this protection to work. The second worker waits while the first reads and updates the count. Joining the workers makes main wait for completion. Waiting alone cannot repair a lost update.</p>
+<p>A worker may be runnable, blocked waiting for a monitor or waiting for another thread. A timed sleep pauses the current thread and keeps any held monitor. Two workers that each hold a lock the other needs can deadlock. Acquire multiple locks in a consistent order.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/17-threads</code> for the commands below.</p>
+<h3 id="BackgroundTask">Example 1 · BackgroundTask</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/17-threads/examples/BackgroundTask.java">BackgroundTask.java</a></p>
+<pre><code class="language-java">class DownloadTask implements Runnable {
+    @Override
+    public void run() {
+        System.out.println(&quot;Download completed&quot;);
+    }
+}
+
+public class BackgroundTask {
+    public static void main(String[] args) throws InterruptedException {
+        Thread worker = new Thread(new DownloadTask());
+        worker.start();
+        worker.join();
+        System.out.println(&quot;Main continues&quot;);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which message must come after join?</p>
+<p><a class="cta" href="player.html#BackgroundTask"><strong>Play BackgroundTask.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create the worker Thread object; it has not started executing run yet.</li>
+<li>start makes the worker eligible to run on a separate execution path.</li>
+<li>In this illustrated schedule, main waits in join while the worker runs.</li>
+<li>The worker executes run and prints Download completed.</li>
+<li>The worker finishes. join returns and main can continue.</li>
+<li>main prints its message after the worker output.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/BackgroundTask.java
+java -cp out BackgroundTask
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Download completed
+Main continues
+</code></pre>
+<p>start launches the worker. join ensures the download message is printed before main continues.</p>
+<h3 id="SharedCounter">Example 2 · SharedCounter</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/17-threads/examples/SharedCounter.java">SharedCounter.java</a></p>
+<pre><code class="language-java">class Counter {
+    private int count;
+    synchronized void increment() {
+        count++;
+    }
+    synchronized int getCount() {
+        return count;
+    }
+}
+public class SharedCounter {
+    public static void main(String[] args) throws InterruptedException {
+        Counter counter = new Counter();
+        Runnable task = () -&gt; {
+            for (int i = 0; i &lt; 1000; i++) counter.increment();
+        };
+        Thread t1 = new Thread(task);
+        Thread t2 = new Thread(task);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(counter.getCount());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What count do you expect after both workers finish?</p>
+<p><a class="cta" href="player.html#SharedCounter"><strong>Play SharedCounter.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Start t1; t2 is still NEW.</li>
+<li>Start t2; both threads may now execute.</li>
+<li>One possible schedule: t1 owns the monitor, so t2 is blocked when it tries to enter.</li>
+<li>t1 increments the shared count from 0 to 1 while holding the monitor.</li>
+<li>After t1 exits, t2 acquires the monitor and enters increment.</li>
+<li>t2 sees the new count and increments it to 2.</li>
+<li>Skip visual repetition: the remaining 999 increments from each thread are also serialized.</li>
+<li>main waits until t1 has finished (or returns immediately if already done).</li>
+<li>main also waits for t2 to finish.</li>
+<li>Both threads have completed. The synchronized getter returns 2000.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/SharedCounter.java
+java -cp out SharedCounter
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">2000
+</code></pre>
+<p>Both workers share one Counter. The synchronized method allows one worker at a time to update that object's count. The lambda is a short implementation of Runnable.run; lambdas are covered again in the sorting chapter.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>What changes if you call run directly instead of start?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The current thread executes run like a normal method call. Start schedules a new thread to execute it.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not call start twice on the same Thread instance. Calling run directly does not create a new thread. Do not depend on a particular interleaving of two threads unless your program establishes the order.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-17.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What is the difference between start and run?</summary>
+<p>start begins a new execution thread; run called directly executes on the caller's thread.</p>
+</details>
+<details>
+<summary>Why use join here?</summary>
+<p>To wait until the worker completes.</p>
+</details>
+<hr />
+<p><a href="lesson-16.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-18.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

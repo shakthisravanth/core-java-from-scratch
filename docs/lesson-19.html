@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19. Collections framework and Lists · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="19-collections-framework-and-lists">19. Collections framework and Lists</h1>
+<p><a href="lesson-18.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-20.html">Next →</a></p>
+<p><strong>Your goal</strong> — Choose a List operation and predict how positions change.</p>
+<h2 id="the-problem">The problem</h2>
+<p>An attendance system does not know how many students will arrive today. If you used an array of size 20, the twenty-first student would be a problem. A collection can manage a changing group of values.</p>
+<h3 id="understand-the-family-first">Understand the family first</h3>
+<p>The Java Collections Framework provides interfaces and implementations for managing groups of objects. A collection is not just one class.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Interface</th>
+<th>Common implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep ordered, indexed items; allow duplicates</td>
+<td>List</td>
+<td>ArrayList, LinkedList</td>
+</tr>
+<tr>
+<td>Keep unique items</td>
+<td>Set</td>
+<td>HashSet, LinkedHashSet, TreeSet</td>
+</tr>
+<tr>
+<td>Process pending items</td>
+<td>Queue / Deque</td>
+<td>ArrayDeque, PriorityQueue</td>
+</tr>
+<tr>
+<td>Associate keys with values</td>
+<td>Map</td>
+<td>HashMap, LinkedHashMap, TreeMap</td>
+</tr>
+</tbody>
+</table></div>
+<p>Map belongs to the framework but is not a subtype of Collection. Collection is an interface; Collections is a utility class containing methods such as sort and reverse.</p>
+<h3 id="lists">Lists</h3>
+<p>A List preserves positional order, allows duplicate elements and supports indexed access. ArrayList uses a growable array; it is a sensible default for most ordinary lists. LinkedList is a doubly linked implementation and also implements Deque; indexed access may require traversal.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add(value)</td>
+<td>Append an element</td>
+</tr>
+<tr>
+<td>add(index, value)</td>
+<td>Insert at position</td>
+</tr>
+<tr>
+<td>get(index)</td>
+<td>Read at position</td>
+</tr>
+<tr>
+<td>set(index, value)</td>
+<td>Replace at position</td>
+</tr>
+<tr>
+<td>remove(index) / remove(object)</td>
+<td>Remove</td>
+</tr>
+<tr>
+<td>size(), isEmpty()</td>
+<td>Check size/status</td>
+</tr>
+<tr>
+<td>contains(value)</td>
+<td>Test membership</td>
+</tr>
+<tr>
+<td>clear()</td>
+<td>Remove all elements</td>
+</tr>
+</tbody>
+</table></div>
+<p>A list declared <code>List&lt;String&gt;</code> gives a useful general interface while new <code>ArrayList&lt;&gt;</code>() selects the actual implementation.</p>
+<hr />
+<h2 id="what-moves-when-a-list-grows">What moves when a list grows?</h2>
+<p>Start with Anu, Ravi and Meera. Inserting Priya at position 1 keeps Anu at 0 and moves Ravi and Meera one place to the right. Replacing position 1 changes the value without changing the size. Removing that position closes the gap.</p>
+<p>An ArrayList keeps references in an array. Access by index is direct, while an insertion near the front shifts many entries. A LinkedList locates a node by following links. Updating links is inexpensive once the node is known, but finding it by index can require many steps.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/19-collections-lists</code> for the commands below.</p>
+<h3 id="AttendanceList">Example 1 · AttendanceList</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/19-collections-lists/examples/AttendanceList.java">AttendanceList.java</a></p>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class AttendanceList {
+    public static void main(String[] args) {
+        List&lt;String&gt; students = new ArrayList&lt;&gt;();
+        students.add(&quot;Anu&quot;);
+        students.add(&quot;Ravi&quot;);
+        students.add(&quot;Meera&quot;);
+        students.add(1, &quot;Priya&quot;);
+        students.set(0, &quot;Ananya&quot;);
+        students.remove(&quot;Ravi&quot;);
+        System.out.println(students);
+        System.out.println(&quot;First: &quot; + students.get(0));
+        System.out.println(&quot;Count: &quot; + students.size());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which elements shift when an entry is inserted?</p>
+<p><a class="cta" href="player.html#AttendanceList"><strong>Play AttendanceList.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create an empty list; the shown slots are logical positions.</li>
+<li>Append Anu at index 0.</li>
+<li>Append Ravi at index 1.</li>
+<li>Append Meera at index 2.</li>
+<li>Insert Priya at index 1. Ravi and Meera shift right to make room.</li>
+<li>Replace index 0; no elements shift and size stays 4.</li>
+<li>Remove Ravi at index 2. Meera shifts left and size becomes 3.</li>
+<li>Print the remaining list in its current order.</li>
+<li>Read index 0; the value is Ananya.</li>
+<li>size returns the number of elements, 3.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/AttendanceList.java
+java -cp out AttendanceList
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[Ananya, Priya, Meera]
+First: Ananya
+Count: 3
+</code></pre>
+<p>Adding at index 1 shifts subsequent elements. set replaces an element. remove by value removes the first matching element.</p>
+<h3 id="TravelRoute">Example 2 · TravelRoute</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/19-collections-lists/examples/TravelRoute.java">TravelRoute.java</a></p>
+<pre><code class="language-java">import java.util.LinkedList;
+import java.util.List;
+
+public class TravelRoute {
+    public static void main(String[] args) {
+        List&lt;String&gt; stops = new LinkedList&lt;&gt;();
+        stops.add(&quot;Home&quot;);
+        stops.add(&quot;College&quot;);
+        stops.add(1, &quot;Bus stop&quot;);
+        for (String stop : stops) {
+            System.out.println(stop);
+        }
+        System.out.println(stops.contains(&quot;College&quot;));
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which stop remains after the route changes?</p>
+<p><a class="cta" href="player.html#TravelRoute"><strong>Play TravelRoute.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create an empty LinkedList with no stop nodes.</li>
+<li>Create the first node containing Home.</li>
+<li>Append College and link Home to College.</li>
+<li>Insert a node between Home and College; reconnect links in both directions.</li>
+<li>The enhanced for loop visits Home first.</li>
+<li>Follow the link to Bus stop.</li>
+<li>Follow the next link to College.</li>
+<li>contains finds College, so it returns true.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/TravelRoute.java
+java -cp out TravelRoute
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Home
+Bus stop
+College
+true
+</code></pre>
+<p>The list preserves route order. We can iterate using for-each without knowing whether the implementation is an ArrayList or LinkedList.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can remove(1) remove the wrong Integer from a list?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>An int argument selects the index overload. Use remove(Integer.valueOf(1)) to remove the first occurrence of the value 1.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>List uses size(), not length. For <code>List&lt;Integer&gt;</code>, remove(2) means remove index 2, while remove(Integer.valueOf(2)) removes the value 2. Check that an index exists before accessing it.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-19.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Why prefer List&lt;String&gt; as the declared type?</summary>
+<p>It allows using the List contract with different implementations.</p>
+</details>
+<details>
+<summary>Can a List contain duplicates?</summary>
+<p>Yes.</p>
+</details>
+<hr />
+<p><a href="lesson-18.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-20.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

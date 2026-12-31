@@ -30,4 +30,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Queue, Deque and PriorityQueue](../21-queues-deques/README.md) · [Course index](../../README.md) · [Iterators, sorting and choosing a collection →](../23-iterate-and-sort/README.md)
+[← Previous](../21-queues-deques/README.md) · [All chapters](../../README.md) · [Next →](../23-iterate-and-sort/README.md)

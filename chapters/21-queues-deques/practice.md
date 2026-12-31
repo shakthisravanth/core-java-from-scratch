@@ -18,7 +18,7 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 ## Independent challenge
 
-Model browser history with Deque<String>. Push three page names and undo the latest one. Then demonstrate PriorityQueue with three priority numbers.
+Model browser history with `Deque<String>`. Push three page names and undo the latest one. Then demonstrate PriorityQueue with three priority numbers.
 
 ### Check your work
 
@@ -30,4 +30,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Sets: uniqueness and ordering](../20-sets/README.md) · [Course index](../../README.md) · [Maps: key-value pairs and frequency →](../22-maps/README.md)
+[← Previous](../20-sets/README.md) · [All chapters](../../README.md) · [Next →](../22-maps/README.md)

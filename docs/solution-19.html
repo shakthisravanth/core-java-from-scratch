@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Collections framework and Lists · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-collections-framework-and-lists">Worked solution — Collections framework and Lists</h1>
+<p><a href="practice-19.html">← Practice</a> · <a href="lesson-19.html">← Chapter</a></p>
+<p>Start with scores 60, 80, 90. Remove the score 80 by value, add 75, and display the list.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/19-collections-lists/solutions/ScoreList.java">ScoreList.java</a></p>
+<h4 id="scorelistjava">ScoreList.java</h4>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class ScoreList {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; scores = new ArrayList&lt;&gt;();
+        scores.add(60);
+        scores.add(80);
+        scores.add(90);
+        scores.remove(Integer.valueOf(80));
+        scores.add(75);
+        System.out.println(scores);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/ScoreList.java
+java -cp out ScoreList
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[60, 90, 75]
+</code></pre>
+<p>Using Integer.valueOf selects the object overload of remove.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

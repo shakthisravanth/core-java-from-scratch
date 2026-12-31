@@ -17,3 +17,17 @@ See [the recorded verification result](TEST_RESULTS.md).
 ## Maintain the visual walkthroughs
 
 All diagrams and the course banner are generated from editable configurations. See [Visuals: edit and regenerate](VISUALS.md) for the workflow.
+
+## Publish the course
+
+GitHub Pages serves the docs directory on main. Install the site renderer with `python3 -m pip install Markdown==3.8.2` in a virtual environment. After editing the lesson Markdown, animation configuration or player template, run these from the repository root.
+
+```bash
+python3 tools/generate_visuals.py
+python3 tools/build_site.py
+python3 tools/generate_visuals.py --check
+python3 tools/build_site.py --check
+python3 tools/verify_examples.py
+```
+
+Open docs/index.html to read locally. The player uses docs/player.html#ClassMarks for a direct example link. Commit generated pages together with their sources.

@@ -24,8 +24,14 @@ Try marks -1, 0, 100 and 101. Define whether rejected creations count.
 
 Write down your prediction, run the program and explain the first place where the result differs.
 
+## Mini project · Student records
+
+Create two students with private marks and a shared count of successful registrations. Validate marks before incrementing the count.
+
+**Acceptance check** — Update one student and verify that the other stays unchanged. Reject 101 without increasing the count.
+
 ### One last experiment
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Classes, objects and constructors](../09-classes-objects/README.md) · [Course index](../../README.md) · [Inheritance and super →](../11-inheritance/README.md)
+[← Previous](../09-classes-objects/README.md) · [All chapters](../../README.md) · [Next →](../11-inheritance/README.md)

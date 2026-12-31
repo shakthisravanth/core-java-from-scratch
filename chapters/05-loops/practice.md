@@ -28,4 +28,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Decision making: if, else and switch](../04-conditions/README.md) · [Course index](../../README.md) · [Methods: break a problem into smaller tasks →](../06-methods/README.md)
+[← Previous](../04-conditions/README.md) · [All chapters](../../README.md) · [Next →](../06-methods/README.md)

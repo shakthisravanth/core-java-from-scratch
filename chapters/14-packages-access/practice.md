@@ -28,4 +28,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Abstraction and interfaces](../13-abstraction-interfaces/README.md) · [Course index](../../README.md) · [Exception handling →](../15-exceptions/README.md)
+[← Previous](../13-abstraction-interfaces/README.md) · [All chapters](../../README.md) · [Next →](../15-exceptions/README.md)

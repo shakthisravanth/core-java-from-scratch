@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09. Classes, objects and constructors · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="09-classes-objects-and-constructors">09. Classes, objects and constructors</h1>
+<p><a href="lesson-08.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-10.html">Next →</a></p>
+<p><strong>Your goal</strong> — Distinguish creating an object from copying a reference.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Think about the student admission form used in a college. The form has a common design: name, roll number and course. Every student has different values. A class describes the design; each student admitted is a separate object.</p>
+<h3 id="from-class-to-object">From class to object</h3>
+<p>A class defines fields (state) and methods (behavior). An object is an instance of a class created with new. A reference variable lets you access that object.</p>
+<p>A constructor initialises a new object. It has the same name as the class and no return type, not even void. If a class declares no constructors, the compiler supplies a no-argument default constructor. Once you declare a constructor, that automatic one is not supplied.</p>
+<p>The this keyword refers to the current object. It helps distinguish a field from a method or constructor parameter with the same name.</p>
+<p>Two references can point to the same object. Changing that object's field through one reference can be observed through the other. When an object is no longer reachable, it can become eligible for garbage collection; Java does not promise exactly when it will be collected.</p>
+<hr />
+<h2 id="how-many-accounts-exist">How many accounts exist?</h2>
+<p>Each execution of <code>new Account(100)</code> creates a separate account. The constructor receives 100 and sets the field on that account. In <code>this.balance = balance</code>, the left side names the field and the right side names the parameter.</p>
+<p>Now draw two labels a and b pointing at one account. The assignment <code>b = a</code> copies the reference. A deposit through b updates the same balance visible through a. Reassigning b to a fresh account moves only that label. This is also why a method can change the fields of an object passed to it.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/09-classes-objects</code> for the commands below.</p>
+<h3 id="StudentDemo">Example 1 · StudentDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/09-classes-objects/examples/StudentDemo.java">StudentDemo.java</a></p>
+<pre><code class="language-java">class Student {
+    String name;
+    int rollNo;
+
+    Student(String name, int rollNo) {
+        this.name = name;
+        this.rollNo = rollNo;
+    }
+
+    void introduce() {
+        System.out.println(rollNo + &quot;: &quot; + name);
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student(&quot;Anu&quot;, 101);
+        Student s2 = new Student(&quot;Ravi&quot;, 102);
+        s1.introduce();
+        s2.introduce();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which fields belong to the second student?</p>
+<p><a class="cta" href="player.html#StudentDemo"><strong>Play StudentDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Allocate the first Student; s1 will refer to this object.</li>
+<li>The constructor stores Anu in the first object's own name field.</li>
+<li>Store 101 in the first object's rollNo.</li>
+<li>Construction completes. Assign the new object's reference to s1.</li>
+<li>Allocate a separate Student. s2 refers to object #2.</li>
+<li>The second constructor stores Ravi in its own name field.</li>
+<li>Store 102 without modifying the first student.</li>
+<li>Construction completes. Assign the new object's reference to s2.</li>
+<li>The receiver is object #1; introduce reads Anu and 101.</li>
+<li>The receiver is object #2; its fields produce the second line.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/StudentDemo.java
+java -cp out StudentDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">101: Anu
+102: Ravi
+</code></pre>
+<p>new creates two different Student objects. Each constructor gives that object's fields their initial values. introduce uses the fields of the object on which it is called.</p>
+<h3 id="BankAccountReference">Example 2 · BankAccountReference</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/09-classes-objects/examples/BankAccountReference.java">BankAccountReference.java</a></p>
+<pre><code class="language-java">class Account {
+    int balance;
+
+    Account(int balance) {
+        this.balance = balance;
+    }
+
+    void deposit(int amount) {
+        balance += amount;
+    }
+}
+
+public class BankAccountReference {
+    public static void main(String[] args) {
+        Account a = new Account(100);
+        Account b = a;
+        b.deposit(50);
+        System.out.println(a.balance);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which balance will the first reference see?</p>
+<p><a class="cta" href="player.html#BankAccountReference"><strong>Play BankAccountReference.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create a single Account object and store its reference in a.</li>
+<li>The constructor stores 100 in that object's balance.</li>
+<li>Copy the reference from a into b. No second Account is created.</li>
+<li>Call deposit through b, which points to the same Account.</li>
+<li>Add 50 to the existing 100. The single balance becomes 150.</li>
+<li>Reading through a sees the updated balance of 150.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/BankAccountReference.java
+java -cp out BankAccountReference
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">150
+</code></pre>
+<p>b = a copies the reference, not the Account object. Both variables refer to the same Account. Depositing through b changes the object that a can also see.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Replace Account b = a with Account b = new Account(100). What will a.balance show after b deposits 50?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>It stays at 100 because the deposit changed a separate account.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>A constructor is not a normal method and does not return anything. Do not add void before its name. Setting two references equal does not create a second object.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-09.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What is a class?</summary>
+<p>A definition of a type with its state and behavior.</p>
+</details>
+<details>
+<summary>Does b = a create a new object?</summary>
+<p>No. It copies a reference value.</p>
+</details>
+<hr />
+<p><a href="lesson-08.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-10.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

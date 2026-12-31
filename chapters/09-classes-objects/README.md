@@ -1,25 +1,12 @@
 # 09. Classes, objects and constructors
 
-[← Strings and StringBuilder](../08-strings/README.md) · [Course index](../../README.md) · [Static members and encapsulation →](../10-static-encapsulation/README.md)
+[← Previous](../08-strings/README.md) · [All chapters](../../README.md) · [Next →](../10-static-encapsulation/README.md)
 
-## Let's understand it first
+**Your goal** — Distinguish creating an object from copying a reference.
+
+## The problem
 
 Think about the student admission form used in a college. The form has a common design: name, roll number and course. Every student has different values. A class describes the design; each student admitted is a separate object.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which fields belong to the second student?
-
-<details>
-<summary>Watch StudentDemo.java step by step</summary>
-
-![new Student creates two distinct objects. Each introduce call reads the fields of its receiver.](../../assets/diagrams/09-classes-objects.svg)
-
-new Student creates two distinct objects. Each introduce call reads the fields of its receiver.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#StudentDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### From class to object
 
@@ -33,15 +20,19 @@ Two references can point to the same object. Changing that object's field throug
 
 ---
 
-## Learn by writing code
+## How many accounts exist?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Each execution of `new Account(100)` creates a separate account. The constructor receives 100 and sets the field on that account. In `this.balance = balance`, the left side names the field and the right side names the parameter.
+
+Now draw two labels a and b pointing at one account. The assignment `b = a` copies the reference. A deposit through b updates the same balance visible through a. Reassigning b to a fresh account moves only that label. This is also why a method can change the fields of an object passed to it.
+
+## Worked examples
+
+Open a terminal in `chapters/09-classes-objects` for the commands below.
 
 ### Example 1: StudentDemo
 
-**Source:** [StudentDemo.java](examples/StudentDemo.java)
-
-#### StudentDemo.java
+[StudentDemo.java](examples/StudentDemo.java)
 
 ```java
 class Student {
@@ -68,7 +59,38 @@ public class StudentDemo {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which fields belong to the second student?
+
+[**Play StudentDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#StudentDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![new Student creates two distinct objects. Each introduce call reads the fields of its receiver.](../../assets/diagrams/09-classes-objects.svg)
+
+new Student creates two distinct objects. Each introduce call reads the fields of its receiver.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Allocate the first Student; s1 will refer to this object.
+2. The constructor stores Anu in the first object's own name field.
+3. Store 101 in the first object's rollNo.
+4. Construction completes. Assign the new object's reference to s1.
+5. Allocate a separate Student. s2 refers to object #2.
+6. The second constructor stores Ravi in its own name field.
+7. Store 102 without modifying the first student.
+8. Construction completes. Assign the new object's reference to s2.
+9. The receiver is object #1; introduce reads Anu and 101.
+10. The receiver is object #2; its fields produce the second line.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/StudentDemo.java
@@ -86,24 +108,7 @@ new creates two different Student objects. Each constructor gives that object's 
 
 ### Example 2: BankAccountReference
 
-**Source:** [BankAccountReference.java](examples/BankAccountReference.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which balance will the first reference see?
-
-<details>
-<summary>Watch BankAccountReference.java step by step</summary>
-
-![b = a does not create another object; depositing through b changes the balance observed through a.](../../assets/diagrams/09-classes-objects-example-2.svg)
-
-b = a does not create another object; depositing through b changes the balance observed through a.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#BankAccountReference) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### BankAccountReference.java
+[BankAccountReference.java](examples/BankAccountReference.java)
 
 ```java
 class Account {
@@ -128,7 +133,34 @@ public class BankAccountReference {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which balance will the first reference see?
+
+[**Play BankAccountReference.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#BankAccountReference)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![b = a does not create another object; depositing through b changes the balance observed through a.](../../assets/diagrams/09-classes-objects-example-2.svg)
+
+b = a does not create another object; depositing through b changes the balance observed through a.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create a single Account object and store its reference in a.
+2. The constructor stores 100 in that object's balance.
+3. Copy the reference from a into b. No second Account is created.
+4. Call deposit through b, which points to the same Account.
+5. Add 50 to the existing 100. The single balance becomes 150.
+6. Reading through a sees the updated balance of 150.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/BankAccountReference.java
@@ -143,7 +175,18 @@ java -cp out BankAccountReference
 
 b = a copies the reference, not the Account object. Both variables refer to the same Account. Depositing through b changes the object that a can also see.
 
-## A common mistake
+## Debug it
+
+Replace Account b = a with Account b = new Account(100). What will a.balance show after b deposits 50?
+
+<details>
+<summary>Check your reasoning</summary>
+
+It stays at 100 because the deposit changed a separate account.
+
+</details>
+
+### A common mistake
 
 A constructor is not a normal method and does not return anything. Do not add void before its name. Setting two references equal does not create a second object.
 
@@ -169,4 +212,4 @@ No. It copies a reference value.
 
 ---
 
-[← Strings and StringBuilder](../08-strings/README.md) · [Course index](../../README.md) · [Static members and encapsulation →](../10-static-encapsulation/README.md)
+[← Previous](../08-strings/README.md) · [All chapters](../../README.md) · [Next →](../10-static-encapsulation/README.md)

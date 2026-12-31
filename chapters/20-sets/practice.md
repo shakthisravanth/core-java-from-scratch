@@ -28,4 +28,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Collections framework and Lists](../19-collections-lists/README.md) · [Course index](../../README.md) · [Queue, Deque and PriorityQueue →](../21-queues-deques/README.md)
+[← Previous](../19-collections-lists/README.md) · [All chapters](../../README.md) · [Next →](../21-queues-deques/README.md)

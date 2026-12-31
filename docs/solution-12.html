@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Polymorphism, override, Object and final · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-polymorphism-override-object-and-final">Worked solution — Polymorphism, override, Object and final</h1>
+<p><a href="practice-12.html">← Practice</a> · <a href="lesson-12.html">← Chapter</a></p>
+<p>Create Payment with pay(), and CashPayment and CardPayment subclasses that override it. Use one Payment reference to demonstrate both.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/12-polymorphism/solutions/PaymentDemo.java">PaymentDemo.java</a></p>
+<h4 id="paymentdemojava">PaymentDemo.java</h4>
+<pre><code class="language-java">class Payment {
+    void pay() {
+        System.out.println(&quot;Payment&quot;);
+    }
+}
+class CashPayment extends Payment {
+    @Override
+    void pay() { System.out.println(&quot;Cash paid&quot;); }
+}
+class CardPayment extends Payment {
+    @Override
+    void pay() { System.out.println(&quot;Card paid&quot;); }
+}
+
+public class PaymentDemo {
+    public static void main(String[] args) {
+        Payment p = new CashPayment();
+        p.pay();
+        p = new CardPayment();
+        p.pay();
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/PaymentDemo.java
+java -cp out PaymentDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Cash paid
+Card paid
+</code></pre>
+<p>Same reference type, different runtime implementations.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

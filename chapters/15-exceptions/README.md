@@ -1,25 +1,12 @@
 # 15. Exception handling
 
-[← Packages, imports and access modifiers](../14-packages-access/README.md) · [Course index](../../README.md) · [Reading and writing text files →](../16-file-handling/README.md)
+[← Previous](../14-packages-access/README.md) · [All chapters](../../README.md) · [Next →](../16-file-handling/README.md)
 
-## Let's understand it first
+**Your goal** — Follow an exception from its origin to the matching handler.
+
+## The problem
 
 Imagine an ATM where someone enters text instead of an amount. The application should not simply disappear; it should handle the problem and respond appropriately. Exceptions describe exceptional conditions during program execution.
-
-<!-- course-visual:start -->
-**Predict before watching.** What still runs after division fails?
-
-<details>
-<summary>Watch SafeDivision.java step by step</summary>
-
-![100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.](../../assets/diagrams/15-exceptions.svg)
-
-100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#SafeDivision) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Recover from a problem deliberately
 
@@ -33,15 +20,19 @@ Catch the most specific exception you can handle. Do not catch and silently igno
 
 ---
 
-## Learn by writing code
+## Where does execution resume?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+When integer division by zero throws ArithmeticException, the assignment cannot finish. Java skips the rest of that try block and searches for a matching catch. If the current method has no matching handler, the search continues in its caller. After a handled exception, execution ordinarily continues after the try, catch and finally structure.
+
+Use throw to signal a particular failure, such as an invalid age. A throws clause declares potential exceptions to a caller. Catch specific exceptions where you can explain the problem or recover.
+
+## Worked examples
+
+Open a terminal in `chapters/15-exceptions` for the commands below.
 
 ### Example 1: SafeDivision
 
-**Source:** [SafeDivision.java](examples/SafeDivision.java)
-
-#### SafeDivision.java
+[SafeDivision.java](examples/SafeDivision.java)
 
 ```java
 public class SafeDivision {
@@ -59,7 +50,34 @@ public class SafeDivision {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** What still runs after division fails?
+
+[**Play SafeDivision.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#SafeDivision)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.](../../assets/diagrams/15-exceptions.svg)
+
+100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The try block evaluates integer division with divisor zero.
+2. ArithmeticException is thrown before println can produce a number.
+3. Control transfers to the matching catch block.
+4. The catch block explains the invalid divisor.
+5. The finally block is executed after the handled exception.
+6. finally prints the completion message.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/SafeDivision.java
@@ -77,24 +95,7 @@ Integer division by zero raises ArithmeticException. Java skips the print operat
 
 ### Example 2: AgeValidation
 
-**Source:** [AgeValidation.java](examples/AgeValidation.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which call reaches the normal output?
-
-<details>
-<summary>Watch AgeValidation.java step by step</summary>
-
-![register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.](../../assets/diagrams/15-exceptions-example-2.svg)
-
-register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#AgeValidation) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### AgeValidation.java
+[AgeValidation.java](examples/AgeValidation.java)
 
 ```java
 public class AgeValidation {
@@ -115,7 +116,35 @@ public class AgeValidation {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which call reaches the normal output?
+
+[**Play AgeValidation.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#AgeValidation)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.](../../assets/diagrams/15-exceptions-example-2.svg)
+
+register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Pass 15 to the register method.
+2. 15 < 18 is true; enter the invalid-age branch.
+3. Throw the exception; the current register call ends before printing Registered.
+4. main catches the exception and prints its message.
+5. Pass valid age 20 into a new method call.
+6. 20 < 18 is false; skip the throw statement.
+7. The valid call reaches the print statement.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/AgeValidation.java
@@ -131,7 +160,18 @@ Registered
 
 register rejects invalid age by throwing an exception. The caller decides how to handle that specific error. The valid call proceeds normally.
 
-## A common mistake
+## Debug it
+
+Why does a second input never get checked when the first input throws?
+
+<details>
+<summary>Check your reasoning</summary>
+
+If both calls are inside the same try, the first failure skips the second call. Give each attempt its own handling boundary.
+
+</details>
+
+### A common mistake
 
 Do not place catch (Exception e) before a catch for one of its subclasses: the latter becomes unreachable. finally is not an unconditional guarantee in unusual situations such as a JVM terminating abruptly.
 
@@ -157,4 +197,4 @@ No.
 
 ---
 
-[← Packages, imports and access modifiers](../14-packages-access/README.md) · [Course index](../../README.md) · [Reading and writing text files →](../16-file-handling/README.md)
+[← Previous](../14-packages-access/README.md) · [All chapters](../../README.md) · [Next →](../16-file-handling/README.md)

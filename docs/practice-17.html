@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice — Multithreading fundamentals · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="practice-multithreading-fundamentals">Practice — Multithreading fundamentals</h1>
+<p><a href="lesson-17.html">← Chapter</a></p>
+<h2 id="practice-problem">Practice problem</h2>
+<p>Start a worker that prints Report generated. Wait for it to finish and then print Report sent.</p>
+<p><strong>Expected output</strong></p>
+<pre><code class="language-text">Report generated
+Report sent
+</code></pre>
+<p>Write your own program first. When you are ready, <a href="solution-17.html">check the worked solution</a>.</p>
+<h2 id="independent-challenge">Independent challenge</h2>
+<p>Create two workers that increment one shared synchronized counter 100 times each. Wait for both and print the result. Then explain the difference if synchronization is removed.</p>
+<h3 id="check-your-work">Check your work</h3>
+<p>Two workers × 100 must yield 200 after both joins. Explain why an unsafe run can also happen to print 200.</p>
+<p>Write down your prediction, run the program and explain the first place where the result differs.</p>
+<h3 id="one-last-experiment">One last experiment</h3>
+<p>Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.</p>
+<p><a href="lesson-16.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-18.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

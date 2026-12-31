@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Operators and type conversion · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-operators-and-type-conversion">Worked solution — Operators and type conversion</h1>
+<p><a href="practice-03.html">← Practice</a> · <a href="lesson-03.html">← Chapter</a></p>
+<p>Two friends order 3 sandwiches at Rs. 70 each and get a Rs. 20 discount. Print the bill and each person's share.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/03-operators-conversion/solutions/CafeShare.java">CafeShare.java</a></p>
+<h4 id="cafesharejava">CafeShare.java</h4>
+<pre><code class="language-java">public class CafeShare {
+    public static void main(String[] args) {
+        int total = 3 * 70 - 20;
+        double share = (double) total / 2;
+        System.out.println(&quot;Bill: &quot; + total);
+        System.out.println(&quot;Each pays: &quot; + share);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/CafeShare.java
+java -cp out CafeShare
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Bill: 190
+Each pays: 95.0
+</code></pre>
+<p>The calculation keeps the total as a whole number, then divides in decimal.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

@@ -25,8 +25,14 @@ Test maxOfTwo(-8,-3) and (4,4). Expect -3 and 4.
 
 Write down your prediction, run the program and explain the first place where the result differs.
 
+## Mini project · Wallet menu
+
+Use a loop to offer deposit, withdraw and exit. Write a method that returns the new balance after a valid withdrawal. Reject nonpositive amounts and overdrafts.
+
+**Acceptance check** — Start at 50. Deposit 20, withdraw 60 and attempt 11. The final balance should be 10.
+
 ### One last experiment
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Loops: repeating work without repeating code](../05-loops/README.md) · [Course index](../../README.md) · [Arrays: storing several values under one name →](../07-arrays/README.md)
+[← Previous](../05-loops/README.md) · [All chapters](../../README.md) · [Next →](../07-arrays/README.md)

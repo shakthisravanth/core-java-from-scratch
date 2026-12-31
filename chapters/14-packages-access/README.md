@@ -1,25 +1,12 @@
 # 14. Packages, imports and access modifiers
 
-[← Abstraction and interfaces](../13-abstraction-interfaces/README.md) · [Course index](../../README.md) · [Exception handling →](../15-exceptions/README.md)
+[← Previous](../13-abstraction-interfaces/README.md) · [All chapters](../../README.md) · [Next →](../15-exceptions/README.md)
 
-## Let's understand it first
+**Your goal** — Connect a package name to its source path and classpath root.
+
+## The problem
 
 A college keeps student files, staff files and accounts files in separate sections. Large Java applications organise related classes in packages in much the same way. Packages help avoid naming conflicts and control accessibility.
-
-<!-- course-visual:start -->
-**Predict before watching.** Where can the private field be read?
-
-<details>
-<summary>Watch PackageDemo.java step by step</summary>
-
-![The import resolves Course from training; its private name is initialized inside Course and read through display().](../../assets/diagrams/14-packages-access.svg)
-
-The import resolves Course from training; its private name is initialized inside Course and read through display().
-
-</details>
-
-[Open the offline player file](../../docs/index.html#PackageDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Organising source files
 
@@ -40,13 +27,19 @@ Compile a package program with -d out to place class files in package directorie
 
 ---
 
-## Learn by writing code
+## Where does Java look for a class?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+The declaration `package training;` gives Course the full name training.Course. The import lets another file use the shorter name Course. Compiling with `-d out` creates the package directories under out. Check for `out/training/Course.class` after compilation.
+
+The classpath points at the folder above training. Java appends the package path when looking for the class. Imports help the compiler resolve names. Access modifiers still govern whether the caller can use a field, method or constructor.
+
+## Worked examples
+
+Open a terminal in `chapters/14-packages-access` for the commands below.
 
 ### Example 1: PackageDemo
 
-**Source:** [PackageDemo.java](examples/PackageDemo.java) · [Course.java](examples/training/Course.java)
+[PackageDemo.java](examples/PackageDemo.java) · [Course.java](examples/training/Course.java)
 
 #### PackageDemo.java
 
@@ -79,7 +72,33 @@ public class Course {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Where can the private field be read?
+
+[**Play PackageDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#PackageDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![The import resolves Course from training; its private name is initialized inside Course and read through display().](../../assets/diagrams/14-packages-access.svg)
+
+The import resolves Course from training; its private name is initialized inside Course and read through display().
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The import lets PackageDemo use the simple class name Course.
+2. Call Course's public constructor with the name Core Java.
+3. Code inside Course sets the private field.
+4. The public display method is accessible from PackageDemo.
+5. Course itself can read its private field and print the result.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/PackageDemo.java examples/training/Course.java
@@ -96,22 +115,7 @@ Course lives in the training package. The public constructor and method allow th
 
 ### Example 2: AccessDemo
 
-**Source:** [AccessDemo.java](examples/AccessDemo.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which method gives the caller access?
-
-<details>
-<summary>Watch AccessDemo.java step by step</summary>
-
-![AccessDemo reads department directly and obtains the private secret only through getSecret().](../../assets/diagrams/14-packages-access-example-2.svg)
-
-AccessDemo reads department directly and obtains the private secret only through getSecret().
-
-</details>
-
-[Open the offline player file](../../docs/index.html#AccessDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
+[AccessDemo.java](examples/AccessDemo.java)
 
 #### AccessDemo.java
 
@@ -133,7 +137,33 @@ public class AccessDemo {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which method gives the caller access?
+
+[**Play AccessDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#AccessDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![AccessDemo reads department directly and obtains the private secret only through getSecret().](../../assets/diagrams/14-packages-access-example-2.svg)
+
+AccessDemo reads department directly and obtains the private secret only through getSecret().
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create LocalDetails. Both fields are initialized in the object.
+2. The caller is in the same package, so department is accessible.
+3. Use the public getter rather than directly accessing private secret.
+4. Inside LocalDetails, the method can read secret and return its value.
+5. The caller prints the returned value, internal.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/AccessDemo.java
@@ -149,7 +179,18 @@ internal
 
 LocalDetails.department has package-private access and the two classes are in the same package. The private field is reached through an accessible method.
 
-## A common mistake
+## Debug it
+
+Why can an imported class still reject access to a private field?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Importing resolves the type name. Read the value through an accessible method supplied by the class.
+
+</details>
+
+### A common mistake
 
 A package statement is not the same as import. The package declares where a type belongs; import lets you refer to a type defined elsewhere. Keep public class names and file names aligned.
 
@@ -175,4 +216,4 @@ Package-private.
 
 ---
 
-[← Abstraction and interfaces](../13-abstraction-interfaces/README.md) · [Course index](../../README.md) · [Exception handling →](../15-exceptions/README.md)
+[← Previous](../13-abstraction-interfaces/README.md) · [All chapters](../../README.md) · [Next →](../15-exceptions/README.md)

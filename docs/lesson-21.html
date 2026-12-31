@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21. Queue, Deque and PriorityQueue · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="21-queue-deque-and-priorityqueue">21. Queue, Deque and PriorityQueue</h1>
+<p><a href="lesson-20.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-22.html">Next →</a></p>
+<p><strong>Your goal</strong> — Choose which end of a queue should receive and release items.</p>
+<h2 id="the-problem">The problem</h2>
+<p>At a railway ticket counter, the person who arrived first should normally be served first. In an undo operation, the most recent action should be undone first. These are two different requirements, and Java offers suitable collections for them.</p>
+<h3 id="queue-first-in-first-out">Queue: first in, first out</h3>
+<p>For a normal FIFO queue, items enter at the rear and leave at the front.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behavior for a normal queue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>offer(value)</td>
+<td>Insert an item, returns success status</td>
+</tr>
+<tr>
+<td>peek()</td>
+<td>Read the head without removing, null if empty</td>
+</tr>
+<tr>
+<td>poll()</td>
+<td>Remove and return the head, null if empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>add/remove/element are related operations but may throw when capacity or emptiness rules prevent the operation. For beginner programs, offer/poll/peek make empty handling simple.</p>
+<h3 id="deque-both-ends">Deque: both ends</h3>
+<p>Deque (double-ended queue) can add and remove at both ends. Use ArrayDeque for a simple stack or FIFO queue. For stack behavior, push adds to the front and pop removes from the front (throws if empty); peek reads without removing.</p>
+<h3 id="priorityqueue-by-priority-not-arrival-order">PriorityQueue: by priority, not arrival order</h3>
+<p>A PriorityQueue returns the least element according to its ordering by default. Repeated poll calls retrieve items in priority order. Do not assume printing or iterating a PriorityQueue displays sorted order. It can be customised with a Comparator.</p>
+<hr />
+<h2 id="who-leaves-first">Who leaves first?</h2>
+<p>Offer A, B and C to a FIFO queue. Poll returns A and peek then shows B without removing it. For an undo stack, push the same three actions onto a deque. Pop removes C because it is the most recent action.</p>
+<p>PriorityQueue chooses the next item by its ordering rule. With natural integer order, inserting 3, 1 and 2 makes 1 the head. Repeated poll calls reveal priority order. A loop over the underlying queue can show a different sequence.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/21-queues-deques</code> for the commands below.</p>
+<h3 id="TicketCounter">Example 1 · TicketCounter</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/21-queues-deques/examples/TicketCounter.java">TicketCounter.java</a></p>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class TicketCounter {
+    public static void main(String[] args) {
+        Queue&lt;String&gt; waiting = new ArrayDeque&lt;&gt;();
+        waiting.offer(&quot;Anu&quot;);
+        waiting.offer(&quot;Ravi&quot;);
+        waiting.offer(&quot;Meera&quot;);
+        System.out.println(&quot;Next: &quot; + waiting.peek());
+        System.out.println(&quot;Served: &quot; + waiting.poll());
+        System.out.println(&quot;Next: &quot; + waiting.peek());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which ticket leaves first?</p>
+<p><a class="cta" href="player.html#TicketCounter"><strong>Play TicketCounter.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Begin with an empty queue.</li>
+<li>Anu joins the empty queue at its front.</li>
+<li>Ravi joins behind Anu at the rear.</li>
+<li>Meera joins behind Ravi.</li>
+<li>peek reads Anu without removing the front element.</li>
+<li>poll removes Anu. Ravi and Meera advance in the logical queue.</li>
+<li>Ravi is now the front. peek leaves Ravi in the queue.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/TicketCounter.java
+java -cp out TicketCounter
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Next: Anu
+Served: Anu
+Next: Ravi
+</code></pre>
+<p>offer adds at the back of this FIFO queue. peek checks the next person and poll serves/removes that person.</p>
+<h3 id="UndoAndPriority">Example 2 · UndoAndPriority</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/21-queues-deques/examples/UndoAndPriority.java">UndoAndPriority.java</a></p>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.PriorityQueue;
+import java.util.Queue;
+
+public class UndoAndPriority {
+    public static void main(String[] args) {
+        Deque&lt;String&gt; actions = new ArrayDeque&lt;&gt;();
+        actions.push(&quot;Type name&quot;);
+        actions.push(&quot;Type address&quot;);
+        System.out.println(&quot;Undo: &quot; + actions.pop());
+        Queue&lt;Integer&gt; priorities = new PriorityQueue&lt;&gt;();
+        priorities.offer(3);
+        priorities.offer(1);
+        priorities.offer(2);
+        while (!priorities.isEmpty()) {
+            System.out.println(priorities.poll());
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which action is undone first?</p>
+<p><a class="cta" href="player.html#UndoAndPriority"><strong>Play UndoAndPriority.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Push the first action to the top.</li>
+<li>Push Type address on top; Type name is below it.</li>
+<li>Pop the top action, Type address. Type name becomes the top.</li>
+<li>Insert 3 as the only priority element.</li>
+<li>Insert 1; restore min-heap order so the smallest value is at the root.</li>
+<li>Insert 2 as another child. The minimum remains 1.</li>
+<li>poll returns 1. Move 2 into the root to restore heap order.</li>
+<li>poll returns 2; 3 is now the only remaining element.</li>
+<li>poll returns 3. The priority queue is empty.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/UndoAndPriority.java
+java -cp out UndoAndPriority
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Undo: Type address
+1
+2
+3
+</code></pre>
+<p>Stack behavior removes the latest action. The priority queue removes the least number first, regardless of the insertion order.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>What happens when a queue is empty and you call remove()?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>It throws NoSuchElementException. For an ArrayDeque, poll returns null and lets the caller handle an empty queue explicitly.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>poll on an empty queue returns null, whereas pop on an empty Deque throws. Check emptiness when necessary. ArrayDeque does not permit null elements.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-21.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What does FIFO mean?</summary>
+<p>First in, first out.</p>
+</details>
+<details>
+<summary>What does peek do?</summary>
+<p>Reads the head without removing it.</p>
+</details>
+<hr />
+<p><a href="lesson-20.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-22.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

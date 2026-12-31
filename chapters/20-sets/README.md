@@ -1,25 +1,12 @@
 # 20. Sets: uniqueness and ordering
 
-[← Collections framework and Lists](../19-collections-lists/README.md) · [Course index](../../README.md) · [Queue, Deque and PriorityQueue →](../21-queues-deques/README.md)
+[← Previous](../19-collections-lists/README.md) · [All chapters](../../README.md) · [Next →](../21-queues-deques/README.md)
 
-## Let's understand it first
+**Your goal** — Explain how a set decides whether to accept a value.
+
+## The problem
 
 At a workshop, a student may submit the attendance form twice. We want to count each registration ID once. A Set is ideal when the requirement is uniqueness rather than storing duplicate entries.
-
-<!-- course-visual:start -->
-**Predict before watching.** Will registering the same ID twice increase the size?
-
-<details>
-<summary>Watch UniqueRegistration.java step by step</summary>
-
-![S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.](../../assets/diagrams/20-sets.svg)
-
-S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#UniqueRegistration) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Set implementations
 
@@ -37,15 +24,19 @@ Use a Set instead of repeatedly searching a List for duplicate detection when un
 
 ---
 
-## Learn by writing code
+## What makes two entries duplicates?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+A HashSet first uses a hash code to narrow the search, then checks equality among candidates. Equal objects must have the same hash code. Different objects can share a hash code. For a student identified by roll number, define equals and hashCode consistently from that stable identifier.
+
+LinkedHashSet keeps insertion order. TreeSet uses its ordering comparison to decide whether an entry is already present. If a comparison uses marks alone, two students with equal marks could collapse into a single entry. Add a roll number tie-breaker when both students must remain.
+
+## Worked examples
+
+Open a terminal in `chapters/20-sets` for the commands below.
 
 ### Example 1: UniqueRegistration
 
-**Source:** [UniqueRegistration.java](examples/UniqueRegistration.java)
-
-#### UniqueRegistration.java
+[UniqueRegistration.java](examples/UniqueRegistration.java)
 
 ```java
 import java.util.LinkedHashSet;
@@ -63,7 +54,35 @@ public class UniqueRegistration {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Will registering the same ID twice increase the size?
+
+[**Play UniqueRegistration.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#UniqueRegistration)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.](../../assets/diagrams/20-sets.svg)
+
+S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The set begins empty.
+2. S101 is not present: insert it and return true.
+3. S102 is new, so insert it after S101.
+4. S101 reaches the membership check. It is already present.
+5. Reject the duplicate; add returns false and size stays 2.
+6. LinkedHashSet displays unique IDs in insertion order.
+7. The duplicate never increased the count.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/UniqueRegistration.java
@@ -84,24 +103,7 @@ Adding S101 twice does not increase the size. LinkedHashSet preserves the order 
 
 ### Example 2: UniqueSortedMarks
 
-**Source:** [UniqueSortedMarks.java](examples/UniqueSortedMarks.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Where do duplicate marks appear in the result?
-
-<details>
-<summary>Watch UniqueSortedMarks.java step by step</summary>
-
-![HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.](../../assets/diagrams/20-sets-example-2.svg)
-
-HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#UniqueSortedMarks) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### UniqueSortedMarks.java
+[UniqueSortedMarks.java](examples/UniqueSortedMarks.java)
 
 ```java
 import java.util.HashSet;
@@ -123,7 +125,36 @@ public class UniqueSortedMarks {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Where do duplicate marks appear in the result?
+
+[**Play UniqueSortedMarks.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#UniqueSortedMarks)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.](../../assets/diagrams/20-sets-example-2.svg)
+
+HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Add 80 to the HashSet.
+2. Add 60 as a separate unique member.
+3. The second 80 is rejected; there are still only two members.
+4. 60 is a member, so contains returns true.
+5. Two unique values remain.
+6. Construct a TreeSet whose iteration order is 60, then 80.
+7. Insert the new value into its sorted position between 60 and 80.
+8. TreeSet's iteration order produces the ascending values.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/UniqueSortedMarks.java
@@ -140,7 +171,18 @@ true
 
 We do not depend on HashSet iteration order. TreeSet orders the unique numbers in natural ascending order.
 
-## A common mistake
+## Debug it
+
+Why does the first printed value change after switching set implementations?
+
+<details>
+<summary>Check your reasoning</summary>
+
+A HashSet makes no iteration-order promise. Choose LinkedHashSet for arrival order or TreeSet for sorted order.
+
+</details>
+
+### A common mistake
 
 A HashSet does not promise insertion or sorted order. Choose LinkedHashSet or TreeSet when that requirement is important. A Set has no List-style get(index) method.
 
@@ -166,4 +208,4 @@ TreeSet.
 
 ---
 
-[← Collections framework and Lists](../19-collections-lists/README.md) · [Course index](../../README.md) · [Queue, Deque and PriorityQueue →](../21-queues-deques/README.md)
+[← Previous](../19-collections-lists/README.md) · [All chapters](../../README.md) · [Next →](../21-queues-deques/README.md)

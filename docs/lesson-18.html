@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18. Wrapper classes and generics · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="18-wrapper-classes-and-generics">18. Wrapper classes and generics</h1>
+<p><a href="lesson-17.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-19.html">Next →</a></p>
+<p><strong>Your goal</strong> — Keep a container type-safe and identify automatic conversions.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A library wants a box that stores books, and a classroom wants a box that stores notebooks. Rather than writing a new storage class for every kind of object, we can describe the type of contents when we use it. This is what generics allow.</p>
+<h3 id="primitive-and-wrapper-types">Primitive and wrapper types</h3>
+<p>Java provides classes for primitive values: Integer for int, Double for double, Boolean for boolean, Character for char and similar wrappers for the other primitives.</p>
+<p>Autoboxing lets Java convert a primitive value to its wrapper as needed. Unboxing converts a wrapper back to a primitive. Wrappers are objects and can be null; unboxing null throws a NullPointerException. Use equals for comparing wrapper contents instead of relying on == between wrapper objects.</p>
+<h3 id="generics-provide-type-safety">Generics provide type safety</h3>
+<p>A generic class or method accepts a type parameter. <code>Box&lt;String&gt;</code> can store a String, <code>Box&lt;Integer&gt;</code> can store an Integer. The compiler helps catch incorrect types before the program runs.</p>
+<p>Generic type arguments are reference types, not primitive types. Write <code>Box&lt;Integer&gt;</code>, not <code>Box&lt;int&gt;</code>. Avoid raw types like Box without a type argument; they lose useful compile-time checks.</p>
+<p>A generic method declares its own type parameter before its return type. This helps reuse a method with several types while preserving their type information at compile time.</p>
+<hr />
+<h2 id="what-does-the-type-parameter-promise">What does the type parameter promise?</h2>
+<p>A <code>Box&lt;String&gt;</code> accepts a String and returns a String. A <code>Box&lt;Integer&gt;</code> uses the same implementation but enforces a different element type. Java can wrap a primitive int into Integer on assignment and unpack it when arithmetic needs a primitive. A null Integer cannot be unpacked into a number.</p>
+<p>A bound such as <code>T extends Number</code> lets the implementation call Number methods. A parameter of type <code>List&lt;? extends Number&gt;</code> can read numbers from different numeric lists. Adding an arbitrary number is unsafe because the concrete list might accept only integers.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/18-wrappers-generics</code> for the commands below.</p>
+<h3 id="WrapperDemo">Example 1 · WrapperDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/18-wrappers-generics/examples/WrapperDemo.java">WrapperDemo.java</a></p>
+<pre><code class="language-java">public class WrapperDemo {
+    public static void main(String[] args) {
+        int marks = 85;
+        Integer boxed = marks;
+        int again = boxed;
+        int parsed = Integer.parseInt(&quot;42&quot;);
+        System.out.println(boxed);
+        System.out.println(again + parsed);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> When does an Integer become an int?</p>
+<p><a class="cta" href="player.html#WrapperDemo"><strong>Play WrapperDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Autoboxing converts the primitive value 85 to an Integer reference.</li>
+<li>Unboxing obtains the primitive int value 85.</li>
+<li>Parse numeric text to produce the primitive int 42.</li>
+<li>Printing the wrapper displays 85.</li>
+<li>Add the two primitive values: 85 + 42 = 127.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/WrapperDemo.java
+java -cp out WrapperDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">85
+127
+</code></pre>
+<p>Java boxes marks into an Integer object, unboxes it to an int, and parses the number in a String.</p>
+<h3 id="StorageBox">Example 2 · StorageBox</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/18-wrappers-generics/examples/StorageBox.java">StorageBox.java</a></p>
+<pre><code class="language-java">class Box&lt;T&gt; {
+    private T value;
+    void put(T value) { this.value = value; }
+    T get() { return value; }
+}
+
+public class StorageBox {
+    public static void main(String[] args) {
+        Box&lt;String&gt; name = new Box&lt;&gt;();
+        name.put(&quot;Anu&quot;);
+        Box&lt;Integer&gt; marks = new Box&lt;&gt;();
+        marks.put(90);
+        System.out.println(name.get());
+        System.out.println(marks.get());
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What type does the second get return?</p>
+<p><a class="cta" href="player.html#StorageBox"><strong>Play StorageBox.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>The compiler checks that the first box is used with String values.</li>
+<li>Anu matches String; put stores it inside the name box.</li>
+<li>Create an independent Integer box.</li>
+<li>90 is autoboxed and passed to put for the Integer box.</li>
+<li>get on <code>Box&lt;String&gt;</code> returns the name String.</li>
+<li>get on <code>Box&lt;Integer&gt;</code> returns its Integer value.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/StorageBox.java
+java -cp out StorageBox
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Anu
+90
+</code></pre>
+<p>T is a type parameter. For <code>Box&lt;String&gt;</code>, put accepts String and get returns String. For <code>Box&lt;Integer&gt;</code>, Java uses Integer instead. This is preparation for <code>List&lt;String&gt;</code> and <code>Map&lt;Integer, String&gt;</code>.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does <code>Box&lt;int&gt;</code> fail to compile?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Type arguments must be reference types. Use Integer and let boxing handle primitive values.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Integer a = null; int b = a; compiles but fails at runtime because null cannot be unboxed. A generic container cannot use int as its type parameter. Prefer typed containers over raw types.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-18.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Can `List<int>` be used?</summary>
+<p>No. Use <code>List&lt;Integer&gt;</code>.</p>
+</details>
+<details>
+<summary>What does generics help catch?</summary>
+<p>Incorrect element types at compile time.</p>
+</details>
+<hr />
+<p><a href="lesson-17.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-19.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

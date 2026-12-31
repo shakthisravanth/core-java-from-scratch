@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Methods: break a problem into smaller tasks · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-methods-break-a-problem-into-smaller-tasks">Worked solution — Methods: break a problem into smaller tasks</h1>
+<p><a href="practice-06.html">← Practice</a> · <a href="lesson-06.html">← Chapter</a></p>
+<p>Create isEven(int number) that returns true for even numbers. Call it with 12 and 7.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/06-methods/solutions/EvenCheck.java">EvenCheck.java</a></p>
+<h4 id="evencheckjava">EvenCheck.java</h4>
+<pre><code class="language-java">public class EvenCheck {
+    static boolean isEven(int number) {
+        return number % 2 == 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isEven(12));
+        System.out.println(isEven(7));
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/EvenCheck.java
+java -cp out EvenCheck
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">true
+false
+</code></pre>
+<p>The method returns the result of the comparison. main chooses how to display it.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

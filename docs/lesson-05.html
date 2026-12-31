@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05. Loops: repeating work without repeating code · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="05-loops-repeating-work-without-repeating-code">05. Loops: repeating work without repeating code</h1>
+<p><a href="lesson-04.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-06.html">Next →</a></p>
+<p><strong>Your goal</strong> — Trace the condition, body and update separately.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Suppose you have to send a welcome message to five students. You could write the same print statement five times. But what if there are 6500 students? A loop lets one piece of code run repeatedly.</p>
+<h3 id="choose-the-loop-that-matches-the-job">Choose the loop that matches the job</h3>
+<ul>
+<li>Use for when the number of repetitions is known.</li>
+<li>Use while when repetition depends on a condition that may change.</li>
+<li>Use do-while when the body must run at least once, such as showing a menu before asking whether to continue.</li>
+</ul>
+<p>A for loop has initialisation, condition and update. Think: start → check → execute → update → check again. The condition decides whether the body will run. A nested loop puts one loop inside another.</p>
+<p>break stops the nearest loop; continue skips the rest of the current iteration. They are not interchangeable.</p>
+<h3 id="dry-run-count-from-1-to-3">Dry run: count from 1 to 3</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>i &lt;= 3</th>
+<th>Printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>true</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>true</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>true</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>false</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>A dry run simply means executing the program on paper. If you understand the loop on paper, writing it in Java becomes much easier.</p>
+<hr />
+<h2 id="when-does-the-next-iteration-begin">When does the next iteration begin?</h2>
+<p>Think of the condition as a question Java asks before every visit to a for-loop body. Initialisation happens once. After the body finishes, Java applies the update and asks again. The last test matters even when it prints nothing.</p>
+<p>For a wallet with 30 and a cost of 10, the successive balances after purchase are 20, 10 and 0. A condition of <code>balance &gt;= cost</code> permits the last purchase. A strict greater-than comparison leaves 10 unused. A menu that must appear before the user can choose belongs in a do-while loop.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/05-loops</code> for the commands below.</p>
+<h3 id="WelcomeMessages">Example 1 · WelcomeMessages</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/05-loops/examples/WelcomeMessages.java">WelcomeMessages.java</a></p>
+<pre><code class="language-java">public class WelcomeMessages {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.println(&quot;Welcome student &quot; + i);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> What is the last number printed, and which value fails the test?</p>
+<p><a class="cta" href="player.html#WelcomeMessages"><strong>Play WelcomeMessages.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Initialise i to 1 before the first condition check.</li>
+<li>Check 1 &lt;= 3: true, so enter the body.</li>
+<li>Execute the body for i = 1.</li>
+<li>i++ changes 1 to 2; return to the check.</li>
+<li>Check 2 &lt;= 3: true, so enter the body.</li>
+<li>Execute the body for i = 2.</li>
+<li>i++ changes 2 to 3; return to the check.</li>
+<li>Check 3 &lt;= 3: true, so enter the body.</li>
+<li>Execute the body for i = 3.</li>
+<li>i++ changes 3 to 4; return to the check.</li>
+<li>4 &lt;= 3 is false. Exit the loop without executing the body.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/WelcomeMessages.java
+java -cp out WelcomeMessages
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Welcome student 1
+Welcome student 2
+Welcome student 3
+</code></pre>
+<p>Initialise i once, check the condition before every iteration and increment after the body.</p>
+<h3 id="WalletAndMenu">Example 2 · WalletAndMenu</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/05-loops/examples/WalletAndMenu.java">WalletAndMenu.java</a></p>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class WalletAndMenu {
+    public static void main(String[] args) {
+        int balance = 30;
+        while (balance &gt;= 10) {
+            balance -= 10;
+            System.out.println(&quot;Remaining: &quot; + balance);
+        }
+        Scanner sc = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println(&quot;Menu shown&quot;);
+            System.out.println(&quot;Enter choice (0 to exit):&quot;);
+            if (!sc.hasNextInt()) {
+                System.out.println(&quot;Please enter a whole number.&quot;);
+                break;
+            }
+            choice = sc.nextInt();
+        } while (choice != 0);
+        sc.close();
+        for (int n = 1; n &lt;= 5; n++) {
+            if (n == 2) continue;
+            if (n == 4) break;
+            System.out.println(n);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which value does continue skip and which ends the loop?</p>
+<p><a class="cta" href="player.html#WalletAndMenu"><strong>Play WalletAndMenu.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>30 &gt;= 10 is true. Enter the while body.</li>
+<li>Subtract 10 from balance, changing it from 30 to 20.</li>
+<li>Print the remaining balance, 20.</li>
+<li>20 &gt;= 10 is true. Enter the while body.</li>
+<li>Subtract 10 from balance, changing it from 20 to 10.</li>
+<li>Print the remaining balance, 10.</li>
+<li>10 &gt;= 10 is true. Enter the while body.</li>
+<li>Subtract 10 from balance, changing it from 10 to 0.</li>
+<li>Print the remaining balance, 0.</li>
+<li>0 &gt;= 10 is false; leave the while loop.</li>
+<li>do-while executes the body at least once, before checking choice.</li>
+<li>Display the prompt and wait for the next numeric choice.</li>
+<li>Assume the learner enters 1; Scanner stores it in choice.</li>
+<li>1 != 0 is true, so return to the menu body.</li>
+<li>The menu is printed again.</li>
+<li>Display the prompt and wait for the next numeric choice.</li>
+<li>Assume the next input is 0.</li>
+<li>0 != 0 is false. The menu loop ends.</li>
+<li>Begin the final for loop with n = 1.</li>
+<li>n = 1 is printed.</li>
+<li>At n = 2, continue skips the print and moves to the update.</li>
+<li>n = 3 does not match either condition, so print it.</li>
+<li>At n = 4, break exits the for loop; 5 is never reached.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/WalletAndMenu.java
+java -cp out WalletAndMenu
+</code></pre>
+<p><strong>Input:</strong></p>
+<pre><code class="language-text">1
+0
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Remaining: 20
+Remaining: 10
+Remaining: 0
+Menu shown
+Enter choice (0 to exit):
+Menu shown
+Enter choice (0 to exit):
+1
+3
+</code></pre>
+<p>The wallet loop stops when the balance is too small. The menu always runs at least once, reads a choice each time, and repeats while the choice is non-zero. Entering 0 exits the menu; an invalid number also stops it. Here, 1 shows the menu again and 0 exits. The last loop skips 2 and stops at 4.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>What goes wrong if a while loop reaches continue before incrementing its counter?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The same value can trigger continue forever. Move the update before that path or put it in a for-loop update clause.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>An infinite loop may happen if your condition never becomes false. Always identify what changes every iteration. Be careful with &lt; versus &lt;=: they differ at the boundary.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-05.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Which loop runs its body at least once?</summary>
+<p>do-while.</p>
+</details>
+<details>
+<summary>What does continue do?</summary>
+<p>Skips to the next iteration of the nearest loop.</p>
+</details>
+<hr />
+<p><a href="lesson-04.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-06.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

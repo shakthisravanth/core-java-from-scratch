@@ -1,25 +1,12 @@
 # 02. Variables, data types and user input
 
-[← Your first Java program](../01-first-java-program/README.md) · [Course index](../../README.md) · [Operators and type conversion →](../03-operators-conversion/README.md)
+[← Previous](../01-first-java-program/README.md) · [All chapters](../../README.md) · [Next →](../03-operators-conversion/README.md)
 
-## Let's understand it first
+**Your goal** — Choose a type for a value and validate keyboard input.
+
+## The problem
 
 When you order food online, the application remembers your name, quantity, price and whether payment is complete. Each value needs a place to live. In Java, that place has a name and a type.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which variable holds a single character?
-
-<details>
-<summary>Watch StudentDetails.java step by step</summary>
-
-![Java assigns values to declared variables one at a time, then reads them to print.](../../assets/diagrams/02-variables-types-input.svg)
-
-Java assigns values to declared variables one at a time, then reads them to print.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#StudentDetails) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Variables are named places for values
 
@@ -43,15 +30,19 @@ A useful way to understand any program is Input → Processing → Output. Start
 
 ---
 
-## Learn by writing code
+## How does a typed value become a number?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+A keyboard supplies characters. With input `3`, `hasNextInt()` checks whether the next token fits in an int. The token stays available until `nextInt()` consumes it. A second check asks whether the number makes sense for an order. Zero passes the first check and fails the second.
+
+An `int` can hold 2,147,483,647 at most. A hundred million items at 25 each exceed that. Casting the first operand to `long` makes Java do the multiplication with a wider range. Assigning an already overflowing int product to a long would preserve the wrong answer.
+
+## Worked examples
+
+Open a terminal in `chapters/02-variables-types-input` for the commands below.
 
 ### Example 1: StudentDetails
 
-**Source:** [StudentDetails.java](examples/StudentDetails.java)
-
-#### StudentDetails.java
+[StudentDetails.java](examples/StudentDetails.java)
 
 ```java
 public class StudentDetails {
@@ -70,7 +61,38 @@ public class StudentDetails {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which variable holds a single character?
+
+[**Play StudentDetails.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#StudentDetails)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Java assigns values to declared variables one at a time, then reads them to print.](../../assets/diagrams/02-variables-types-input.svg)
+
+Java assigns values to declared variables one at a time, then reads them to print.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Assign "Anu" to name. Its declared type determines which values are allowed.
+2. Assign 20 to age. Its declared type determines which values are allowed.
+3. Assign 82.5 to percentage. Its declared type determines which values are allowed.
+4. Assign 'A' to grade. Its declared type determines which values are allowed.
+5. Assign true to enrolled. Its declared type determines which values are allowed.
+6. Read the value of name and print it.
+7. Read the value of age and print it.
+8. Read the value of percentage and print it.
+9. Read the value of grade and print it.
+10. Read the value of enrolled and print it.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/StudentDetails.java
@@ -91,24 +113,7 @@ Each variable has a type that matches its value. Try changing age to 21 and run 
 
 ### Example 2: OrderQuantity
 
-**Source:** [OrderQuantity.java](examples/OrderQuantity.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** What happens if the customer enters zero?
-
-<details>
-<summary>Watch OrderQuantity.java step by step</summary>
-
-![Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.](../../assets/diagrams/02-variables-types-input-example-2.svg)
-
-Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#OrderQuantity) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### OrderQuantity.java
+[OrderQuantity.java](examples/OrderQuantity.java)
 
 ```java
 import java.util.Scanner;
@@ -136,7 +141,35 @@ public class OrderQuantity {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** What happens if the customer enters zero?
+
+[**Play OrderQuantity.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#OrderQuantity)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.](../../assets/diagrams/02-variables-types-input-example-2.svg)
+
+Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The prompt appears and Scanner waits for the learner to type.
+2. Input 3 is a whole number, so the error branch is skipped.
+3. nextInt reads the token and stores 3 in quantity.
+4. 3 is positive. Skip the rejection and continue with the order.
+5. Store the fixed tea price, 25.
+6. Use long arithmetic to multiply 3 by 25. Store 75 in total.
+7. Print the total already stored in the variable.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/OrderQuantity.java
@@ -157,7 +190,18 @@ Enter quantity: Total: 75
 
 The prompt tells the customer what to enter. If the next input is not an int, the program displays Please enter a whole number and exits. Zero and negative quantities end the order. Casting quantity to long before multiplication gives enough room for every positive int multiplied by 25. Try 100000000 and expect 2500000000. For valid input, the program multiplies quantity by a fixed price and displays the bill. The output block shows program output only; in an interactive terminal, you will also see your typed input.
 
-## A common mistake
+## Debug it
+
+Read a number with `nextInt()` and a name with `nextLine()`. Why can the name be empty?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The line ending can remain after the number. If the name belongs on the following line, consume the remainder of the number line first.
+
+</details>
+
+### A common mistake
 
 If you write int price = 99.5, Java rejects it because int cannot hold a fractional value. Also, a nextInt followed by nextLine may read the remaining empty line. Consume that remainder with an extra nextLine when mixing numeric and line input.
 
@@ -183,4 +227,4 @@ No. It is a reference type.
 
 ---
 
-[← Your first Java program](../01-first-java-program/README.md) · [Course index](../../README.md) · [Operators and type conversion →](../03-operators-conversion/README.md)
+[← Previous](../01-first-java-program/README.md) · [All chapters](../../README.md) · [Next →](../03-operators-conversion/README.md)

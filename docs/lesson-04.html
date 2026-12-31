@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04. Decision making: if, else and switch · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="04-decision-making-if-else-and-switch">04. Decision making: if, else and switch</h1>
+<p><a href="lesson-03.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-05.html">Next →</a></p>
+<p><strong>Your goal</strong> — Trace which branch runs and test its boundaries.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A movie theatre checks your age before selling a ticket. A result application checks marks before displaying Pass or Fail. The application needs to choose one action based on a condition.</p>
+<h3 id="boolean-decisions">Boolean decisions</h3>
+<p>An if block runs when its condition is true. An else block runs only if the if condition is false. When several ranges are involved, an if / else if / else chain checks from top to bottom and runs the first matching block.</p>
+<p>For a fixed set of choices, such as a menu option, switch can be easier to read. A traditional switch uses case labels, break and default. break exits the switch; without it, execution may fall through.</p>
+<p>Use braces even for one-line bodies while learning. It makes later edits safer.</p>
+<p>Ask yourself: what is the exact decision? Where is the boundary? If 40 marks is the pass mark, 40 should pass.</p>
+<hr />
+<h2 id="how-does-the-order-of-tests-change-the-answer">How does the order of tests change the answer?</h2>
+<p>For 72 marks, the test for at least 90 fails. The test for at least 60 succeeds, so the remaining tests are skipped. Reverse those two tests and a score of 95 would match the lower threshold first. In a descending grade scale, check the highest threshold first.</p>
+<p>A boundary test uses values immediately around a change. Try 59, 60 and 61. Exactly 60 tells you whether the rule includes the threshold. A switch is useful when each choice is a specific value, such as a menu number.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/04-conditions</code> for the commands below.</p>
+<h3 id="ExamResult">Example 1 · ExamResult</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/04-conditions/examples/ExamResult.java">ExamResult.java</a></p>
+<pre><code class="language-java">public class ExamResult {
+    public static void main(String[] args) {
+        int marks = 72;
+        if (marks &gt;= 90) {
+            System.out.println(&quot;Excellent&quot;);
+        } else if (marks &gt;= 60) {
+            System.out.println(&quot;Good&quot;);
+        } else if (marks &gt;= 40) {
+            System.out.println(&quot;Pass&quot;);
+        } else {
+            System.out.println(&quot;Fail&quot;);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which test succeeds first?</p>
+<p><a class="cta" href="player.html#ExamResult"><strong>Play ExamResult.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Store 72, then start checking from the first condition.</li>
+<li>72 &gt;= 90 is false; do not execute the Excellent branch.</li>
+<li>Follow the false path to the next condition. 72 &gt;= 60 is true.</li>
+<li>Execute only this branch, then leave the entire if / else-if chain.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ExamResult.java
+java -cp out ExamResult
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Good
+</code></pre>
+<p>90 is checked first, then 60. Since 72 &gt;= 60 is true, Java executes Good and skips the remaining branches.</p>
+<h3 id="CafeMenu">Example 2 · CafeMenu</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/04-conditions/examples/CafeMenu.java">CafeMenu.java</a></p>
+<pre><code class="language-java">public class CafeMenu {
+    public static void main(String[] args) {
+        int choice = 2;
+        switch (choice) {
+            case 1:
+                System.out.println(&quot;Tea&quot;);
+                break;
+            case 2:
+                System.out.println(&quot;Coffee&quot;);
+                break;
+            case 3:
+                System.out.println(&quot;Juice&quot;);
+                break;
+            default:
+                System.out.println(&quot;Invalid choice&quot;);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which case runs, and where does it stop?</p>
+<p><a class="cta" href="player.html#CafeMenu"><strong>Play CafeMenu.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Send the value 2 to switch for matching.</li>
+<li>The selector matches case 2, so begin execution there.</li>
+<li>Print Coffee; no Tea or Juice output is produced.</li>
+<li>break exits the switch instead of falling through into case 3.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/CafeMenu.java
+java -cp out CafeMenu
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Coffee
+</code></pre>
+<p>The switch matches case 2 and break exits the switch. Try a choice of 4 to see the default behavior.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why might a single order print two menu items?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>In a traditional colon-style switch, control can continue into the following case. End the selected case with break when each choice is independent.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not use separate if blocks for mutually exclusive grade ranges unless that is intentional. Otherwise multiple messages can print. Put the stricter conditions first in an else-if chain.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-04.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>If the first true branch runs, are later else-if branches checked?</summary>
+<p>No.</p>
+</details>
+<details>
+<summary>What is default used for?</summary>
+<p>A switch choice that matches no case.</p>
+</details>
+<hr />
+<p><a href="lesson-03.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-05.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

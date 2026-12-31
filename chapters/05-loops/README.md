@@ -1,25 +1,12 @@
 # 05. Loops: repeating work without repeating code
 
-[← Decision making: if, else and switch](../04-conditions/README.md) · [Course index](../../README.md) · [Methods: break a problem into smaller tasks →](../06-methods/README.md)
+[← Previous](../04-conditions/README.md) · [All chapters](../../README.md) · [Next →](../06-methods/README.md)
 
-## Let's understand it first
+**Your goal** — Trace the condition, body and update separately.
+
+## The problem
 
 Suppose you have to send a welcome message to five students. You could write the same print statement five times. But what if there are 6500 students? A loop lets one piece of code run repeatedly.
-
-<!-- course-visual:start -->
-**Predict before watching.** What is the last number printed, and which value fails the test?
-
-<details>
-<summary>Watch WelcomeMessages.java step by step</summary>
-
-![i starts at 1, the body runs three times, and i = 4 ends the loop.](../../assets/diagrams/05-loops.svg)
-
-i starts at 1, the body runs three times, and i = 4 ends the loop.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#WelcomeMessages) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Choose the loop that matches the job
 
@@ -44,15 +31,19 @@ A dry run simply means executing the program on paper. If you understand the loo
 
 ---
 
-## Learn by writing code
+## When does the next iteration begin?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Think of the condition as a question Java asks before every visit to a for-loop body. Initialisation happens once. After the body finishes, Java applies the update and asks again. The last test matters even when it prints nothing.
+
+For a wallet with 30 and a cost of 10, the successive balances after purchase are 20, 10 and 0. A condition of `balance >= cost` permits the last purchase. A strict greater-than comparison leaves 10 unused. A menu that must appear before the user can choose belongs in a do-while loop.
+
+## Worked examples
+
+Open a terminal in `chapters/05-loops` for the commands below.
 
 ### Example 1: WelcomeMessages
 
-**Source:** [WelcomeMessages.java](examples/WelcomeMessages.java)
-
-#### WelcomeMessages.java
+[WelcomeMessages.java](examples/WelcomeMessages.java)
 
 ```java
 public class WelcomeMessages {
@@ -64,7 +55,39 @@ public class WelcomeMessages {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** What is the last number printed, and which value fails the test?
+
+[**Play WelcomeMessages.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#WelcomeMessages)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![i starts at 1, the body runs three times, and i = 4 ends the loop.](../../assets/diagrams/05-loops.svg)
+
+i starts at 1, the body runs three times, and i = 4 ends the loop.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Initialise i to 1 before the first condition check.
+2. Check 1 <= 3: true, so enter the body.
+3. Execute the body for i = 1.
+4. i++ changes 1 to 2; return to the check.
+5. Check 2 <= 3: true, so enter the body.
+6. Execute the body for i = 2.
+7. i++ changes 2 to 3; return to the check.
+8. Check 3 <= 3: true, so enter the body.
+9. Execute the body for i = 3.
+10. i++ changes 3 to 4; return to the check.
+11. 4 <= 3 is false. Exit the loop without executing the body.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/WelcomeMessages.java
@@ -83,24 +106,7 @@ Initialise i once, check the condition before every iteration and increment afte
 
 ### Example 2: WalletAndMenu
 
-**Source:** [WalletAndMenu.java](examples/WalletAndMenu.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which value does continue skip and which ends the loop?
-
-<details>
-<summary>Watch WalletAndMenu.java step by step</summary>
-
-![while checks first; do-while shows the menu before checking choice; continue skips, and break exits.](../../assets/diagrams/05-loops-example-2.svg)
-
-while checks first; do-while shows the menu before checking choice; continue skips, and break exits.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#WalletAndMenu) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### WalletAndMenu.java
+[WalletAndMenu.java](examples/WalletAndMenu.java)
 
 ```java
 import java.util.Scanner;
@@ -133,7 +139,51 @@ public class WalletAndMenu {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which value does continue skip and which ends the loop?
+
+[**Play WalletAndMenu.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#WalletAndMenu)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![while checks first; do-while shows the menu before checking choice; continue skips, and break exits.](../../assets/diagrams/05-loops-example-2.svg)
+
+while checks first; do-while shows the menu before checking choice; continue skips, and break exits.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. 30 >= 10 is true. Enter the while body.
+2. Subtract 10 from balance, changing it from 30 to 20.
+3. Print the remaining balance, 20.
+4. 20 >= 10 is true. Enter the while body.
+5. Subtract 10 from balance, changing it from 20 to 10.
+6. Print the remaining balance, 10.
+7. 10 >= 10 is true. Enter the while body.
+8. Subtract 10 from balance, changing it from 10 to 0.
+9. Print the remaining balance, 0.
+10. 0 >= 10 is false; leave the while loop.
+11. do-while executes the body at least once, before checking choice.
+12. Display the prompt and wait for the next numeric choice.
+13. Assume the learner enters 1; Scanner stores it in choice.
+14. 1 != 0 is true, so return to the menu body.
+15. The menu is printed again.
+16. Display the prompt and wait for the next numeric choice.
+17. Assume the next input is 0.
+18. 0 != 0 is false. The menu loop ends.
+19. Begin the final for loop with n = 1.
+20. n = 1 is printed.
+21. At n = 2, continue skips the print and moves to the update.
+22. n = 3 does not match either condition, so print it.
+23. At n = 4, break exits the for loop; 5 is never reached.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/WalletAndMenu.java
@@ -163,7 +213,18 @@ Enter choice (0 to exit):
 
 The wallet loop stops when the balance is too small. The menu always runs at least once, reads a choice each time, and repeats while the choice is non-zero. Entering 0 exits the menu; an invalid number also stops it. Here, 1 shows the menu again and 0 exits. The last loop skips 2 and stops at 4.
 
-## A common mistake
+## Debug it
+
+What goes wrong if a while loop reaches continue before incrementing its counter?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The same value can trigger continue forever. Move the update before that path or put it in a for-loop update clause.
+
+</details>
+
+### A common mistake
 
 An infinite loop may happen if your condition never becomes false. Always identify what changes every iteration. Be careful with < versus <=: they differ at the boundary.
 
@@ -189,4 +250,4 @@ Skips to the next iteration of the nearest loop.
 
 ---
 
-[← Decision making: if, else and switch](../04-conditions/README.md) · [Course index](../../README.md) · [Methods: break a problem into smaller tasks →](../06-methods/README.md)
+[← Previous](../04-conditions/README.md) · [All chapters](../../README.md) · [Next →](../06-methods/README.md)

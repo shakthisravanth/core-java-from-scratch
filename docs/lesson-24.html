@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24. Mini project: Student Registry · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="24-mini-project-student-registry">24. Mini project: Student Registry</h1>
+<p><a href="lesson-23.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="reference.html">Next →</a></p>
+<p><strong>Your goal</strong> — Design a registry with separate rules for identity, attendance and ranking.</p>
+<h2 id="the-problem">The problem</h2>
+<p>You now know how to write small programs, make objects and choose collections. Let's combine those ideas. A training center wants to manage student registrations, look students up by roll number, count attendance and display students sorted by marks. We can build the first version without a database or a frontend.</p>
+<h3 id="think-through-the-requirement-before-coding">Think through the requirement before coding</h3>
+<ol>
+<li>Student has a roll number, name and marks: use a class to represent one student.</li>
+<li>Every roll number must be unique: use a <code>Map&lt;Integer, Learner&gt;</code>.</li>
+<li>Attendance should not count the same roll number twice: use a <code>Set&lt;Integer&gt;</code>.</li>
+<li>When we need to sort students, create an ArrayList from the map's values.</li>
+<li>Use a Comparator to display highest marks first.</li>
+</ol>
+<p>We separate registration, lookup and reporting into methods instead of placing all behavior inside main. The program is intentionally in-memory: data disappears when it closes. Once you understand this version you can add a Scanner menu, validation, file storage or a database later.</p>
+<p>Read one method at a time. Do not attempt to memorise the entire program. Trace how the sample data passes through the registry and then try adding a fourth student.</p>
+<hr />
+<h2 id="how-do-you-know-the-registry-is-correct">How do you know the registry is correct?</h2>
+<p>Write three rules before adding the menu. Each roll number identifies one learner. Each registered learner can contribute at most one attendance record. Viewing a ranking must preserve registration order for later reports.</p>
+<p>A map supports direct lookup by roll number. A set records which registered IDs have appeared. A list copied from the map values can be sorted without changing the map. Check the registry after every failed operation. A duplicate registration must leave the original marks intact and an unknown attendance request must leave the count unchanged.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/24-mini-project</code> for the commands below.</p>
+<h3 id="StudentRegistry">Example 1 · StudentRegistry</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/24-mini-project/examples/StudentRegistry.java">StudentRegistry.java</a></p>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+class Learner {
+    private final int rollNo;
+    private final String name;
+    private final int marks;
+
+    Learner(int rollNo, String name, int marks) {
+        if (marks &lt; 0 || marks &gt; 100) {
+            throw new IllegalArgumentException(&quot;Marks must be 0 to 100&quot;);
+        }
+        this.rollNo = rollNo;
+        this.name = name;
+        this.marks = marks;
+    }
+    int getRollNo() { return rollNo; }
+    int getMarks() { return marks; }
+    @Override
+    public String toString() {
+        return rollNo + &quot; - &quot; + name + &quot; - &quot; + marks;
+    }
+}
+
+class Registry {
+    private final Map&lt;Integer, Learner&gt; students = new LinkedHashMap&lt;&gt;();
+    private final Set&lt;Integer&gt; attendance = new HashSet&lt;&gt;();
+
+    boolean register(Learner student) {
+        if (students.containsKey(student.getRollNo())) return false;
+        students.put(student.getRollNo(), student);
+        return true;
+    }
+
+    Learner find(int rollNo) {
+        return students.get(rollNo);
+    }
+
+    boolean markPresent(int rollNo) {
+        return students.containsKey(rollNo) &amp;&amp; attendance.add(rollNo);
+    }
+
+    int presentCount() {
+        return attendance.size();
+    }
+
+    List&lt;Learner&gt; rankedStudents() {
+        List&lt;Learner&gt; result = new ArrayList&lt;&gt;(students.values());
+        result.sort(Comparator.comparingInt(Learner::getMarks).reversed());
+        return result;
+    }
+}
+
+public class StudentRegistry {
+    public static void main(String[] args) {
+        Registry registry = new Registry();
+        registry.register(new Learner(101, &quot;Anu&quot;, 78));
+        registry.register(new Learner(102, &quot;Ravi&quot;, 92));
+        registry.register(new Learner(103, &quot;Meera&quot;, 85));
+
+        System.out.println(&quot;Find: &quot; + registry.find(102));
+        System.out.println(&quot;Registered again: &quot;
+                + registry.register(new Learner(101, &quot;Anu&quot;, 78)));
+
+        registry.markPresent(101);
+        registry.markPresent(102);
+        registry.markPresent(101);
+        System.out.println(&quot;Present: &quot; + registry.presentCount());
+
+        for (Learner student : registry.rankedStudents()) {
+            System.out.println(student);
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Does a second attendance mark increase the count?</p>
+<p><a class="cta" href="player.html#StudentRegistry"><strong>Play StudentRegistry.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Validate the Learner and register key 101 with Anu, 78.</li>
+<li>Register a second Learner, keyed by roll 102.</li>
+<li>Register Meera at key 103.</li>
+<li>Find roll 102 in the map and return its Learner.</li>
+<li>The second attempt to register roll 101 returns false; the map is unchanged.</li>
+<li>The caller prints the false return value of the repeat registration.</li>
+<li>101 is registered, so add it to the attendance set.</li>
+<li>102 is also registered and becomes the second unique attendee.</li>
+<li>101 is already present. The Set rejects the duplicate.</li>
+<li>Only two unique roll numbers are present.</li>
+<li>Copy the map values to a separate list in insertion order.</li>
+<li>Sort the list copy by marks descending; the map and attendance stay unchanged.</li>
+<li>Print the highest-scoring student first.</li>
+<li>Print the next student: Meera.</li>
+<li>Print the last ranked student: Anu.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/StudentRegistry.java
+java -cp out StudentRegistry
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Find: 102 - Ravi - 92
+Registered again: false
+Present: 2
+102 - Ravi - 92
+103 - Meera - 85
+101 - Anu - 78
+</code></pre>
+<p>Registration protects unique roll numbers. markPresent records only registered IDs and does not duplicate attendance. rankedStudents creates a separate list and sorts by marks descending. The method reference Learner::getMarks is shorthand for taking a learner and calling getMarks().</p>
+<h3 id="CanteenFrequency">Example 2 · CanteenFrequency</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/24-mini-project/examples/CanteenFrequency.java">CanteenFrequency.java</a></p>
+<pre><code class="language-java">import java.util.LinkedHashMap;
+import java.util.Map;
+public class CanteenFrequency {
+    public static void main(String[] args) {
+        String[] orders = {&quot;Tea&quot;, &quot;Coffee&quot;, &quot;Tea&quot;, &quot;Juice&quot;};
+        Map&lt;String, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+        for (String order : orders) {
+            counts.put(order, counts.getOrDefault(order, 0) + 1);
+        }
+        for (Map.Entry&lt;String, Integer&gt; entry : counts.entrySet()) {
+            System.out.println(entry.getKey() + &quot; x &quot; + entry.getValue());
+        }
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which drink appears more than once?</p>
+<p><a class="cta" href="player.html#CanteenFrequency"><strong>Play CanteenFrequency.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Read Tea. The absent count defaults to zero; store 1.</li>
+<li>Read Coffee and create its count of 1.</li>
+<li>Tea appears a second time. Update its existing count to 2.</li>
+<li>Juice is new, so create its count of 1.</li>
+<li>Report Tea and its total count.</li>
+<li>Print Coffee's frequency next.</li>
+<li>Print Juice's frequency to complete the report.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/CanteenFrequency.java
+java -cp out CanteenFrequency
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Tea x 2
+Coffee x 1
+Juice x 1
+</code></pre>
+<p>This is a smaller real-world reporting module using the same collection-pattern thinking. Map stores order names and quantities.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>What happens if the menu constructs a new registry on every iteration?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>Each choice starts with an empty registry. Construct it once before the loop and pass it to the handlers.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not use a <code>Set&lt;Learner&gt;</code> for uniqueness unless equality matches your definition of a student. Here, a Map keyed by roll number directly expresses the rule. Keep the data private and expose specific operations rather than exposing mutable internal collections.</p>
+<h3 id="build-the-menu-one-choice-at-a-time">Build the menu one choice at a time</h3>
+<ol>
+<li>Start a loop with a single Registry created before the loop. Implement exit first.</li>
+<li>Add registration. Check that marks are between 0 and 100 before creating a Learner. Reject a duplicate roll number.</li>
+<li>Use find for search. Check for a missing learner before printing details.</li>
+<li>Look up the learner before calling markPresent so you can distinguish an unknown ID from repeated attendance.</li>
+<li>Print rankedStudents. The expression <code>Learner::getMarks</code> asks each learner for its marks, just like <code>learner -&gt; learner.getMarks()</code>. Reversing the comparison puts high scores first.</li>
+</ol>
+<p>Try registering 101 twice, marking 101 twice and searching for 999. Expect one registration, one attendance record and an unknown-ID message. Enter a word at the menu and verify that the next valid choice still works.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-24.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Why a Map for the registry?</summary>
+<p>A unique roll number is a natural key for easy lookup.</p>
+</details>
+<details>
+<summary>Why create a List for ranking?</summary>
+<p>A List can be sorted without changing the registry's key-value structure.</p>
+</details>
+<hr />
+<p><a href="lesson-23.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="reference.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

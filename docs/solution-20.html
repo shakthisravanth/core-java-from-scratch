@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Sets: uniqueness and ordering · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-sets-uniqueness-and-ordering">Worked solution — Sets: uniqueness and ordering</h1>
+<p><a href="practice-20.html">← Practice</a> · <a href="lesson-20.html">← Chapter</a></p>
+<p>Store the words apple, banana, apple, mango in a Set. Print unique words in insertion order.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/20-sets/solutions/UniqueFruits.java">UniqueFruits.java</a></p>
+<h4 id="uniquefruitsjava">UniqueFruits.java</h4>
+<pre><code class="language-java">import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class UniqueFruits {
+    public static void main(String[] args) {
+        Set&lt;String&gt; fruits = new LinkedHashSet&lt;&gt;();
+        fruits.add(&quot;apple&quot;);
+        fruits.add(&quot;banana&quot;);
+        fruits.add(&quot;apple&quot;);
+        fruits.add(&quot;mango&quot;);
+        System.out.println(fruits);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/UniqueFruits.java
+java -cp out UniqueFruits
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[apple, banana, mango]
+</code></pre>
+<p>LinkedHashSet preserves the first appearance of every distinct word.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13. Abstraction and interfaces · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="13-abstraction-and-interfaces">13. Abstraction and interfaces</h1>
+<p><a href="lesson-12.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-14.html">Next →</a></p>
+<p><strong>Your goal</strong> — Represent a shared operation with an abstract class or interface.</p>
+<h2 id="the-problem">The problem</h2>
+<p>When you pay at a supermarket, you only need to know that the payment terminal accepts the payment. You do not need to know its internal network communication. Good code exposes what can be done and hides unnecessary implementation detail.</p>
+<h3 id="abstract-classes">Abstract classes</h3>
+<p>An abstract class cannot be instantiated directly. It can contain fields, constructors, concrete methods and abstract methods. An abstract method declares a required operation without a body. A concrete subclass must provide implementations of inherited abstract methods unless they are already implemented.</p>
+<h3 id="interfaces-describe-capabilities">Interfaces describe capabilities</h3>
+<p>An interface declares a contract that implementing classes agree to follow. A class implements an interface and can implement multiple interfaces. Interface abstract methods are public, so implementations must be public too. Interfaces can also have default and static methods (Java 8 and later).</p>
+<p>Choose an abstract class when related subclasses share state or substantial implementation. Choose an interface when you want a capability or contract that different kinds of classes can implement.</p>
+<hr />
+<h2 id="what-should-the-caller-depend-on">What should the caller depend on?</h2>
+<p>A delivery desk only needs to call deliver. The food order and the book order can each decide how to perform that action. A variable of type Deliverable lets the desk work with either implementation. To add a parcel, implement the same operation and pass the parcel to the desk.</p>
+<p>An abstract class is useful when related objects need common construction or fields as well as a required operation. A class can implement several interfaces and extend one superclass. Choose the smallest contract that expresses what the caller needs.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/13-abstraction-interfaces</code> for the commands below.</p>
+<h3 id="ShapeDemo">Example 1 · ShapeDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/13-abstraction-interfaces/examples/ShapeDemo.java">ShapeDemo.java</a></p>
+<pre><code class="language-java">abstract class Shape {
+    abstract int area();
+
+    void display() {
+        System.out.println(&quot;Area: &quot; + area());
+    }
+}
+
+class Square extends Shape {
+    private int side;
+
+    Square(int side) {
+        this.side = side;
+    }
+
+    @Override
+    int area() {
+        return side * side;
+    }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape shape = new Square(4);
+        shape.display();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which implementation computes the area?</p>
+<p><a class="cta" href="player.html#ShapeDemo"><strong>Play ShapeDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Instantiate Square, the concrete subclass of abstract Shape.</li>
+<li>Initialize the Square's private side field to 4.</li>
+<li>Run the concrete inherited display method.</li>
+<li>display calls abstract area(); runtime dispatch selects Square.area().</li>
+<li>Square computes side × side = 4 × 4 = 16.</li>
+<li>The returned 16 is included in the output.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ShapeDemo.java
+java -cp out ShapeDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Area: 16
+</code></pre>
+<p>Shape provides the shared display method. Square supplies area because only it knows how to calculate its own area.</p>
+<h3 id="DeliveryDemo">Example 2 · DeliveryDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/13-abstraction-interfaces/examples/DeliveryDemo.java">DeliveryDemo.java</a></p>
+<pre><code class="language-java">interface Deliverable {
+    void deliver();
+}
+
+class FoodOrder implements Deliverable {
+    @Override
+    public void deliver() {
+        System.out.println(&quot;Deliver food&quot;);
+    }
+}
+
+class BookOrder implements Deliverable {
+    @Override
+    public void deliver() {
+        System.out.println(&quot;Deliver book&quot;);
+    }
+}
+
+public class DeliveryDemo {
+    public static void main(String[] args) {
+        Deliverable d = new FoodOrder();
+        d.deliver();
+        d = new BookOrder();
+        d.deliver();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which method handles the book order?</p>
+<p><a class="cta" href="player.html#DeliveryDemo"><strong>Play DeliveryDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create FoodOrder and assign its reference to Deliverable d.</li>
+<li>Invoke the implementation belonging to FoodOrder.</li>
+<li>FoodOrder supplies its own delivery behavior.</li>
+<li>Point the same interface reference at BookOrder.</li>
+<li>The same interface call now reaches BookOrder.</li>
+<li>BookOrder supplies its own output.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/DeliveryDemo.java
+java -cp out DeliveryDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Deliver food
+Deliver book
+</code></pre>
+<p>Both classes support delivery through the same contract. This lets the caller work with different implementations without changing how it invokes deliver.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can an implementation of deliver fail when its method has no public modifier?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>An interface method like deliver is public. Its implementation must keep that access level.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Do not instantiate an abstract class or an interface using new directly. Instantiate a concrete implementation. An interface method implementation cannot reduce public access.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-13.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Can we directly instantiate an abstract class?</summary>
+<p>No.</p>
+</details>
+<details>
+<summary>Can a class implement several interfaces?</summary>
+<p>Yes.</p>
+</details>
+<hr />
+<p><a href="lesson-12.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-14.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

@@ -29,4 +29,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Reading and writing text files](../16-file-handling/README.md) · [Course index](../../README.md) · [Wrapper classes and generics →](../18-wrappers-generics/README.md)
+[← Previous](../16-file-handling/README.md) · [All chapters](../../README.md) · [Next →](../18-wrappers-generics/README.md)

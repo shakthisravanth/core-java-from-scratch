@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Classes, objects and constructors · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-classes-objects-and-constructors">Worked solution — Classes, objects and constructors</h1>
+<p><a href="practice-09.html">← Practice</a> · <a href="lesson-09.html">← Chapter</a></p>
+<p>Create a class Book with title, price, a constructor and a display method. Create one book called Java Basics priced at 250.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/09-classes-objects/solutions/BookDemo.java">BookDemo.java</a></p>
+<h4 id="bookdemojava">BookDemo.java</h4>
+<pre><code class="language-java">class Book {
+    String title;
+    int price;
+
+    Book(String title, int price) {
+        this.title = title;
+        this.price = price;
+    }
+
+    void display() {
+        System.out.println(title + &quot;: &quot; + price);
+    }
+}
+
+public class BookDemo {
+    public static void main(String[] args) {
+        Book b = new Book(&quot;Java Basics&quot;, 250);
+        b.display();
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/BookDemo.java
+java -cp out BookDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Java Basics: 250
+</code></pre>
+<p>Book represents a type. b is a reference to one book object.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

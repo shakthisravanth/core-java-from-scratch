@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Loops: repeating work without repeating code · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-loops-repeating-work-without-repeating-code">Worked solution — Loops: repeating work without repeating code</h1>
+<p><a href="practice-05.html">← Practice</a> · <a href="lesson-05.html">← Chapter</a></p>
+<p>Add the numbers from 1 to 5 using a loop. Do not hard-code 15.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/05-loops/solutions/TotalNumbers.java">TotalNumbers.java</a></p>
+<h4 id="totalnumbersjava">TotalNumbers.java</h4>
+<pre><code class="language-java">public class TotalNumbers {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i &lt;= 5; i++) {
+            sum += i;
+        }
+        System.out.println(sum);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/TotalNumbers.java
+java -cp out TotalNumbers
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">15
+</code></pre>
+<p>sum remembers the running total. After the first iteration it is 1, then 3, 6, 10 and 15.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

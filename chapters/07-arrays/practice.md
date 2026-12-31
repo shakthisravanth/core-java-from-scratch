@@ -28,4 +28,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Methods: break a problem into smaller tasks](../06-methods/README.md) · [Course index](../../README.md) · [Strings and StringBuilder →](../08-strings/README.md)
+[← Previous](../06-methods/README.md) · [All chapters](../../README.md) · [Next →](../08-strings/README.md)

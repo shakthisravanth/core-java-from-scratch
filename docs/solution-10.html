@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Static members and encapsulation · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-static-members-and-encapsulation">Worked solution — Static members and encapsulation</h1>
+<p><a href="practice-10.html">← Practice</a> · <a href="lesson-10.html">← Chapter</a></p>
+<p>Build a Product with private price. setPrice accepts only values greater than zero. Create a product priced 100, attempt -20, then print the price.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/10-static-encapsulation/solutions/ProductDemo.java">ProductDemo.java</a></p>
+<h4 id="productdemojava">ProductDemo.java</h4>
+<pre><code class="language-java">class Product {
+    private int price = 100;
+
+    public void setPrice(int price) {
+        if (price &gt; 0) this.price = price;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+}
+
+public class ProductDemo {
+    public static void main(String[] args) {
+        Product p = new Product();
+        p.setPrice(-20);
+        System.out.println(p.getPrice());
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/ProductDemo.java
+java -cp out ProductDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">100
+</code></pre>
+<p>Invalid values are rejected instead of replacing valid state.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

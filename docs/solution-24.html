@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Mini project: Student Registry · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-mini-project-student-registry">Worked solution — Mini project: Student Registry</h1>
+<p><a href="practice-24.html">← Practice</a> · <a href="lesson-24.html">← Chapter</a></p>
+<p>Build a simple library issue queue. Keep pending book names in a Queue, and processed unique books in a Set. Process all jobs in order; report the number of distinct book titles.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/24-mini-project/solutions/LibraryIssueQueue.java">LibraryIssueQueue.java</a></p>
+<h4 id="libraryissuequeuejava">LibraryIssueQueue.java</h4>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Queue;
+import java.util.Set;
+
+public class LibraryIssueQueue {
+    public static void main(String[] args) {
+        Queue&lt;String&gt; pending = new ArrayDeque&lt;&gt;();
+        Set&lt;String&gt; distinct = new HashSet&lt;&gt;();
+        pending.offer(&quot;Java&quot;);
+        pending.offer(&quot;DSA&quot;);
+        pending.offer(&quot;Java&quot;);
+
+        while (!pending.isEmpty()) {
+            String book = pending.poll();
+            distinct.add(book);
+            System.out.println(&quot;Issued: &quot; + book);
+        }
+        System.out.println(&quot;Distinct titles: &quot; + distinct.size());
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/LibraryIssueQueue.java
+java -cp out LibraryIssueQueue
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Issued: Java
+Issued: DSA
+Issued: Java
+Distinct titles: 2
+</code></pre>
+<p>The Queue keeps processing order; Set tracks unique titles. Choose the structure for the operation, not because it is familiar.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

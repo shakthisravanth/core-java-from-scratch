@@ -1,25 +1,12 @@
 # 06. Methods: break a problem into smaller tasks
 
-[← Loops: repeating work without repeating code](../05-loops/README.md) · [Course index](../../README.md) · [Arrays: storing several values under one name →](../07-arrays/README.md)
+[← Previous](../05-loops/README.md) · [All chapters](../../README.md) · [Next →](../07-arrays/README.md)
 
-## Let's understand it first
+**Your goal** — Follow a call into a method and bring its result back to the caller.
+
+## The problem
 
 A cafe cashier can calculate a bill, apply a discount and print a receipt. These are three different jobs. Instead of putting all instructions in one long main method, we can give each job its own name.
-
-<!-- course-visual:start -->
-**Predict before watching.** Where does the returned total go?
-
-<details>
-<summary>Watch CafeBill.java step by step</summary>
-
-![calculateTotal receives 25 and 4, returns 100, and printBill prints the total.](../../assets/diagrams/06-methods.svg)
-
-calculateTotal receives 25 and 4, returns 100, and printBill prints the total.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#CafeBill) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### A method performs a named task
 
@@ -37,15 +24,19 @@ Two methods may share a name when their parameter lists differ by number, type o
 
 ---
 
-## Learn by writing code
+## Where does a returned value go?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+At `calculateTotal(25, 4)`, Java copies 25 into the parameter price and 4 into quantity. Those names belong to the call. The caller pauses while the method calculates 100. The return statement ends the call and supplies 100 to the assignment in main. A second call gets its own parameters.
+
+Java passes arguments by value. For a primitive, the copy contains the number itself. For an object, the copy contains a reference. Two references can reach the same object, a distinction you will test in Chapter 09.
+
+## Worked examples
+
+Open a terminal in `chapters/06-methods` for the commands below.
 
 ### Example 1: CafeBill
 
-**Source:** [CafeBill.java](examples/CafeBill.java)
-
-#### CafeBill.java
+[CafeBill.java](examples/CafeBill.java)
 
 ```java
 public class CafeBill {
@@ -64,7 +55,35 @@ public class CafeBill {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Where does the returned total go?
+
+[**Play CafeBill.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#CafeBill)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![calculateTotal receives 25 and 4, returns 100, and printBill prints the total.](../../assets/diagrams/06-methods.svg)
+
+calculateTotal receives 25 and 4, returns 100, and printBill prints the total.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. main calls calculateTotal; a separate method frame appears.
+2. Pass argument 25 by value into parameter price.
+3. Pass argument 4 by value into parameter quantity.
+4. Multiply the two parameter values to produce 100.
+5. Return 100 and assign it to amount in main.
+6. calculateTotal returns. printBill gets a copy of amount in parameter total.
+7. printBill receives the value and displays the result.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/CafeBill.java
@@ -81,24 +100,7 @@ main sends 25 and 4 to calculateTotal. The method returns 100. main stores that 
 
 ### Example 2: AreaCalculator
 
-**Source:** [AreaCalculator.java](examples/AreaCalculator.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which arguments select the second overload?
-
-<details>
-<summary>Watch AreaCalculator.java step by step</summary>
-
-![area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.](../../assets/diagrams/06-methods-example-2.svg)
-
-area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#AreaCalculator) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### AreaCalculator.java
+[AreaCalculator.java](examples/AreaCalculator.java)
 
 ```java
 public class AreaCalculator {
@@ -117,7 +119,34 @@ public class AreaCalculator {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which arguments select the second overload?
+
+[**Play AreaCalculator.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#AreaCalculator)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.](../../assets/diagrams/06-methods-example-2.svg)
+
+area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. One int argument matches area(int side).
+2. Calculate 5 × 5 and return 25.
+3. The first println prints the returned area.
+4. Two int arguments match the second overload.
+5. Calculate 5 × 3 and return 15.
+6. The second println writes 15.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/AreaCalculator.java
@@ -133,7 +162,18 @@ java -cp out AreaCalculator
 
 area(5) matches the one-parameter method, while area(5, 3) matches the two-parameter method.
 
-## A common mistake
+## Debug it
+
+Why can you print the result of area(5) but fail to assign the result of printBill(100)?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The first method returns an int. The second declares void and only produces output. Keep the numeric value in a variable before printing.
+
+</details>
+
+### A common mistake
 
 If a method promises to return an int, every reachable completion path must return a value. Do not assume that printing an answer is the same as returning it.
 
@@ -159,4 +199,4 @@ No. The parameter list must differ.
 
 ---
 
-[← Loops: repeating work without repeating code](../05-loops/README.md) · [Course index](../../README.md) · [Arrays: storing several values under one name →](../07-arrays/README.md)
+[← Previous](../05-loops/README.md) · [All chapters](../../README.md) · [Next →](../07-arrays/README.md)

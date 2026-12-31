@@ -1,25 +1,12 @@
 # 11. Inheritance and super
 
-[← Static members and encapsulation](../10-static-encapsulation/README.md) · [Course index](../../README.md) · [Polymorphism, override, Object and final →](../12-polymorphism/README.md)
+[← Previous](../10-static-encapsulation/README.md) · [All chapters](../../README.md) · [Next →](../12-polymorphism/README.md)
 
-## Let's understand it first
+**Your goal** — Trace parent construction and choose inheritance or composition.
+
+## The problem
 
 A car and a bike are both vehicles. Both have a brand and can start, but only a car may have a boot. It is wasteful to rewrite common behavior in every vehicle class. Inheritance describes an is-a relationship.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which behavior does the car inherit?
-
-<details>
-<summary>Watch VehicleDemo.java step by step</summary>
-
-![Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.](../../assets/diagrams/11-inheritance.svg)
-
-Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#VehicleDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Reuse a common type
 
@@ -33,15 +20,19 @@ Java classes have one direct superclass. Interfaces can support multiple contrac
 
 ---
 
-## Learn by writing code
+## Which part is ready first?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Creating a subclass instance begins a chain of constructor calls. The superclass constructor runs before the subclass constructor body in these examples. The superclass establishes its fields, then the subclass finishes its own setup. Both sets of fields belong to the same object.
+
+A car can be used where a vehicle is expected, so inheritance can express that relationship. A car contains an engine. Store the engine in a field so it can be replaced independently. To check your design, describe what a caller expects from the parent and ask if every child can meet it.
+
+## Worked examples
+
+Open a terminal in `chapters/11-inheritance` for the commands below.
 
 ### Example 1: VehicleDemo
 
-**Source:** [VehicleDemo.java](examples/VehicleDemo.java)
-
-#### VehicleDemo.java
+[VehicleDemo.java](examples/VehicleDemo.java)
 
 ```java
 class Vehicle {
@@ -75,7 +66,35 @@ public class VehicleDemo {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which behavior does the car inherit?
+
+[**Play VehicleDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#VehicleDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.](../../assets/diagrams/11-inheritance.svg)
+
+Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create a Car object and pass Tata to its constructor.
+2. Car delegates initialization of the inherited field to Vehicle.
+3. Vehicle's constructor initializes the brand field in this Car object.
+4. Invoke start inherited from Vehicle on the Car object.
+5. Read the inherited brand and print Tata started.
+6. Invoke the behavior declared directly by Car.
+7. Print Boot opened from the Car method.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/VehicleDemo.java
@@ -93,24 +112,7 @@ Car is a Vehicle. super(brand) passes its brand to the Vehicle constructor; the 
 
 ### Example 2: ConstructionOrder
 
-**Source:** [ConstructionOrder.java](examples/ConstructionOrder.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which constructor runs first?
-
-<details>
-<summary>Watch ConstructionOrder.java step by step</summary>
-
-![new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.](../../assets/diagrams/11-inheritance-example-2.svg)
-
-new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#ConstructionOrder) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### ConstructionOrder.java
+[ConstructionOrder.java](examples/ConstructionOrder.java)
 
 ```java
 class Person {
@@ -133,7 +135,33 @@ public class ConstructionOrder {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which constructor runs first?
+
+[**Play ConstructionOrder.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#ConstructionOrder)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.](../../assets/diagrams/11-inheritance-example-2.svg)
+
+new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Allocation begins; enter the StudentPerson constructor.
+2. Before executing the child body, call the parent constructor.
+3. Person's constructor prints first.
+4. The parent returns; StudentPerson prints next.
+5. Both constructors have finished; the object is initialized.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/ConstructionOrder.java
@@ -149,7 +177,18 @@ Student constructor
 
 Constructing the student first initialises the Person part. The subclass constructor body runs afterwards.
 
-## A common mistake
+## Debug it
+
+Why can a subclass fail to compile when the parent only has a constructor taking a name?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The implicit call needs a no-argument parent constructor. Supply the required name using an explicit super call.
+
+</details>
+
+### A common mistake
 
 Private superclass fields cannot be directly accessed by subclass code. Use a well-designed superclass operation or suitable accessor. Do not extend Engine just because Car uses one.
 
@@ -175,4 +214,4 @@ The parent constructor body.
 
 ---
 
-[← Static members and encapsulation](../10-static-encapsulation/README.md) · [Course index](../../README.md) · [Polymorphism, override, Object and final →](../12-polymorphism/README.md)
+[← Previous](../10-static-encapsulation/README.md) · [All chapters](../../README.md) · [Next →](../12-polymorphism/README.md)

@@ -1,25 +1,12 @@
 # 23. Iterators, sorting and choosing a collection
 
-[← Maps: key-value pairs and frequency](../22-maps/README.md) · [Course index](../../README.md) · [Mini project: Student Registry →](../24-mini-project/README.md)
+[← Previous](../22-maps/README.md) · [All chapters](../../README.md) · [Next →](../24-mini-project/README.md)
 
-## Let's understand it first
+**Your goal** — Remove entries safely and explain what a comparator returns.
+
+## The problem
 
 A placement team needs to remove candidates who withdrew and sort the remaining candidates by marks. Collections become especially useful when you traverse or reorder them safely.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which element does the iterator remove?
-
-<details>
-<summary>Watch RemoveWithdrawn.java step by step</summary>
-
-![Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].](../../assets/diagrams/23-iterate-and-sort.svg)
-
-Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].
-
-</details>
-
-[Open the offline player file](../../docs/index.html#RemoveWithdrawn) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Different ways to traverse
 
@@ -48,15 +35,19 @@ A lambda is a concise way to implement a functional interface (an interface with
 
 ---
 
-## Learn by writing code
+## Which candidate comes first?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+An iterator remembers its current position. Calling next returns the next item and establishes which item remove can delete. Removing through that iterator lets it adjust its own position. Avoid another remove until next succeeds again.
+
+For comparison, a negative result puts the first argument earlier, zero means a tie and a positive result puts it later. Comparing b’s marks with a’s reverses the normal order. Use thenComparing to decide how a tie should be broken. A stable list sort preserves input order when the comparison returns zero.
+
+## Worked examples
+
+Open a terminal in `chapters/23-iterate-and-sort` for the commands below.
 
 ### Example 1: RemoveWithdrawn
 
-**Source:** [RemoveWithdrawn.java](examples/RemoveWithdrawn.java)
-
-#### RemoveWithdrawn.java
+[RemoveWithdrawn.java](examples/RemoveWithdrawn.java)
 
 ```java
 import java.util.ArrayList;
@@ -80,7 +71,35 @@ public class RemoveWithdrawn {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which element does the iterator remove?
+
+[**Play RemoveWithdrawn.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#RemoveWithdrawn)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].](../../assets/diagrams/23-iterate-and-sort.svg)
+
+Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create an iterator positioned before the first element.
+2. next returns Ravi and equals matches the withdrawn name.
+3. Remove the last returned element through the iterator; Anu and Meera shift left.
+4. Continue iteration: Anu is not Ravi, so keep it.
+5. Next is Meera; no removal is needed. Iteration ends afterward.
+6. Sort the remaining names in natural order; they are already ordered.
+7. Print the final list.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/RemoveWithdrawn.java
@@ -97,24 +116,7 @@ The iterator removes the item it just returned. Collections.sort then sorts the 
 
 ### Example 2: SortCandidates
 
-**Source:** [SortCandidates.java](examples/SortCandidates.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** What changes when you sort by marks?
-
-<details>
-<summary>Watch SortCandidates.java step by step</summary>
-
-![Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).](../../assets/diagrams/23-iterate-and-sort-example-2.svg)
-
-Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).
-
-</details>
-
-[Open the offline player file](../../docs/index.html#SortCandidates) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### SortCandidates.java
+[SortCandidates.java](examples/SortCandidates.java)
 
 ```java
 import java.util.ArrayList;
@@ -153,7 +155,35 @@ public class SortCandidates {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** What changes when you sort by marks?
+
+[**Play SortCandidates.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#SortCandidates)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).](../../assets/diagrams/23-iterate-and-sort-example-2.svg)
+
+Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Add a reference to Ravi's Candidate object at index 0.
+2. Append a reference to Anu's Candidate object at index 1.
+3. compareTo orders by name: Anu comes before Ravi.
+4. Print the name-ordered list.
+5. Create a separate comparator for higher marks first.
+6. 90 is greater than 85, so Ravi moves ahead of Anu.
+7. Print the descending-marks order.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/SortCandidates.java
@@ -169,7 +199,18 @@ java -cp out SortCandidates
 
 Comparable defines the natural order by name. The Comparator defines a separate descending-marks order. The lambda receives two candidates and returns their comparison result.
 
-## A common mistake
+## Debug it
+
+Why can subtracting two scores produce the wrong order for very large signed values?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The subtraction can overflow. Integer.compare expresses the ordering directly and handles both extremes.
+
+</details>
+
+### A common mistake
 
 Do not assume Collections.sort works on an unmodifiable list. A Comparator result of zero means the elements compare equally for that ordering, not necessarily that their objects are equal. Changing fields used in hashing or ordering while an object is in a set or map key can break lookups.
 
@@ -195,4 +236,4 @@ Comparable defines natural order on a class; Comparator defines an alternative c
 
 ---
 
-[← Maps: key-value pairs and frequency](../22-maps/README.md) · [Course index](../../README.md) · [Mini project: Student Registry →](../24-mini-project/README.md)
+[← Previous](../22-maps/README.md) · [All chapters](../../README.md) · [Next →](../24-mini-project/README.md)

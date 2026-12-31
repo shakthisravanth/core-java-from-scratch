@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03. Operators and type conversion · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="03-operators-and-type-conversion">03. Operators and type conversion</h1>
+<p><a href="lesson-02.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-04.html">Next →</a></p>
+<p><strong>Your goal</strong> — Evaluate an expression in order and predict its numeric type.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Imagine a supermarket bill: calculate total cost, subtract a discount, check whether the customer qualifies for an offer, and split the bill. All four actions rely on operators.</p>
+<h3 id="arithmetic-and-comparisons">Arithmetic and comparisons</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+ - * / %</td>
+<td>Arithmetic</td>
+<td>17 % 5 is 2</td>
+</tr>
+<tr>
+<td>== != &gt; &lt; &gt;= &lt;=</td>
+<td>Comparisons</td>
+<td>20 &gt;= 18 is true</td>
+</tr>
+<tr>
+<td>&amp;&amp; || !</td>
+<td>Logical AND, OR, NOT</td>
+<td>age &gt;= 18 &amp;&amp; hasId</td>
+</tr>
+<tr>
+<td>= += -=</td>
+<td>Assignment and update</td>
+<td>points += 10</td>
+</tr>
+<tr>
+<td>++ --</td>
+<td>Increment and decrement</td>
+<td>count++</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parentheses make your intention clear. Multiplication and division happen before addition and subtraction. Comparisons produce boolean values; logical operators combine them. &amp;&amp; and || short-circuit, so their right-hand side is evaluated only when needed.</p>
+<h3 id="widening-and-narrowing">Widening and narrowing</h3>
+<p>An int can be assigned to a double automatically. A double cannot be assigned to an int without an explicit cast; casting truncates the fractional part toward zero. A cast does not round.</p>
+<p>Integer division drops the fractional part. If you need a decimal result, convert one operand before dividing.</p>
+<hr />
+<h2 id="why-does-the-location-of-a-cast-matter">Why does the location of a cast matter?</h2>
+<p>Split 100 rupees between three people. Integer division gives each person 33, leaving 1. The identity <code>33 * 3 + 1 == 100</code> checks both operations. In <code>(double) (100 / 3)</code>, the parentheses force integer division first. The conversion produces 33.0. In <code>(double) 100 / 3</code>, a floating-point operand is present before division, so the result is approximately 33.333.</p>
+<p>For a shopping bill, write intermediate values on paper. Multiplication forms the subtotal. Subtraction applies the discount. Only then can you compare the payable amount with a delivery threshold.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/03-operators-conversion</code> for the commands below.</p>
+<h3 id="ShoppingBill">Example 1 · ShoppingBill</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/03-operators-conversion/examples/ShoppingBill.java">ShoppingBill.java</a></p>
+<pre><code class="language-java">public class ShoppingBill {
+    public static void main(String[] args) {
+        int price = 120;
+        int quantity = 3;
+        int discount = 40;
+        int total = price * quantity - discount;
+        boolean deliveryFree = total &gt;= 300;
+        System.out.println(&quot;Bill: &quot; + total);
+        System.out.println(&quot;Free delivery: &quot; + deliveryFree);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Does the order qualify for free delivery?</p>
+<p><a class="cta" href="player.html#ShoppingBill"><strong>Play ShoppingBill.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Multiply price and quantity first: 120 × 3 = 360.</li>
+<li>Subtract the discount: 360 − 40 = 320.</li>
+<li>320 is at least 300, so the comparison is true.</li>
+<li>Print the final bill amount.</li>
+<li>Print the boolean delivery result.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ShoppingBill.java
+java -cp out ShoppingBill
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Bill: 320
+Free delivery: true
+</code></pre>
+<p>Calculate the total first, then compare it with the delivery limit. The comparison result is a boolean, not another number.</p>
+<h3 id="SplitTheBill">Example 2 · SplitTheBill</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/03-operators-conversion/examples/SplitTheBill.java">SplitTheBill.java</a></p>
+<pre><code class="language-java">public class SplitTheBill {
+    public static void main(String[] args) {
+        int bill = 100;
+        int people = 3;
+        System.out.println(bill / people);
+        System.out.println(bill % people);
+        System.out.println((double) bill / people);
+        double amount = 98.75;
+        System.out.println((int) amount);
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Why do the two divisions give different answers?</p>
+<p><a class="cta" href="player.html#SplitTheBill"><strong>Play SplitTheBill.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>100 ÷ 3 as int gives quotient 33; the fractional part is discarded.</li>
+<li>100 % 3 gives remainder 1.</li>
+<li>Casting bill to double makes the division floating-point.</li>
+<li>Casting 98.75 to int truncates the fractional part, producing 98.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/SplitTheBill.java
+java -cp out SplitTheBill
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">33
+1
+33.333333333333336
+98
+</code></pre>
+<p>100 divided by 3 gives quotient 33 and remainder 1. Casting bill before division makes it decimal division. The last line demonstrates truncation.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why does <code>"Total " + 2 + 3</code> print Total 23?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The first addition builds text, so the next one appends text too. Use <code>"Total " + (2 + 3)</code> to add the numbers first.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>= stores a value; == compares values. Writing (double)(bill / people) converts an already truncated result. Cast an operand first: (double) bill / people.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-03.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>What is 9 / 2 with int operands?</summary>
+<p>4.</p>
+</details>
+<details>
+<summary>What is 9 % 2?</summary>
+<p>1.</p>
+</details>
+<hr />
+<p><a href="lesson-02.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-04.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

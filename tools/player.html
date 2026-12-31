@@ -4,24 +4,62 @@ body{background:#080f1d;color:#f3f6ff;font:16px system-ui;margin:18px auto;paddi
 pre{white-space:pre-wrap;background:#102035;padding:14px;border-radius:8px}pre:empty{display:none}
 #changes{color:#ffda92;overflow-wrap:anywhere}#question{margin-bottom:0}select{min-width:0}
 @media(max-width:600px){nav{gap:6px}button,select{padding:9px;font-size:15px}#view{margin:10px 0}}
+
+*{box-sizing:border-box}
+body{max-width:1040px;margin:18px auto 42px}
+header{margin-bottom:16px}
+#lesson{width:min(100%,560px)}
+#question{font-size:clamp(18px,2.4vw,24px);font-weight:600;letter-spacing:-.02em}
+#view{border-radius:14px;background:#0b1424}
+#view svg{max-height:62vh}
+#zoom:checked~#view svg{max-height:none}
+nav{gap:8px}
+nav a{margin-left:auto}
+button:hover,a:hover{border-color:#6be2cc}
+section{padding:16px 20px;background:#111e32;border-radius:12px;line-height:1.5}
+section p{margin:7px 0}
+section pre{margin:8px 0 0;padding:10px;background:#080f1d;color:#b3f5bc;overflow-wrap:anywhere}
+#state{display:flex;gap:6px;flex-wrap:wrap}
+#state span{background:#20314b;padding:5px 9px;border-radius:6px;overflow-wrap:anywhere;font-size:15px}
+#zoom:checked~#view svg{width:100%;min-width:960px}
+#zoom:checked~#view{max-height:75vh}
+@media(max-width:660px){
+  #view svg{max-height:none}
+  #zoom:not(:checked)~#view svg{width:100%}
+  #state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #state span{display:flex;align-items:center}
+  #state span.changed{outline:2px solid #6be2cc}
+  #zoom:not(:checked)~#view{border:1px solid #344960}
+  #lesson{font-size:16px}
+  body{padding:0 12px}
+  nav a{margin-left:0}
+  section{padding:12px}
+  button,select,nav a{min-height:42px}
+  #zoom{margin-top:6px}
+  #state span{font-size:16px}
+  #seek{margin:12px 0}
+}
 </style>
-<header><strong>JAVA / EXECUTION LAB</strong><select id=lesson aria-label="Example"></select></header>
+<header><a href="index.html">← Course</a><strong>Execution lab</strong><select id=lesson aria-label="Example"></select></header>
 <p id=question></p><input type=checkbox id=zoom> <label for=zoom>Enlarge diagram</label>
 <div id=view></div>
-<nav><button id=prev>← Back</button><button id=play>Play</button><button id=next>Next →</button><button id=replay>Replay step</button><button id=reset>Restart</button><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><a id=link target=_blank rel=noopener>Read chapter ↗</a></nav>
+<nav><button id=prev>← Back</button><button id=play>Play</button><button id=next>Next →</button><button id=replay>Replay step</button><button id=reset>Restart</button><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><a id=link>Read chapter</a></nav>
 <input type=range min=0 value=0 id=seek aria-label=Step>
-<section aria-live=polite><code id=statement></code><p id=explain></p><p id=changes></p><pre id=output></pre></section>
+<section aria-live=polite><code id=statement></code><p id=explain></p><p id=changes></p><div id=state></div><pre id=output></pre></section>
 <script>
 const data=DATA;
 const [lesson,view,prev,play,next,reset,speed,link,seek,statement,explain]='lesson view prev play next reset speed link seek statement explain'.split(' ').map(x=>document.getElementById(x))
 data.forEach(([name],i)=>lesson.add(new Option(name,i)))
 let animations,ends,steps,duration,index,time,job,last
 const byId = id => document.getElementById(id)
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 function draw(t) {
   time = t
-  for (const animation of animations) animation.currentTime = t
+  const position = reducedMotion.matches
+    ? ends[ends.findIndex(end => t < end)] - 1 : t
+  for (const animation of animations) animation.currentTime = position
   const i = ends.findIndex(end => t < end)
-  const landed = t >= (ends[i - 1] || 0) + steps[i][4]
+  const landed = position >= (ends[i - 1] || 0) + steps[i][4]
   if (index === i && draw.landed === landed) return
   draw.landed = landed
   index = i
@@ -32,6 +70,13 @@ function draw(t) {
   statement.textContent = (i+1) + '/' + ends.length + '  ' + code
   explain.textContent = description
   byId('changes').textContent = landed ? changes : ''
+  const values = landed ? steps[i][5] : (steps[i-1]?.[5] || [])
+  byId('state').replaceChildren(...values.map(value => {
+    const item = document.createElement('span')
+    item.textContent = value
+    if (landed && changes.includes(value.split(' · ')[0] + ' →')) item.className = 'changed'
+    return item
+  }))
   byId('output').textContent = landed ? consoleText : (steps[i-1]?.[3] || '')
 }
 function stop() {
@@ -46,10 +91,23 @@ function go(i) {
   stop()
   draw(ends[i] - 50)
 }
+const compact = matchMedia('(max-width:660px)')
+function fitDiagram() {
+  const svg = view.querySelector('svg')
+  // On phones the HTML panel carries the code, state and console at reading size.
+  const focus = compact.matches && !byId('zoom').checked
+  const height = svg.getAttribute('height')
+  svg.style.aspectRatio = focus ? '920 / 272' : '960 / ' + height
+  svg.setAttribute('viewBox', focus ? '20 182 920 272' : '0 0 960 ' + height)
+}
+compact.addEventListener('change', fitDiagram)
+byId('zoom').onchange = fitDiagram
 function load() {
   stop()
   const [name, svg, points, lines, chapter, example, question] = data[lesson.value]
   view.innerHTML = svg
+  view.querySelector('svg').setAttribute('aria-hidden', 'true')
+  fitDiagram()
   view.scrollLeft = 0
   steps = lines
   index = -1
@@ -59,7 +117,7 @@ function load() {
   ends = points.map(point => duration * point / 100)
   seek.max = ends.length - 1
   byId('question').textContent = question
-  link.href = 'https://github.com/shakthisravanth/core-java-from-scratch/tree/main/chapters/' + chapter
+  link.href = 'lesson-' + chapter.slice(0,2) + '.html#' + example
   go(0)
 }
 let singleStep = false
@@ -84,8 +142,10 @@ function tick(now) {
 }
 play.onclick = () => {
   if (job) return stop()
-  if (stepped || time >= duration - 1) {
-    draw(index && index < ends.length - 1 ? ends[index-1] + 1 : 0)
+  if (time >= duration - 1 || (stepped && (index === 0 || index === ends.length - 1))) {
+    draw(0)
+  } else if (stepped) {
+    draw(ends[index] + 1)
   }
   stepped = false
   last = performance.now()
@@ -98,7 +158,6 @@ reset.onclick = () => go(0)
 seek.oninput = () => go(Number(seek.value))
 lesson.onchange = () => {
   location.hash = data[lesson.value][5]
-  load()
 }
 function openExample() {
   lesson.value = Math.max(0, data.findIndex(item => item[5] === location.hash.slice(1)))

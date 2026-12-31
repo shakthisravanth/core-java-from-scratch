@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Maps: key-value pairs and frequency · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-maps-key-value-pairs-and-frequency">Worked solution — Maps: key-value pairs and frequency</h1>
+<p><a href="practice-22.html">← Practice</a> · <a href="lesson-22.html">← Chapter</a></p>
+<p>Store three product prices using a TreeMap so product names display in sorted order.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/22-maps/solutions/ProductPrices.java">ProductPrices.java</a></p>
+<h4 id="productpricesjava">ProductPrices.java</h4>
+<pre><code class="language-java">import java.util.Map;
+import java.util.TreeMap;
+
+public class ProductPrices {
+    public static void main(String[] args) {
+        Map&lt;String, Integer&gt; prices = new TreeMap&lt;&gt;();
+        prices.put(&quot;Tea&quot;, 20);
+        prices.put(&quot;Coffee&quot;, 40);
+        prices.put(&quot;Milk&quot;, 30);
+        for (Map.Entry&lt;String, Integer&gt; item : prices.entrySet()) {
+            System.out.println(item.getKey() + &quot;: &quot; + item.getValue());
+        }
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/ProductPrices.java
+java -cp out ProductPrices
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Coffee: 40
+Milk: 30
+Tea: 20
+</code></pre>
+<p>TreeMap orders keys naturally, so names appear alphabetically.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

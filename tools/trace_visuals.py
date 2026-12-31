@@ -239,6 +239,11 @@ def render(scene, chapter, seconds):
     times=[float(step.get("seconds",seconds)) for step in steps]
     if any(not 1.5<=s<=8 for s in times):
         raise ValueError("Step duration must be 1.5–8 seconds")
+    # Keep the work area fixed while sizing the console for each program.
+    rows = max(len(step["console"]) if isinstance(step.get("console"), list) else 1
+               for step in steps)
+    trim = min(62, (5 - rows) * 21)
+    height = H - trim
     times[-1]+=2.5
     total=sum(times)
     css=[]; frames=[]
@@ -285,7 +290,7 @@ def render(scene, chapter, seconds):
             t(912,119,f"{i+1:02d} / {len(steps):02d}",14,"dim",650,"end",True),
             line(30,449,930,449,"border"),
             t(30,475,"CONSOLE · latest lines",14,"dim",750),
-            rect(30,485,900,122,"console","border",9),
+            rect(30,485,900,122-trim,"console","border",9),
         ]
         def terminal(lines):
             return "".join(t(49,506+21*j,s,18,"green" if lines else "dim",500,mono=True,available=860)
@@ -299,38 +304,52 @@ def render(scene, chapter, seconds):
             css.append(f'@keyframes {old}{{0%{{opacity:1}} {landing:.6f}%,100%{{opacity:0}}}} .{old}{{animation:{old} {total:g}s step-end infinite}}')
         else:
             content.append(terminal(console))
-        content.append(rect(30,619,900,29,"result","none",7))
-        content.append(t(44,639,step["say"],18,"text",550,available=868))
+        content.append(rect(30,619-trim,900,29,"result","none",7))
+        content.append(t(44,639-trim,step["say"],18,"text",550,available=868))
         content.append(track(scene,items,before,values,visible,step,i,(elapsed,elapsed+dur,total),css))
         frames.append(f'<g class="{cls}" opacity="{int(i==len(steps)-1)}">{"".join(content)}</g>')
         elapsed+=dur
     # Reduced-motion users get the final, fully populated state with no moving tokens.
     css.append('@media (prefers-reduced-motion: reduce) { g {animation:none!important} }')
     desc=scene["caption"]+" "+" ".join(s["say"] for s in steps)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="title desc">\n'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img" aria-labelledby="title desc">\n'
             f'<title id="title">{escape(scene["title"])}</title><desc id="desc">{escape(desc)}</desc>\n'
             '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L8 5 L0 9Z" fill="#71859B"/></marker><style>\n'
             +"\n".join(css)+"\n</style></defs>\n"+
-            rect(1,1,W-2,H-2,"bg","border",16,1.4)+
+            rect(1,1,W-2,height-2,"bg","border",16,1.4)+
             t(30,40,scene["title"],31,"text",750,available=900)+
             t(30,70,scene["subtitle"],19,"dim",450,available=900)+
             "\n"+"\n".join(frames)+'\n</svg>\n')
 
 
+def readable(text):
+    return re.sub(r"(\w+<[A-Za-z, ]+>)", r"`\1`", text)
+
+
 def block(scene, filename, begin, end):
+    transcript = "\n".join(
+        f"{number}. {readable(step['say'])}" for number, step in enumerate(scene["steps"], 1)
+    )
     return f"""{begin}
 **Predict before watching.** {scene['question']}
 
+[**Play {scene['source']} interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#{scene['source'][:-5]})
+
 <details>
-<summary>Watch {scene['source']} step by step</summary>
+<summary>Watch the repeating diagram</summary>
 
 ![{scene['caption']}](../../assets/diagrams/{filename})
 
-{scene['caption']}
+{readable(scene['caption'])}
 
 </details>
 
-[Open the offline player file](../../docs/index.html#{scene['source'][:-5]}) · [How to play](../../START_HERE.md#animation-controls)
+<details>
+<summary>Read the execution one step at a time</summary>
+
+{transcript}
+
+</details>
 {end}"""
 
 
@@ -362,9 +381,7 @@ def outputs_for(chapter, scenes, seconds, readme_path):
         if i==0:
             readme=replace_block(readme,BEGIN,END,block(scene,filename,BEGIN,END))
         else:
-            anchor=f"#### {scene['source']}\n"
-            if anchor not in readme: raise ValueError(f"Missing example heading {anchor}")
             readme=replace_block(readme,SECOND_BEGIN,SECOND_END,
-                                 block(scene,filename,SECOND_BEGIN,SECOND_END),readme.index(anchor))
+                                 block(scene,filename,SECOND_BEGIN,SECOND_END))
     outputs[readme_path]=readme
     return outputs

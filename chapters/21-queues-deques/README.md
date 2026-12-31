@@ -1,25 +1,12 @@
 # 21. Queue, Deque and PriorityQueue
 
-[← Sets: uniqueness and ordering](../20-sets/README.md) · [Course index](../../README.md) · [Maps: key-value pairs and frequency →](../22-maps/README.md)
+[← Previous](../20-sets/README.md) · [All chapters](../../README.md) · [Next →](../22-maps/README.md)
 
-## Let's understand it first
+**Your goal** — Choose which end of a queue should receive and release items.
+
+## The problem
 
 At a railway ticket counter, the person who arrived first should normally be served first. In an undo operation, the most recent action should be undone first. These are two different requirements, and Java offers suitable collections for them.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which ticket leaves first?
-
-<details>
-<summary>Watch TicketCounter.java step by step</summary>
-
-![Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.](../../assets/diagrams/21-queues-deques.svg)
-
-Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#TicketCounter) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Queue: first in, first out
 
@@ -43,15 +30,19 @@ A PriorityQueue returns the least element according to its ordering by default. 
 
 ---
 
-## Learn by writing code
+## Who leaves first?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Offer A, B and C to a FIFO queue. Poll returns A and peek then shows B without removing it. For an undo stack, push the same three actions onto a deque. Pop removes C because it is the most recent action.
+
+PriorityQueue chooses the next item by its ordering rule. With natural integer order, inserting 3, 1 and 2 makes 1 the head. Repeated poll calls reveal priority order. A loop over the underlying queue can show a different sequence.
+
+## Worked examples
+
+Open a terminal in `chapters/21-queues-deques` for the commands below.
 
 ### Example 1: TicketCounter
 
-**Source:** [TicketCounter.java](examples/TicketCounter.java)
-
-#### TicketCounter.java
+[TicketCounter.java](examples/TicketCounter.java)
 
 ```java
 import java.util.ArrayDeque;
@@ -70,7 +61,35 @@ public class TicketCounter {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which ticket leaves first?
+
+[**Play TicketCounter.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#TicketCounter)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.](../../assets/diagrams/21-queues-deques.svg)
+
+Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Begin with an empty queue.
+2. Anu joins the empty queue at its front.
+3. Ravi joins behind Anu at the rear.
+4. Meera joins behind Ravi.
+5. peek reads Anu without removing the front element.
+6. poll removes Anu. Ravi and Meera advance in the logical queue.
+7. Ravi is now the front. peek leaves Ravi in the queue.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/TicketCounter.java
@@ -89,24 +108,7 @@ offer adds at the back of this FIFO queue. peek checks the next person and poll 
 
 ### Example 2: UndoAndPriority
 
-**Source:** [UndoAndPriority.java](examples/UndoAndPriority.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which action is undone first?
-
-<details>
-<summary>Watch UndoAndPriority.java step by step</summary>
-
-![Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.](../../assets/diagrams/21-queues-deques-example-2.svg)
-
-Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#UndoAndPriority) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### UndoAndPriority.java
+[UndoAndPriority.java](examples/UndoAndPriority.java)
 
 ```java
 import java.util.ArrayDeque;
@@ -131,7 +133,37 @@ public class UndoAndPriority {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which action is undone first?
+
+[**Play UndoAndPriority.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#UndoAndPriority)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.](../../assets/diagrams/21-queues-deques-example-2.svg)
+
+Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Push the first action to the top.
+2. Push Type address on top; Type name is below it.
+3. Pop the top action, Type address. Type name becomes the top.
+4. Insert 3 as the only priority element.
+5. Insert 1; restore min-heap order so the smallest value is at the root.
+6. Insert 2 as another child. The minimum remains 1.
+7. poll returns 1. Move 2 into the root to restore heap order.
+8. poll returns 2; 3 is now the only remaining element.
+9. poll returns 3. The priority queue is empty.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/UndoAndPriority.java
@@ -149,7 +181,18 @@ Undo: Type address
 
 Stack behavior removes the latest action. The priority queue removes the least number first, regardless of the insertion order.
 
-## A common mistake
+## Debug it
+
+What happens when a queue is empty and you call remove()?
+
+<details>
+<summary>Check your reasoning</summary>
+
+It throws NoSuchElementException. For an ArrayDeque, poll returns null and lets the caller handle an empty queue explicitly.
+
+</details>
+
+### A common mistake
 
 poll on an empty queue returns null, whereas pop on an empty Deque throws. Check emptiness when necessary. ArrayDeque does not permit null elements.
 
@@ -175,4 +218,4 @@ Reads the head without removing it.
 
 ---
 
-[← Sets: uniqueness and ordering](../20-sets/README.md) · [Course index](../../README.md) · [Maps: key-value pairs and frequency →](../22-maps/README.md)
+[← Previous](../20-sets/README.md) · [All chapters](../../README.md) · [Next →](../22-maps/README.md)

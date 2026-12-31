@@ -6,27 +6,15 @@
 
 Java Backend Developer · Technical Trainer & Mentor
 
-**24 Chapters · 48 Visual Walkthroughs · 72 Tested Programs**
-
-[Start Learning](START_HERE.md) · [Course Contents](#learning-path) · [Quick Reference](QUICK_REFERENCE.md)
+[**Open the course**](https://shakthisravanth.github.io/core-java-from-scratch/) · [Set up Java](START_HERE.md) · [Play an example](https://shakthisravanth.github.io/core-java-from-scratch/player.html#ClassMarks) · [Quick reference](QUICK_REFERENCE.md)
 
 </div>
 
----
+## Start with one program
 
-## Explore the animations
+Run [HelloJava](chapters/01-first-java-program/README.md), change the second message and compile it again. Next, follow the [learning path](#learning-path) at your own pace. Each chapter pairs two programs with interactive walkthroughs, a worked exercise and a challenge.
 
-[Download the interactive player](https://raw.githubusercontent.com/shakthisravanth/core-java-from-scratch/main/docs/index.html) or open `docs/index.html` in the extracted course. Save the file as HTML and open it in your browser. Try ClassMarks and step through the four stores before playing the traversal.
-
-## Welcome
-
-If this is your first programming language, you are in the right place.
-
-You do not need to memorise hundreds of lines of code. Start by understanding what a program is asking the computer to do. We will use everyday situations — shopping bills, classrooms, wallets, ticket counters and student records — so each concept has a reason to exist.
-
-This repository takes you from your first Java program to object-oriented programming, error handling, file handling, multithreading, generics and the Collections Framework. The examples are deliberately small. Once the fundamentals are clear, larger projects become much easier to understand.
-
-**24 chapters · 48 explained examples · 24 worked practice problems · 24 independent challenges · 1 integrated mini project**
+The [course website](https://shakthisravanth.github.io/core-java-from-scratch/) includes the lessons, practice and solutions. To study offline, download the repository ZIP, extract it and open `docs/index.html`. The player steps through recorded examples. Run the Java files to test your own changes.
 
 ## How to study
 

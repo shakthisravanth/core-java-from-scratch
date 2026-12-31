@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Iterators, sorting and choosing a collection · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-iterators-sorting-and-choosing-a-collection">Worked solution — Iterators, sorting and choosing a collection</h1>
+<p><a href="practice-23.html">← Practice</a> · <a href="lesson-23.html">← Chapter</a></p>
+<p>Sort marks 78, 45, 90, 60 in descending order using a Comparator.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/23-iterate-and-sort/solutions/DescendingScores.java">DescendingScores.java</a></p>
+<h4 id="descendingscoresjava">DescendingScores.java</h4>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class DescendingScores {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; marks = new ArrayList&lt;&gt;(Arrays.asList(78, 45, 90, 60));
+        Collections.sort(marks, Collections.reverseOrder());
+        System.out.println(marks);
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/DescendingScores.java
+java -cp out DescendingScores
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[90, 78, 60, 45]
+</code></pre>
+<p>Collections.reverseOrder supplies a Comparator that reverses natural ordering.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

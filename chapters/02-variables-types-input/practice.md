@@ -35,4 +35,4 @@ Write down your prediction, run the program and explain the first place where th
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Your first Java program](../01-first-java-program/README.md) · [Course index](../../README.md) · [Operators and type conversion →](../03-operators-conversion/README.md)
+[← Previous](../01-first-java-program/README.md) · [All chapters](../../README.md) · [Next →](../03-operators-conversion/README.md)

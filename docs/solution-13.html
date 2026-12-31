@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Abstraction and interfaces · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-abstraction-and-interfaces">Worked solution — Abstraction and interfaces</h1>
+<p><a href="practice-13.html">← Practice</a> · <a href="lesson-13.html">← Chapter</a></p>
+<p>Define Printable with print(), implement Receipt, and call it through a Printable reference.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/13-abstraction-interfaces/solutions/PrintReceipt.java">PrintReceipt.java</a></p>
+<h4 id="printreceiptjava">PrintReceipt.java</h4>
+<pre><code class="language-java">interface Printable {
+    void print();
+}
+class Receipt implements Printable {
+    public void print() {
+        System.out.println(&quot;Receipt printed&quot;);
+    }
+}
+public class PrintReceipt {
+    public static void main(String[] args) {
+        Printable receipt = new Receipt();
+        receipt.print();
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/PrintReceipt.java
+java -cp out PrintReceipt
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Receipt printed
+</code></pre>
+<p>Printable is the contract; Receipt supplies the implementation.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

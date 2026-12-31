@@ -1,25 +1,12 @@
 # 12. Polymorphism, override, Object and final
 
-[← Inheritance and super](../11-inheritance/README.md) · [Course index](../../README.md) · [Abstraction and interfaces →](../13-abstraction-interfaces/README.md)
+[← Previous](../11-inheritance/README.md) · [All chapters](../../README.md) · [Next →](../13-abstraction-interfaces/README.md)
 
-## Let's understand it first
+**Your goal** — Predict the implementation selected for an overridden method.
+
+## The problem
 
 Different notification types send messages in different ways. An email notification and an SMS notification both send, but the actual work is different. One common reference type can represent either kind of notification.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which implementation handles each notification?
-
-<details>
-<summary>Watch NotificationDemo.java step by step</summary>
-
-![n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.](../../assets/diagrams/12-polymorphism.svg)
-
-n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#NotificationDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Same operation, different implementation
 
@@ -37,15 +24,19 @@ final on a variable/reference prevents reassignment after initialisation (it doe
 
 ---
 
-## Learn by writing code
+## What does Java know at each stage?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+At compile time Java checks whether Notification declares a compatible send method. At runtime it follows the reference to the receiving object. An EmailNotification supplies one implementation. Reassigning the same variable to an SmsNotification changes the receiver of the next call.
+
+Overloading works differently. The compiler selects a signature from the declared argument types. Overriding keeps the signature and supplies a new implementation. The annotation `@Override` asks the compiler to verify that relationship.
+
+## Worked examples
+
+Open a terminal in `chapters/12-polymorphism` for the commands below.
 
 ### Example 1: NotificationDemo
 
-**Source:** [NotificationDemo.java](examples/NotificationDemo.java)
-
-#### NotificationDemo.java
+[NotificationDemo.java](examples/NotificationDemo.java)
 
 ```java
 class Notification {
@@ -78,7 +69,34 @@ public class NotificationDemo {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which implementation handles each notification?
+
+[**Play NotificationDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#NotificationDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.](../../assets/diagrams/12-polymorphism.svg)
+
+n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The reference type is Notification, but the object is EmailNotification.
+2. The runtime receiver selects EmailNotification.send().
+3. The overridden email implementation produces its own output.
+4. Assign a new SmsNotification reference to n. The old object is no longer referenced by n.
+5. Same source call, different receiver: select SmsNotification.send().
+6. The SMS override prints the second line.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/NotificationDemo.java
@@ -96,24 +114,7 @@ The reference type is Notification, but at runtime the actual object determines 
 
 ### Example 2: ProductDescription
 
-**Source:** [ProductDescription.java](examples/ProductDescription.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** What string does printing the product request?
-
-<details>
-<summary>Watch ProductDescription.java step by step</summary>
-
-![println(item) uses the Item's toString result, Notebook costs 50.](../../assets/diagrams/12-polymorphism-example-2.svg)
-
-println(item) uses the Item's toString result, Notebook costs 50.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#ProductDescription) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### ProductDescription.java
+[ProductDescription.java](examples/ProductDescription.java)
 
 ```java
 class Item {
@@ -139,7 +140,34 @@ public class ProductDescription {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** What string does printing the product request?
+
+[**Play ProductDescription.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#ProductDescription)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![println(item) uses the Item's toString result, Notebook costs 50.](../../assets/diagrams/12-polymorphism-example-2.svg)
+
+println(item) uses the Item's toString result, Notebook costs 50.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Construct one Item and initialize its final fields.
+2. Store Notebook in the name field.
+3. Store 50 in the final price field.
+4. println needs a String representation of the Item.
+5. The override builds Notebook costs 50 from the object's fields.
+6. The returned String is printed.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/ProductDescription.java
@@ -154,7 +182,18 @@ Notebook costs 50
 
 toString produces a useful representation instead of the default Object representation. The final fields are initialised once in the constructor.
 
-## A common mistake
+## Debug it
+
+Why does adding send(String message) leave a call to send() unchanged?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Adding a parameter creates another signature. Keep the parent signature to override the original operation.
+
+</details>
+
+### A common mistake
 
 An overridden method should have compatible access and return type; @Override catches accidental signature mismatches. Static methods are hidden, not dynamically overridden. A parent reference cannot call a child-only method without an appropriate type conversion.
 
@@ -180,4 +219,4 @@ The actual runtime object.
 
 ---
 
-[← Inheritance and super](../11-inheritance/README.md) · [Course index](../../README.md) · [Abstraction and interfaces →](../13-abstraction-interfaces/README.md)
+[← Previous](../11-inheritance/README.md) · [All chapters](../../README.md) · [Next →](../13-abstraction-interfaces/README.md)

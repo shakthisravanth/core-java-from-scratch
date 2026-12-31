@@ -1,25 +1,12 @@
 # 10. Static members and encapsulation
 
-[← Classes, objects and constructors](../09-classes-objects/README.md) · [Course index](../../README.md) · [Inheritance and super →](../11-inheritance/README.md)
+[← Previous](../09-classes-objects/README.md) · [All chapters](../../README.md) · [Next →](../11-inheritance/README.md)
 
-## Let's understand it first
+**Your goal** — Separate shared class state from rules enforced by each object.
+
+## The problem
 
 Every student has an individual admission number, but the college may want one shared count of total admissions. Similarly, a wallet has a balance, but allowing anyone to change it to -500 is a bad design. These two situations introduce static and encapsulation.
-
-<!-- course-visual:start -->
-**Predict before watching.** How many counters do the two admissions share?
-
-<details>
-<summary>Watch AdmissionCounter.java step by step</summary>
-
-![Both constructor calls increment the same static count. The names remain separate.](../../assets/diagrams/10-static-encapsulation.svg)
-
-Both constructor calls increment the same static count. The names remain separate.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#AdmissionCounter) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Instance vs static
 
@@ -35,15 +22,19 @@ private members are accessible within the declaring class (and its nest). public
 
 ---
 
-## Learn by writing code
+## Who should control a balance?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+A wallet should decide whether a withdrawal is valid. Making the balance private forces callers to use the methods you expose. Start with 100, deposit 50, then request 200. A failed request must leave 150 available for the next valid withdrawal. Test both the return value and the remaining balance.
+
+An admission counter has a different owner. All admissions contribute to one total, so the counter belongs to the class. The student name belongs to each admission. Ask whether changing a value should affect every instance before choosing static.
+
+## Worked examples
+
+Open a terminal in `chapters/10-static-encapsulation` for the commands below.
 
 ### Example 1: AdmissionCounter
 
-**Source:** [AdmissionCounter.java](examples/AdmissionCounter.java)
-
-#### AdmissionCounter.java
+[AdmissionCounter.java](examples/AdmissionCounter.java)
 
 ```java
 class Admission {
@@ -67,7 +58,38 @@ public class AdmissionCounter {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** How many counters do the two admissions share?
+
+[**Play AdmissionCounter.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#AdmissionCounter)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Both constructor calls increment the same static count. The names remain separate.](../../assets/diagrams/10-static-encapsulation.svg)
+
+Both constructor calls increment the same static count. The names remain separate.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The class-level counter begins at zero.
+2. Create the first admission object.
+3. Store Anu in object #1.
+4. Increment the shared counter from 0 to 1.
+5. Create a separate object for Ravi.
+6. Store Ravi in object #2; Anu stays unchanged.
+7. The second constructor increments the same class variable to 2.
+8. Read the name belonging to a.
+9. Read the name belonging to b.
+10. Both admissions share one count: 2.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/AdmissionCounter.java
@@ -86,24 +108,7 @@ Names belong to individual objects. count is shared and increases whenever this 
 
 ### Example 2: WalletDemo
 
-**Source:** [WalletDemo.java](examples/WalletDemo.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Does a rejected withdrawal change the balance?
-
-<details>
-<summary>Watch WalletDemo.java step by step</summary>
-
-![deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.](../../assets/diagrams/10-static-encapsulation-example-2.svg)
-
-deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#WalletDemo) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### WalletDemo.java
+[WalletDemo.java](examples/WalletDemo.java)
 
 ```java
 class Wallet {
@@ -135,7 +140,37 @@ public class WalletDemo {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Does a rejected withdrawal change the balance?
+
+[**Play WalletDemo.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#WalletDemo)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.](../../assets/diagrams/10-static-encapsulation-example-2.svg)
+
+deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Create a Wallet whose balance starts at 100.
+2. Pass the amount through the public deposit method.
+3. 50 is positive, so update the private balance to 150.
+4. Request a withdrawal of 200 through the public method.
+5. 200 exceeds 150. Return false without changing balance.
+6. A new withdrawal request of 30 is valid.
+7. Subtract 30 from 150, leaving 120.
+8. Return true to the caller and print it.
+9. getBalance reads the private field and returns 120.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/WalletDemo.java
@@ -152,7 +187,18 @@ true
 
 The first withdrawal is rejected because 200 exceeds the balance. The second is accepted. No outside code can directly assign a negative value to balance.
 
-## A common mistake
+## Debug it
+
+Why does a static wallet balance make a second customer see the first customer’s deposits?
+
+<details>
+<summary>Check your reasoning</summary>
+
+All instances access the same field. Keep each balance on its own instance and reserve static for intentionally shared state.
+
+</details>
+
+### A common mistake
 
 Do not make every field static just to access it from main. Make a member static only if it belongs to the class rather than an individual object. A public setter for balance would bypass the wallet's validation.
 
@@ -178,4 +224,4 @@ So the class controls how balance is changed and protects its rules.
 
 ---
 
-[← Classes, objects and constructors](../09-classes-objects/README.md) · [Course index](../../README.md) · [Inheritance and super →](../11-inheritance/README.md)
+[← Previous](../09-classes-objects/README.md) · [All chapters](../../README.md) · [Next →](../11-inheritance/README.md)

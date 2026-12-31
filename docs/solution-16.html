@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Reading and writing text files · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-reading-and-writing-text-files">Worked solution — Reading and writing text files</h1>
+<p><a href="practice-16.html">← Practice</a> · <a href="lesson-16.html">← Chapter</a></p>
+<p>Write a temporary text file containing three grocery names and display the number of lines.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/16-file-handling/solutions/GroceryCount.java">GroceryCount.java</a></p>
+<h4 id="grocerycountjava">GroceryCount.java</h4>
+<pre><code class="language-java">import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+public class GroceryCount {
+    public static void main(String[] args) throws IOException {
+        Path file = Files.createTempFile(&quot;groceries&quot;, &quot;.txt&quot;);
+        try {
+            Files.write(file, Arrays.asList(&quot;Rice&quot;, &quot;Milk&quot;, &quot;Tea&quot;), StandardCharsets.UTF_8);
+            System.out.println(&quot;Items: &quot; + Files.readAllLines(file, StandardCharsets.UTF_8).size());
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/GroceryCount.java
+java -cp out GroceryCount
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Items: 3
+</code></pre>
+<p>Count the lines in the small file. Later you will learn the List type returned by readAllLines.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

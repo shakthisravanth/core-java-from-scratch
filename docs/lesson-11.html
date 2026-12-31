@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Inheritance and super · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="11-inheritance-and-super">11. Inheritance and super</h1>
+<p><a href="lesson-10.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-12.html">Next →</a></p>
+<p><strong>Your goal</strong> — Trace parent construction and choose inheritance or composition.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A car and a bike are both vehicles. Both have a brand and can start, but only a car may have a boot. It is wasteful to rewrite common behavior in every vehicle class. Inheritance describes an is-a relationship.</p>
+<h3 id="reuse-a-common-type">Reuse a common type</h3>
+<p>The extends keyword declares a subclass of another class. The superclass contains shared behavior and state; the subclass adds or specialises behavior.</p>
+<p>A subclass object can use accessible inherited members. Constructors are not inherited. During construction, a superclass constructor runs before the subclass constructor body.</p>
+<p>Use super(...) to invoke a superclass constructor; in Java 8 this must be the first statement in the constructor when written explicitly. If you omit it, the compiler inserts a no-argument super() call when possible. Use super.method() to call an accessible superclass implementation.</p>
+<p>Java classes have one direct superclass. Interfaces can support multiple contracts. Use inheritance for an actual is-a relationship, not simply because two classes happen to have similar fields. A car has an engine; that is a has-a relationship (composition), not inheritance.</p>
+<hr />
+<h2 id="which-part-is-ready-first">Which part is ready first?</h2>
+<p>Creating a subclass instance begins a chain of constructor calls. The superclass constructor runs before the subclass constructor body in these examples. The superclass establishes its fields, then the subclass finishes its own setup. Both sets of fields belong to the same object.</p>
+<p>A car can be used where a vehicle is expected, so inheritance can express that relationship. A car contains an engine. Store the engine in a field so it can be replaced independently. To check your design, describe what a caller expects from the parent and ask if every child can meet it.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Open a terminal in <code>chapters/11-inheritance</code> for the commands below.</p>
+<h3 id="VehicleDemo">Example 1 · VehicleDemo</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/11-inheritance/examples/VehicleDemo.java">VehicleDemo.java</a></p>
+<pre><code class="language-java">class Vehicle {
+    String brand;
+
+    Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    void start() {
+        System.out.println(brand + &quot; started&quot;);
+    }
+}
+
+class Car extends Vehicle {
+    Car(String brand) {
+        super(brand);
+    }
+
+    void openBoot() {
+        System.out.println(&quot;Boot opened&quot;);
+    }
+}
+
+public class VehicleDemo {
+    public static void main(String[] args) {
+        Car car = new Car(&quot;Tata&quot;);
+        car.start();
+        car.openBoot();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which behavior does the car inherit?</p>
+<p><a class="cta" href="player.html#VehicleDemo"><strong>Play VehicleDemo.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Create a Car object and pass Tata to its constructor.</li>
+<li>Car delegates initialization of the inherited field to Vehicle.</li>
+<li>Vehicle's constructor initializes the brand field in this Car object.</li>
+<li>Invoke start inherited from Vehicle on the Car object.</li>
+<li>Read the inherited brand and print Tata started.</li>
+<li>Invoke the behavior declared directly by Car.</li>
+<li>Print Boot opened from the Car method.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/VehicleDemo.java
+java -cp out VehicleDemo
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Tata started
+Boot opened
+</code></pre>
+<p>Car is a Vehicle. super(brand) passes its brand to the Vehicle constructor; the Car object then uses inherited start and its own openBoot method.</p>
+<h3 id="ConstructionOrder">Example 2 · ConstructionOrder</h3>
+<p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/11-inheritance/examples/ConstructionOrder.java">ConstructionOrder.java</a></p>
+<pre><code class="language-java">class Person {
+    Person() {
+        System.out.println(&quot;Person constructor&quot;);
+    }
+}
+
+class StudentPerson extends Person {
+    StudentPerson() {
+        super();
+        System.out.println(&quot;Student constructor&quot;);
+    }
+}
+
+public class ConstructionOrder {
+    public static void main(String[] args) {
+        new StudentPerson();
+    }
+}
+</code></pre>
+<p><strong>Predict before watching.</strong> Which constructor runs first?</p>
+<p><a class="cta" href="player.html#ConstructionOrder"><strong>Play ConstructionOrder.java interactively</strong></a></p>
+<details>
+<summary>Read the execution one step at a time</summary>
+<ol>
+<li>Allocation begins; enter the StudentPerson constructor.</li>
+<li>Before executing the child body, call the parent constructor.</li>
+<li>Person's constructor prints first.</li>
+<li>The parent returns; StudentPerson prints next.</li>
+<li>Both constructors have finished; the object is initialized.</li>
+</ol>
+</details>
+<p><strong>Run it</strong></p>
+<pre><code class="language-bash">javac -d out examples/ConstructionOrder.java
+java -cp out ConstructionOrder
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Person constructor
+Student constructor
+</code></pre>
+<p>Constructing the student first initialises the Person part. The subclass constructor body runs afterwards.</p>
+<h2 id="debug-it">Debug it</h2>
+<p>Why can a subclass fail to compile when the parent only has a constructor taking a name?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The implicit call needs a no-argument parent constructor. Supply the required name using an explicit super call.</p>
+</details>
+<h3 id="a-common-mistake">A common mistake</h3>
+<p>Private superclass fields cannot be directly accessed by subclass code. Use a well-designed superclass operation or suitable accessor. Do not extend Engine just because Car uses one.</p>
+<h2 id="your-turn">Your turn</h2>
+<p><a href="practice-11.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details>
+<summary>Are constructors inherited?</summary>
+<p>No.</p>
+</details>
+<details>
+<summary>Which constructor body runs first: parent or child?</summary>
+<p>The parent constructor body.</p>
+</details>
+<hr />
+<p><a href="lesson-10.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-12.html">Next →</a></p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>

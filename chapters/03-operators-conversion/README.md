@@ -1,25 +1,12 @@
 # 03. Operators and type conversion
 
-[← Variables, data types and user input](../02-variables-types-input/README.md) · [Course index](../../README.md) · [Decision making: if, else and switch →](../04-conditions/README.md)
+[← Previous](../02-variables-types-input/README.md) · [All chapters](../../README.md) · [Next →](../04-conditions/README.md)
 
-## Let's understand it first
+**Your goal** — Evaluate an expression in order and predict its numeric type.
+
+## The problem
 
 Imagine a supermarket bill: calculate total cost, subtract a discount, check whether the customer qualifies for an offer, and split the bill. All four actions rely on operators.
-
-<!-- course-visual:start -->
-**Predict before watching.** Does the order qualify for free delivery?
-
-<details>
-<summary>Watch ShoppingBill.java step by step</summary>
-
-![Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.](../../assets/diagrams/03-operators-conversion.svg)
-
-Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#ShoppingBill) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### Arithmetic and comparisons
 
@@ -41,15 +28,19 @@ Integer division drops the fractional part. If you need a decimal result, conver
 
 ---
 
-## Learn by writing code
+## Why does the location of a cast matter?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Split 100 rupees between three people. Integer division gives each person 33, leaving 1. The identity `33 * 3 + 1 == 100` checks both operations. In `(double) (100 / 3)`, the parentheses force integer division first. The conversion produces 33.0. In `(double) 100 / 3`, a floating-point operand is present before division, so the result is approximately 33.333.
+
+For a shopping bill, write intermediate values on paper. Multiplication forms the subtotal. Subtraction applies the discount. Only then can you compare the payable amount with a delivery threshold.
+
+## Worked examples
+
+Open a terminal in `chapters/03-operators-conversion` for the commands below.
 
 ### Example 1: ShoppingBill
 
-**Source:** [ShoppingBill.java](examples/ShoppingBill.java)
-
-#### ShoppingBill.java
+[ShoppingBill.java](examples/ShoppingBill.java)
 
 ```java
 public class ShoppingBill {
@@ -65,7 +56,33 @@ public class ShoppingBill {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Does the order qualify for free delivery?
+
+[**Play ShoppingBill.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#ShoppingBill)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.](../../assets/diagrams/03-operators-conversion.svg)
+
+Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Multiply price and quantity first: 120 × 3 = 360.
+2. Subtract the discount: 360 − 40 = 320.
+3. 320 is at least 300, so the comparison is true.
+4. Print the final bill amount.
+5. Print the boolean delivery result.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/ShoppingBill.java
@@ -83,24 +100,7 @@ Calculate the total first, then compare it with the delivery limit. The comparis
 
 ### Example 2: SplitTheBill
 
-**Source:** [SplitTheBill.java](examples/SplitTheBill.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Why do the two divisions give different answers?
-
-<details>
-<summary>Watch SplitTheBill.java step by step</summary>
-
-![Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.](../../assets/diagrams/03-operators-conversion-example-2.svg)
-
-Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#SplitTheBill) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### SplitTheBill.java
+[SplitTheBill.java](examples/SplitTheBill.java)
 
 ```java
 public class SplitTheBill {
@@ -116,7 +116,32 @@ public class SplitTheBill {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Why do the two divisions give different answers?
+
+[**Play SplitTheBill.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#SplitTheBill)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.](../../assets/diagrams/03-operators-conversion-example-2.svg)
+
+Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. 100 ÷ 3 as int gives quotient 33; the fractional part is discarded.
+2. 100 % 3 gives remainder 1.
+3. Casting bill to double makes the division floating-point.
+4. Casting 98.75 to int truncates the fractional part, producing 98.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/SplitTheBill.java
@@ -134,7 +159,18 @@ java -cp out SplitTheBill
 
 100 divided by 3 gives quotient 33 and remainder 1. Casting bill before division makes it decimal division. The last line demonstrates truncation.
 
-## A common mistake
+## Debug it
+
+Why does `"Total " + 2 + 3` print Total 23?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The first addition builds text, so the next one appends text too. Use `"Total " + (2 + 3)` to add the numbers first.
+
+</details>
+
+### A common mistake
 
 = stores a value; == compares values. Writing (double)(bill / people) converts an already truncated result. Cast an operand first: (double) bill / people.
 
@@ -160,4 +196,4 @@ java -cp out SplitTheBill
 
 ---
 
-[← Variables, data types and user input](../02-variables-types-input/README.md) · [Course index](../../README.md) · [Decision making: if, else and switch →](../04-conditions/README.md)
+[← Previous](../02-variables-types-input/README.md) · [All chapters](../../README.md) · [Next →](../04-conditions/README.md)

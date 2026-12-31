@@ -1,25 +1,12 @@
 # 01. Your first Java program
 
-[← Start here](../../START_HERE.md) · [Course index](../../README.md) · [Variables, data types and user input →](../02-variables-types-input/README.md)
+[← Previous](../../START_HERE.md) · [All chapters](../../README.md) · [Next →](../02-variables-types-input/README.md)
 
-## Let's understand it first
+**Your goal** — Compile a source file and explain where execution starts.
+
+## The problem
 
 Imagine giving instructions to a friend: open the shop, greet the customer, and display the price. A program is a set of instructions for a computer. We are going to start by asking Java to display one message. Nothing more.
-
-<!-- course-visual:start -->
-**Predict before watching.** Which command creates the class file, and which runs it?
-
-<details>
-<summary>Watch HelloJava.java step by step</summary>
-
-![A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.](../../assets/diagrams/01-first-java-program.svg)
-
-A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#HelloJava) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual:end -->
 
 ### From an instruction to a running program
 
@@ -41,15 +28,19 @@ A Java statement usually ends with a semicolon. Java is case-sensitive: Hello an
 
 ---
 
-## Learn by writing code
+## What happens after you save?
 
-Read the program once. Predict what it will print, run it, then change a value and run it again.
+Saving writes text to `HelloJava.java`. Running `javac` checks that text and builds `HelloJava.class`. Running `java` loads the compiled class. If you edit the greeting and only repeat the last command, Java can still print the old greeting. Recompile after each edit.
+
+Read `public static void main(String[] args)` from the middle out. `main` names the entry method. `void` means it returns no value to the caller. `static` lets Java call it without creating a HelloJava object. `public` makes it accessible, and `String[] args` receives words supplied after the class name on the command line. In `System.out.println`, `out` is the output stream and `println` writes a value followed by a line break.
+
+## Worked examples
+
+Open a terminal in `chapters/01-first-java-program` for the commands below.
 
 ### Example 1: HelloJava
 
-**Source:** [HelloJava.java](examples/HelloJava.java)
-
-#### HelloJava.java
+[HelloJava.java](examples/HelloJava.java)
 
 ```java
 public class HelloJava {
@@ -60,7 +51,34 @@ public class HelloJava {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual:start -->
+**Predict before watching.** Which command creates the class file, and which runs it?
+
+[**Play HelloJava.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#HelloJava)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.](../../assets/diagrams/01-first-java-program.svg)
+
+A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. The source file contains the instructions you wrote.
+2. javac checks and compiles the Java source.
+3. A .class file containing bytecode is produced.
+4. The JVM loads the compiled class and starts main.
+5. The first println writes a line to the console.
+6. The second println writes the next line.
+
+</details>
+<!-- course-visual:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/HelloJava.java
@@ -78,24 +96,7 @@ The JVM starts inside main. It executes the first print statement, then the seco
 
 ### Example 2: BillDisplay
 
-**Source:** [BillDisplay.java](examples/BillDisplay.java)
-
-<!-- course-visual-example-2:start -->
-**Predict before watching.** Which two pieces of output share a line?
-
-<details>
-<summary>Watch BillDisplay.java step by step</summary>
-
-![print keeps the next output on the same line; println ends the current line.](../../assets/diagrams/01-first-java-program-example-2.svg)
-
-print keeps the next output on the same line; println ends the current line.
-
-</details>
-
-[Open the offline player file](../../docs/index.html#BillDisplay) · [How to play](../../START_HERE.md#animation-controls)
-<!-- course-visual-example-2:end -->
-
-#### BillDisplay.java
+[BillDisplay.java](examples/BillDisplay.java)
 
 ```java
 public class BillDisplay {
@@ -107,7 +108,31 @@ public class BillDisplay {
 }
 ```
 
-**Run from this chapter's folder:**
+<!-- course-visual-example-2:start -->
+**Predict before watching.** Which two pieces of output share a line?
+
+[**Play BillDisplay.java interactively**](https://shakthisravanth.github.io/core-java-from-scratch/player.html#BillDisplay)
+
+<details>
+<summary>Watch the repeating diagram</summary>
+
+![print keeps the next output on the same line; println ends the current line.](../../assets/diagrams/01-first-java-program-example-2.svg)
+
+print keeps the next output on the same line; println ends the current line.
+
+</details>
+
+<details>
+<summary>Read the execution one step at a time</summary>
+
+1. Write Tea Shop and move to the beginning of the next line.
+2. print writes Total: without ending this line.
+3. 30 joins Total: on the same line, then the cursor advances.
+
+</details>
+<!-- course-visual-example-2:end -->
+
+**Run it**
 
 ```bash
 javac -d out examples/BillDisplay.java
@@ -123,7 +148,18 @@ Total: 30
 
 print stays on the current line; println prints and moves to the next line. This is useful when building a readable bill.
 
-## A common mistake
+## Debug it
+
+Replace the first `println` with `print`. Why do the messages touch?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The first call leaves the cursor after the exclamation mark. Add a space inside the first string or restore the line break.
+
+</details>
+
+### A common mistake
 
 Don't put the filename extension in the java command. Compile HelloJava.java, then run HelloJava. A compiler error often includes a line number; start there rather than rewriting the entire program.
 
@@ -149,4 +185,4 @@ Inside main.
 
 ---
 
-[← Start here](../../START_HERE.md) · [Course index](../../README.md) · [Variables, data types and user input →](../02-variables-types-input/README.md)
+[← Previous](../../START_HERE.md) · [All chapters](../../README.md) · [Next →](../02-variables-types-input/README.md)

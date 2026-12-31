@@ -17,16 +17,22 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 ## Independent challenge
 
-Create a generic Holder<T> that accepts its value through a constructor. Instantiate it with String and Double.
+Create a generic `Holder<T>` that accepts its value through a constructor. Instantiate it with String and Double.
 
 ### Check your work
 
-Try passing an integer to Holder<String>. Explain the compile-time failure.
+Try passing an integer to `Holder<String>`. Explain the compile-time failure.
 
 Write down your prediction, run the program and explain the first place where the result differs.
+
+## Mini project · Last ticket
+
+Create one shared ticket counter with a synchronized booking method. Store the winning name in a generic result holder and join both workers before reporting.
+
+**Acceptance check** — With one ticket and two workers, either name may win. Exactly one booking must succeed and inventory must end at zero.
 
 ### One last experiment
 
 Choose one of this chapter's examples. Change its input or initial value, predict the new result, and verify by running it.
 
-[← Multithreading fundamentals](../17-threads/README.md) · [Course index](../../README.md) · [Collections framework and Lists →](../19-collections-lists/README.md)
+[← Previous](../17-threads/README.md) · [All chapters](../../README.md) · [Next →](../19-collections-lists/README.md)

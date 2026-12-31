@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked solution — Variables, data types and user input · Core Java</title>
+<link rel="stylesheet" href="course.css"></head>
+<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<main class="lesson"><h1 id="worked-solution-variables-data-types-and-user-input">Worked solution — Variables, data types and user input</h1>
+<p><a href="practice-02.html">← Practice</a> · <a href="lesson-02.html">← Chapter</a></p>
+<p>Read a student's name (one full line), then age (a whole number). Print both in a friendly sentence. Use Meera and 19.</p>
+<p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/02-variables-types-input/solutions/StudentInput.java">StudentInput.java</a></p>
+<h4 id="studentinputjava">StudentInput.java</h4>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class StudentInput {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter name: &quot;);
+        String name = sc.nextLine();
+        System.out.print(&quot;Enter age: &quot;);
+        if (!sc.hasNextInt()) {
+            System.out.println(&quot;Please enter a whole number.&quot;);
+            sc.close();
+            return;
+        }
+        int age = sc.nextInt();
+        System.out.println(name + &quot; is &quot; + age + &quot; years old.&quot;);
+        sc.close();
+    }
+}
+</code></pre>
+<p><strong>Run from this chapter's folder:</strong></p>
+<pre><code class="language-bash">javac -d out solutions/StudentInput.java
+java -cp out StudentInput
+</code></pre>
+<p><strong>Input:</strong></p>
+<pre><code class="language-text">Meera
+19
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Enter name: Enter age: Meera is 19 years old.
+</code></pre>
+<p>The prompts tell the student what to enter. Store the name and age separately; + joins them into a String. hasNextInt checks the age before nextInt reads it. Invalid numeric input produces a friendly message and stops the program. The output block shows program output only; an interactive terminal also shows your typed input.</p>
+<p>Now return to the challenge and try it independently.</p></main>
+<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>
