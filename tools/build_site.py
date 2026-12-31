@@ -18,28 +18,57 @@ for chapter in CHAPTERS:
         PAGES[chapter.with_name(stem + ".md")] = f"{prefix}-{chapter.parent.name[:2]}.html"
 
 
-def page(title, body, home=False):
+def page(title, body, home=False, active="", data_script=None):
     redirect = """<script>
     if (/^#[A-Z][a-zA-Z0-9]+$/.test(location.hash)) location.replace('player.html' + location.hash)
     </script>""" if home else ""
+    theme_init = """<script>
+    try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+    </script>"""
+    ui_script = """<script>
+    (function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;
+    function s(){b.textContent=r.dataset.theme==='light'?'Dark':'Light'}
+    s();b.onclick=function(){var l=r.dataset.theme==='light';
+    if(l){delete r.dataset.theme;try{localStorage.setItem('corejava-theme','dark')}catch(e){}}
+    else{r.dataset.theme='light';try{localStorage.setItem('corejava-theme','light')}catch(e){}}s()};
+    if(!navigator.clipboard)return;
+    document.querySelectorAll('main pre').forEach(function(p){
+      if(p.closest('aside'))return;
+      var w=document.createElement('div');w.className='code-wrap';
+      p.parentNode.insertBefore(w,p);w.appendChild(p);
+      var c=document.createElement('button');c.type='button';c.className='copy-btn';c.textContent='Copy';
+      c.onclick=function(){navigator.clipboard.writeText(p.textContent).then(function(){
+        c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1400);
+      })};
+      w.appendChild(c);
+    })})();
+    </script>"""
+    def nav_link(href, label, key):
+        cur = ' aria-current="page"' if active == key else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    inline_scripts = (
+        f'<script src="{data_script}" defer></script><script src="inline-player.js" defer></script>'
+        if 'class="inline-lab"' in body and data_script else ""
+    )
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Core Java</title>
-<link rel="stylesheet" href="course.css">{redirect}</head>
+<link rel="stylesheet" href="course.css">{theme_init}{redirect}</head>
 <body><header><nav><a class="brand" href="index.html">Core Java</a>
-<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
-<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+{nav_link("start.html", "Setup", "setup")}{nav_link("index.html#chapters", "Chapters", "chapters")}
+{nav_link("reference.html", "Reference", "reference")}{nav_link("player.html", "Player", "player")}
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
 <main class="{'home' if home else 'lesson'}">{body}</main>
-<footer>J Shakthi Sravanth · <a href="{REPO}">Source on GitHub</a></footer></body></html>
+<footer><span>J Shakthi Sravanth · Beginner-friendly Core Java</span><a href="{REPO}">Source on GitHub ↗</a></footer>{ui_script}{inline_scripts}</body></html>
 """
 
 
 def homepage():
-    body = """<section class="hero"><div><p class="tag">J Shakthi Sravanth</p>
-<h1>Core Java<br>from scratch</h1>
-<p>Write your first program, watch each statement run and build a student registry in 24 chapters.</p>
-<a class="cta" href="start.html">Start learning →</a></div>
+    body = """<section class="hero"><div><p class="tag">24 Chapters · Execution Lab · Free</p>
+<h1>Core Java<br><span>from scratch</span></h1>
+<p>Write your first program, watch each statement run step by step, and build a student registry from the ground up.</p>
+<div class="hero-actions"><a class="cta" href="start.html">Start learning →</a><a class="cta-secondary" href="player.html">Open Execution Lab</a></div></div>
 <aside><a href="player.html#ClassMarks">Explore the array example ↗</a>
 <pre>int[] marks = {78, 90, 65, 82};</pre>
 <div class="cells">""" + "".join(f'<span><small>[{i}]</small>{v}</span>' for i, v in enumerate((78,90,65,82))) + """
@@ -54,7 +83,32 @@ def homepage():
             body += f'<h3>{groups[i]}</h3><div class="grid">'
         title = chapter.read_text().splitlines()[0].split(". ",1)[-1]
         body += f'<a href="{PAGES[chapter]}"><b>{i:02}</b>{escape(title)}</a>\n'
-    return page("Course", body + "</div>", True)
+    return page("Course", body + "</div>", True, "chapters")
+
+
+def inline_lab(example):
+    return (
+        f'<div class="inline-lab" data-example="{example}">'
+        f'<div class="lab-head"><span class="lab-badge">Interactive Execution</span>'
+        f'<strong class="lab-title">{example}.java</strong>'
+        f'<label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label>'
+        f'<a class="lab-pop" href="player.html#{example}">Full lab ↗</a></div>'
+        f'<div class="lab-view"></div>'
+        f'<div class="lab-controls">'
+        f'<button type="button" class="lab-prev">← Back</button>'
+        f'<button type="button" class="lab-play">Play</button>'
+        f'<button type="button" class="lab-next">Next →</button>'
+        f'<button type="button" class="lab-replay">Replay step</button>'
+        f'<button type="button" class="lab-reset">Restart</button>'
+        f'<select class="lab-speed" aria-label="Playback speed">'
+        f'<option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option>'
+        f'</select></div>'
+        f'<input type="range" class="lab-seek" min="0" value="0" aria-label="Step">'
+        f'<div class="lab-status" aria-live="polite">'
+        f'<code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p>'
+        f'<div class="lab-state"></div><pre class="lab-output"></pre>'
+        f'</div></div>'
+    )
 
 
 def render(path):
@@ -82,7 +136,15 @@ def render(path):
     html = re.sub(r'href="([^"]+)"', link, html)
     html = html.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     html = html.replace('<a href="player.html#', '<a class="cta" href="player.html#')
-    return page(title, html)
+    if path.name == "README.md" and path.parent.parent.name == "chapters":
+        html = re.sub(
+            r'<p><a class="cta" href="player\.html#([A-Za-z0-9_]+)">.*?</a></p>',
+            lambda m: inline_lab(m.group(1)),
+            html,
+        )
+    active = "setup" if path.name == "START_HERE.md" else ("reference" if path.name == "QUICK_REFERENCE.md" else "chapters")
+    data_script = f"data/chapter-{path.parent.name[:2]}.js" if 'class="inline-lab"' in html else None
+    return page(title, html, active=active, data_script=data_script)
 
 
 def main():

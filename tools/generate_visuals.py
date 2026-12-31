@@ -319,6 +319,8 @@ def main():
         for chapter, scenes in config["chapters"].items()
     }
     outputs[ROOT / "docs" / "player.html"] = player.build(chapter_data, outputs)
+    for ch, content in player.build_chapter_data(chapter_data, outputs).items():
+        outputs[ROOT / "docs" / "data" / f"chapter-{ch}.js"] = content
     for path, content in outputs.items():
         if path.suffix == ".svg":
             ElementTree.fromstring(content)

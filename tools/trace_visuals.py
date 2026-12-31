@@ -11,14 +11,14 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "tools/fundamentals_visuals.json"
-W, H = 960, 660
+W, H = 960, 672
 OX, OY = 30, 202
 FONT = "system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Consolas,Menlo,monospace"
-C = dict(bg="#0B1424", panel="#111E32", border="#344960", text="#F0F5FC",
-         dim="#AFC1D5", teal="#62E4DD", amber="#FFD28A", blue="#91C7FF",
-         green="#92E6AE", purple="#C6B5FF", red="#FCA5A5", result="#183D3C",
-         code="#102035", console="#080F1B")
+C = dict(bg="#0B1424", panel="#111E32", border="#283C56", text="#E8F0FA",
+         dim="#9EB4CC", teal="#62E4DD", amber="#FFD28A", blue="#8EC5FF",
+         green="#92E6AE", purple="#C6B5FF", red="#FCA5A5", result="#143336",
+         code="#0D1A2D", console="#080F1B")
 BEGIN = "<!-- course-visual:start -->"
 END = "<!-- course-visual:end -->"
 SECOND_BEGIN = "<!-- course-visual-example-2:start -->"
@@ -73,14 +73,14 @@ def edge_path(edge, items):
                       h/2/abs(dy) if dy else float("inf"))
         if dx or dy:
             length=(dx*dx+dy*dy)**.5
-            return origin[0]+dx*scale+dx/length*4,origin[1]+dy*scale+dy/length*4
+            return origin[0]+dx*scale+dx/length*2,origin[1]+dy*scale+dy/length*2
         return origin
     if isinstance(edge[0],str):
         points[0]=boundary(points[0],points[1],items[edge[0]])
     if isinstance(edge[-1],str):
         points[-1]=boundary(points[-1],points[-2],items[edge[-1]])
     path="M"+" L".join(f"{x:g} {y:g}" for x,y in points)
-    return f'<path d="{path}" fill="none" stroke="#71859B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>'
+    return f'<path d="{path}" fill="none" stroke="#5B738E" stroke-opacity=".85" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>'
 
 
 def cell(item, value, active=False, hidden=False, value_class=None):
@@ -104,13 +104,17 @@ def cell(item, value, active=False, hidden=False, value_class=None):
         return shape+cap+val
     if kind=="cell":
         # Index above an actual contiguous slot, with the stored value centered.
-        shape=rect(x,y,w,h,"result" if active else "panel",stroke,3,2.4 if active else 1.3)
-        label=t(x+w/2,y-9,item["label"],16,"dim",550,"middle",available=w)
-        val=t(x+w/2,y+h/2+8,value,27,color if active else "text",650,"middle",True,w-10)
+        shape=rect(x,y,w,h,"result" if active else "panel",stroke,6,2.2 if active else 1.2)
+        label=t(x+w/2,y-8,item["label"],15,"dim",600,"middle",available=w)
+        val=t(x+w/2,y+h/2+8,value,25,color if active else "text",650,"middle",True,w-12)
     else:
-        shape=rect(x,y,w,h,"result" if active else "panel",stroke,9,2.4 if active else 1.2)
-        label=t(x+12,y+(15 if h<66 else 21),item["label"],13 if h<66 else 16,color,650,available=w-24)
-        val=t(x+w/2,y+(h-9 if h<66 else h/2+13),value,21 if h<66 else 24,"text",650,"middle",True,w-22)
+        shape=rect(x,y,w,h,"result" if active else "panel",stroke,10,2.2 if active else 1.2)
+        if h<66:
+            label=t(x+12,y+18,item["label"],12.5,color,650,available=w-24)
+            val=t(x+w/2,y+h-11,value,19,"text",650,"middle",True,w-20)
+        else:
+            label=t(x+14,y+22,item["label"],15,color,650,available=w-28)
+            val=t(x+w/2,y+h*0.64+6,value,23,"text",650,"middle",True,w-24)
     if value_class:
         val=f'<g class="{value_class}">{val}</g>'
     return shape+label+val
@@ -152,9 +156,11 @@ def track(scene, items, before, after, visible, step, i, timings, css, static=Fa
             if item.get("kind")=="decision":
                 old=t(x+w/2,y+h/2+18,before.get(name,""),18,"text",650,"middle",True,w*.65)
             elif item.get("kind")=="cell":
-                old=t(x+w/2,y+h/2+8,before.get(name,""),27,"text",650,"middle",True,w-10)
+                old=t(x+w/2,y+h/2+8,before.get(name,""),25,"text",650,"middle",True,w-12)
+            elif item["h"]<66:
+                old=t(x+w/2,y+h-11,before.get(name,""),19,"text",650,"middle",True,w-20)
             else:
-                old=t(x+w/2,y+(h-9 if h<66 else h/2+13),before.get(name,""),21 if h<66 else 24,"text",650,"middle",True,w-22)
+                old=t(x+w/2,y+h*0.64+6,before.get(name,""),23,"text",650,"middle",True,w-24)
             if name not in moving_sources:
                 outputs.append(f'<g class="{oldcls}" opacity="0">{old}</g>')
             css.append(f'@keyframes {cls}{{0%,{landing:.6f}%{{opacity:0}} {landing+.0001:.6f}%,100%{{opacity:1}}}} .{cls}{{animation:{cls} {total:g}s step-end infinite}}')
@@ -165,9 +171,9 @@ def track(scene, items, before, after, visible, step, i, timings, css, static=Fa
         a=endpoint(action["from"],items); b=endpoint(action["to"],items)
         dx,dy=b[0]-a[0],b[1]-a[1]
         value=str(action["text"])
-        tw=max(48,min(270,20+len(value)*12))
+        tw=max(56,min(300,24+len(value)*13))
         cls=f"move{i}" if motion else f"move{i}_{j}"
-        token=rect(a[0]-tw/2,a[1]-20,tw,40,"result","teal",6,2)+t(a[0],a[1]+7,value,21,"teal",700,"middle",True,tw-10)
+        token=rect(a[0]-tw/2,a[1]-19,tw,38,"result","teal",8,2)+t(a[0],a[1]+7,value,19,"teal",700,"middle",True,tw-14)
         outputs.append(f'<g class="{cls}" opacity="0">{token}</g>')
         # Briefly outline the destination when the transfer completes.
         if isinstance(action["to"], str):
@@ -284,16 +290,17 @@ def render(scene, chapter, seconds):
         else: timing+=" 100%{opacity:1}"
         css.append(f'@keyframes {cls}{{{timing}}} .{cls}{{animation:{cls} {total:g}s step-end infinite}}')
         content=[
-            rect(30,96,900,82,"code","border",10),
-            t(47,119,label,14,"blue",750),
-            t(47,152,code,23,"teal",650,mono=True,available=865),
-            t(912,119,f"{i+1:02d} / {len(steps):02d}",14,"dim",650,"end",True),
-            line(30,449,930,449,"border"),
-            t(30,475,"CONSOLE · latest lines",14,"dim",750),
-            rect(30,485,900,122-trim,"console","border",9),
+            rect(30,92,900,84,"code","border",11),
+            rect(856,102,62,22,"panel","border",6),
+            t(48,117,label,13.5,"blue",700),
+            t(48,152,code,22,"teal",650,mono=True,available=856),
+            t(887,117,f"{i+1:02d} / {len(steps):02d}",12.5,"dim",650,"middle",True),
+            line(30,449,930,449,"border",1.2),
+            t(30,474,"CONSOLE · latest lines",13,"dim",700),
+            rect(30,484,900,126-trim,"console","border",10),
         ]
         def terminal(lines):
-            return "".join(t(49,506+21*j,s,18,"green" if lines else "dim",500,mono=True,available=860)
+            return "".join(t(48,508+21*j,s,17,"green" if lines else "dim",500,mono=True,available=858)
                            for j,s in enumerate(lines or ["—"]))
         if "console" in step and (step.get("move") or step.get("moves")):
             landing=100*(elapsed+min(1.05,dur*.43))/total
@@ -304,8 +311,8 @@ def render(scene, chapter, seconds):
             css.append(f'@keyframes {old}{{0%{{opacity:1}} {landing:.6f}%,100%{{opacity:0}}}} .{old}{{animation:{old} {total:g}s step-end infinite}}')
         else:
             content.append(terminal(console))
-        content.append(rect(30,619-trim,900,29,"result","none",7))
-        content.append(t(44,639-trim,step["say"],18,"text",550,available=868))
+        content.append(rect(30,620-trim,900,38,"result","border",9,1))
+        content.append(t(46,644-trim,step["say"],16.5,"text",550,available=864))
         content.append(track(scene,items,before,values,visible,step,i,(elapsed,elapsed+dur,total),css))
         frames.append(f'<g class="{cls}" opacity="{int(i==len(steps)-1)}">{"".join(content)}</g>')
         elapsed+=dur
@@ -314,11 +321,11 @@ def render(scene, chapter, seconds):
     desc=scene["caption"]+" "+" ".join(s["say"] for s in steps)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img" aria-labelledby="title desc">\n'
             f'<title id="title">{escape(scene["title"])}</title><desc id="desc">{escape(desc)}</desc>\n'
-            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L8 5 L0 9Z" fill="#71859B"/></marker><style>\n'
+            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L8 5 L0 9Z" fill="#5B738E"/></marker><style>\n'
             +"\n".join(css)+"\n</style></defs>\n"+
             rect(1,1,W-2,height-2,"bg","border",16,1.4)+
-            t(30,40,scene["title"],31,"text",750,available=900)+
-            t(30,70,scene["subtitle"],19,"dim",450,available=900)+
+            t(30,38,scene["title"],29,"text",750,available=900)+
+            t(30,66,scene["subtitle"],17.5,"dim",450,available=900)+
             "\n"+"\n".join(frames)+'\n</svg>\n')
 
 

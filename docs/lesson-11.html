@@ -2,10 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>11. Inheritance and super · Core Java</title>
-<link rel="stylesheet" href="course.css"></head>
+<link rel="stylesheet" href="course.css"><script>
+    try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+    </script></head>
 <body><header><nav><a class="brand" href="index.html">Core Java</a>
-<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
-<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
+<a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
 <main class="lesson"><h1 id="11-inheritance-and-super">11. Inheritance and super</h1>
 <p><a href="lesson-10.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-12.html">Next →</a></p>
 <p><strong>Your goal</strong> — Trace parent construction and choose inheritance or composition.</p>
@@ -55,7 +58,7 @@ public class VehicleDemo {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which behavior does the car inherit?</p>
-<p><a class="cta" href="player.html#VehicleDemo"><strong>Play VehicleDemo.java interactively</strong></a></p>
+<div class="inline-lab" data-example="VehicleDemo"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">VehicleDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#VehicleDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -99,7 +102,7 @@ public class ConstructionOrder {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which constructor runs first?</p>
-<p><a class="cta" href="player.html#ConstructionOrder"><strong>Play ConstructionOrder.java interactively</strong></a></p>
+<div class="inline-lab" data-example="ConstructionOrder"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">ConstructionOrder.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#ConstructionOrder">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -140,4 +143,21 @@ Student constructor
 </details>
 <hr />
 <p><a href="lesson-10.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-12.html">Next →</a></p></main>
-<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>
+<footer><span>J Shakthi Sravanth · Beginner-friendly Core Java</span><a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub ↗</a></footer><script>
+    (function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;
+    function s(){b.textContent=r.dataset.theme==='light'?'Dark':'Light'}
+    s();b.onclick=function(){var l=r.dataset.theme==='light';
+    if(l){delete r.dataset.theme;try{localStorage.setItem('corejava-theme','dark')}catch(e){}}
+    else{r.dataset.theme='light';try{localStorage.setItem('corejava-theme','light')}catch(e){}}s()};
+    if(!navigator.clipboard)return;
+    document.querySelectorAll('main pre').forEach(function(p){
+      if(p.closest('aside'))return;
+      var w=document.createElement('div');w.className='code-wrap';
+      p.parentNode.insertBefore(w,p);w.appendChild(p);
+      var c=document.createElement('button');c.type='button';c.className='copy-btn';c.textContent='Copy';
+      c.onclick=function(){navigator.clipboard.writeText(p.textContent).then(function(){
+        c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1400);
+      })};
+      w.appendChild(c);
+    })})();
+    </script><script src="data/chapter-11.js" defer></script><script src="inline-player.js" defer></script></body></html>

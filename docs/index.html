@@ -3,15 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course · Core Java</title>
 <link rel="stylesheet" href="course.css"><script>
+    try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+    </script><script>
     if (/^#[A-Z][a-zA-Z0-9]+$/.test(location.hash)) location.replace('player.html' + location.hash)
     </script></head>
 <body><header><nav><a class="brand" href="index.html">Core Java</a>
-<a href="start.html">Setup</a><a href="index.html#chapters">Chapters</a>
-<a href="reference.html">Reference</a><a href="player.html">Player</a></nav></header>
-<main class="home"><section class="hero"><div><p class="tag">J Shakthi Sravanth</p>
-<h1>Core Java<br>from scratch</h1>
-<p>Write your first program, watch each statement run and build a student registry in 24 chapters.</p>
-<a class="cta" href="start.html">Start learning →</a></div>
+<a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
+<a href="reference.html">Reference</a><a href="player.html">Player</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
+<main class="home"><section class="hero"><div><p class="tag">24 Chapters · Execution Lab · Free</p>
+<h1>Core Java<br><span>from scratch</span></h1>
+<p>Write your first program, watch each statement run step by step, and build a student registry from the ground up.</p>
+<div class="hero-actions"><a class="cta" href="start.html">Start learning →</a><a class="cta-secondary" href="player.html">Open Execution Lab</a></div></div>
 <aside><a href="player.html#ClassMarks">Explore the array example ↗</a>
 <pre>int[] marks = {78, 90, 65, 82};</pre>
 <div class="cells"><span><small>[0]</small>78</span><span><small>[1]</small>90</span><span><small>[2]</small>65</span><span><small>[3]</small>82</span>
@@ -41,4 +44,21 @@
 <a href="lesson-23.html"><b>23</b>Iterators, sorting and choosing a collection</a>
 </div><h3>Final project</h3><div class="grid"><a href="lesson-24.html"><b>24</b>Mini project: Student Registry</a>
 </div></main>
-<footer>J Shakthi Sravanth · <a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub</a></footer></body></html>
+<footer><span>J Shakthi Sravanth · Beginner-friendly Core Java</span><a href="https://github.com/shakthisravanth/core-java-from-scratch">Source on GitHub ↗</a></footer><script>
+    (function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;
+    function s(){b.textContent=r.dataset.theme==='light'?'Dark':'Light'}
+    s();b.onclick=function(){var l=r.dataset.theme==='light';
+    if(l){delete r.dataset.theme;try{localStorage.setItem('corejava-theme','dark')}catch(e){}}
+    else{r.dataset.theme='light';try{localStorage.setItem('corejava-theme','light')}catch(e){}}s()};
+    if(!navigator.clipboard)return;
+    document.querySelectorAll('main pre').forEach(function(p){
+      if(p.closest('aside'))return;
+      var w=document.createElement('div');w.className='code-wrap';
+      p.parentNode.insertBefore(w,p);w.appendChild(p);
+      var c=document.createElement('button');c.type='button';c.className='copy-btn';c.textContent='Copy';
+      c.onclick=function(){navigator.clipboard.writeText(p.textContent).then(function(){
+        c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1400);
+      })};
+      w.appendChild(c);
+    })})();
+    </script></body></html>

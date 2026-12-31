@@ -1,51 +1,70 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Java • Execution lab</title>
+<script>try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>
-body{background:#080f1d;color:#f3f6ff;font:16px system-ui;margin:18px auto;padding:0 14px;max-width:900px}header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}strong{letter-spacing:2px;font-size:13px;color:#6be2cc}select,button,a{max-width:100%;border:1px solid #394961;border-radius:9px;background:#162236;padding:10px;color:inherit;font:inherit}button{cursor:pointer}button:disabled{opacity:.4}#play{background:#6be2cc;color:#081220;font-weight:bold}#view{overflow:auto;margin:14px 0}svg{width:100%;height:auto;display:block}input{width:100%;accent-color:#6be2cc;margin:16px 0}code{display:block;color:#6be2cc;font-size:17px;overflow-wrap:anywhere}p{line-height:1.5}a{font-size:13px}#zoom:checked~#view svg{min-width:900px}#zoom{width:auto;margin-bottom:0}
-pre{white-space:pre-wrap;background:#102035;padding:14px;border-radius:8px}pre:empty{display:none}
-#changes{color:#ffda92;overflow-wrap:anywhere}#question{margin-bottom:0}select{min-width:0}
-@media(max-width:600px){nav{gap:6px}button,select{padding:9px;font-size:15px}#view{margin:10px 0}}
-
+:root{color-scheme:dark;--bg:#0b1424;--surface:#111e32;--control:#16253c;--border:#2b405c;--ink:#e8f0fa;--muted:#9eb4cc;--accent:#62e4dd;--accent-ink:#071420;--warm:#ffd28a;--code-bg:#080f1b;--out:#92e6ae}
+[data-theme="light"]{color-scheme:light;--bg:#f6f5f0;--surface:#ffffff;--control:#ffffff;--border:#cfdbe2;--ink:#162638;--muted:#4d647a;--accent:#0b6e63;--accent-ink:#ffffff;--warm:#9a4e1c;--code-bg:#102035;--out:#92e6ae}
 *{box-sizing:border-box}
-body{max-width:1040px;margin:18px auto 42px}
-header{margin-bottom:16px}
-#lesson{width:min(100%,560px)}
-#question{font-size:clamp(18px,2.4vw,24px);font-weight:600;letter-spacing:-.02em}
-#view{border-radius:14px;background:#0b1424}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0 auto 48px;padding:0 18px;max-width:1040px;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;margin-bottom:14px;border-bottom:1px solid var(--border)}
+header strong{letter-spacing:1.6px;font-size:12px;text-transform:uppercase;color:var(--accent)}
+#lesson{flex:1 1 320px;min-width:0;max-width:560px}
+.top-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 12px}
+.zoom-wrap{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+#question{margin:0;font-size:clamp(18px,2.3vw,23px);font-weight:650;letter-spacing:-.02em;color:var(--ink)}
+select,button,a{max-width:100%;display:inline-flex;align-items:center;justify-content:center;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--control);padding:0 13px;color:var(--ink);font:inherit;font-size:14.5px;line-height:1;text-decoration:none;white-space:nowrap;transition:border-color .15s,background-color .15s}
+button{cursor:pointer;font-weight:550}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover,a:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#play{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700;padding:9px 18px}
+#view{overflow:auto;margin:10px 0 14px;border-radius:14px;background:#0b1424;border:1px solid #2b405c}
+svg{width:100%;height:auto;display:block}
 #view svg{max-height:62vh}
-#zoom:checked~#view svg{max-height:none}
-nav{gap:8px}
-nav a{margin-left:auto}
-button:hover,a:hover{border-color:#6be2cc}
-section{padding:16px 20px;background:#111e32;border-radius:12px;line-height:1.5}
-section p{margin:7px 0}
-section pre{margin:8px 0 0;padding:10px;background:#080f1d;color:#b3f5bc;overflow-wrap:anywhere}
-#state{display:flex;gap:6px;flex-wrap:wrap}
-#state span{background:#20314b;padding:5px 9px;border-radius:6px;overflow-wrap:anywhere;font-size:15px}
-#zoom:checked~#view svg{width:100%;min-width:960px}
+#zoom:checked~#view svg{max-height:none;width:100%;min-width:960px}
 #zoom:checked~#view{max-height:75vh}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav a{margin-left:auto}
+input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0}
+#zoom{width:auto;margin:0;accent-color:var(--accent)}
+section{padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;line-height:1.55}
+code{display:block;color:var(--accent);font:600 16px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;overflow-wrap:anywhere}
+[data-theme="light"] code{color:#0b6e63}
+section p{margin:8px 0}
+#changes{color:var(--warm);font-weight:550;overflow-wrap:anywhere}
+#state{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#state span{background:var(--control);border:1px solid var(--border);padding:5px 10px;border-radius:7px;overflow-wrap:anywhere;font-size:14.5px}
+#state span.changed{border-color:var(--accent);font-weight:600}
+pre{white-space:pre-wrap;background:var(--code-bg);padding:12px 14px;border-radius:9px;margin:10px 0 0;color:var(--out);overflow-wrap:anywhere;font-size:14px}
+pre:empty{display:none}
 @media(max-width:660px){
+  body{padding:0 12px}
+  header{gap:8px;padding:12px 0}
+  #lesson{flex-basis:100%;font-size:15px}
+  nav{gap:6px}
+  button,select,nav a{padding:9px 11px;min-height:42px}
+  nav a{margin-left:0}
+  section{padding:14px}
   #view svg{max-height:none}
   #zoom:not(:checked)~#view svg{width:100%}
   #state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #state span{display:flex;align-items:center}
-  #state span.changed{outline:2px solid #6be2cc}
+  #state span{display:flex;align-items:center;font-size:15px}
   #zoom:not(:checked)~#view{border:1px solid #344960}
-  #lesson{font-size:16px}
-  body{padding:0 12px}
-  nav a{margin-left:0}
-  section{padding:12px}
-  button,select,nav a{min-height:42px}
-  #zoom{margin-top:6px}
-  #state span{font-size:16px}
   #seek{margin:12px 0}
 }
 </style>
-<header><a href="index.html">← Course</a><strong>Execution lab</strong><select id=lesson aria-label="Example"></select></header>
-<p id=question></p><input type=checkbox id=zoom> <label for=zoom>Enlarge diagram</label>
+<header><a href="index.html">← Course</a><strong>Execution lab</strong><select id=lesson aria-label="Example"></select><button id=theme-toggle type=button aria-label="Toggle color theme">Light</button></header>
+<div class=top-meta><p id=question></p><label class=zoom-wrap for=zoom><input type=checkbox id=zoom> Enlarge diagram</label></div>
 <div id=view></div>
 <nav><button id=prev>← Back</button><button id=play>Play</button><button id=next>Next →</button><button id=replay>Replay step</button><button id=reset>Restart</button><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><a id=link>Read chapter</a></nav>
 <input type=range min=0 value=0 id=seek aria-label=Step>
 <section aria-live=polite><code id=statement></code><p id=explain></p><p id=changes></p><div id=state></div><pre id=output></pre></section>
+<script>
+(function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;
+function s(){b.textContent=r.dataset.theme==='light'?'Dark':'Light'}
+s();b.onclick=function(){var l=r.dataset.theme==='light';
+if(l){delete r.dataset.theme;try{localStorage.setItem('corejava-theme','dark')}catch(e){}}
+else{r.dataset.theme='light';try{localStorage.setItem('corejava-theme','light')}catch(e){}}s()}})();
+</script>
 <script>
 const data=DATA;
 const [lesson,view,prev,play,next,reset,speed,link,seek,statement,explain]='lesson view prev play next reset speed link seek statement explain'.split(' ').map(x=>document.getElementById(x))
