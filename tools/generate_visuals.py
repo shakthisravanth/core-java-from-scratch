@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build editable, self-contained SVG walkthroughs and their chapter README links.
 
-Edit fundamentals_visuals.json (chapters 01–08) or course_visuals.json (the rest),
+Edit fundamentals_visuals.json (01–08), advanced_visuals.json (09–24), or course_visuals.json (banner),
 then run this script. No image tools, network calls,
 JavaScript, third-party packages or external image services are needed.
 """
@@ -279,9 +279,10 @@ def main():
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     theme = config["theme"]
     fundamentals = trace_visuals.load()
+    advanced = trace_visuals.load(ROOT/"tools"/"advanced_visuals.json")
     scenes = config["scenes"]
     actual = {p.parent.name for p in (ROOT/"chapters").glob("*/README.md")}
-    configured = [scene["chapter"] for scene in scenes] + list(fundamentals["chapters"])
+    configured = [scene["chapter"] for scene in scenes] + list(fundamentals["chapters"]) + list(advanced["chapters"])
     legacy_by_chapter = {scene["chapter"]: scene for scene in scenes}
     if len(set(configured)) != len(configured) or set(configured) != actual:
         raise SystemExit(f"Chapter/config mismatch: missing={sorted(actual-set(configured))}, extra={sorted(set(configured)-actual)}")
@@ -300,6 +301,11 @@ def main():
             readme = ROOT/"chapters"/chapter/"README.md"
             outputs.update(trace_visuals.outputs_for(chapter, fundamentals["chapters"][chapter],
                                                      fundamentals["step_seconds"], readme))
+            continue
+        if chapter in advanced["chapters"]:
+            readme = ROOT/"chapters"/chapter/"README.md"
+            outputs.update(trace_visuals.outputs_for(chapter, advanced["chapters"][chapter],
+                                                     advanced["step_seconds"], readme))
             continue
         scene = legacy_by_chapter[chapter]
         svg = scene_svg(scene, theme)

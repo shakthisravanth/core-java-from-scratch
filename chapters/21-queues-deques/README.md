@@ -7,9 +7,9 @@
 At a railway ticket counter, the person who arrived first should normally be served first. In an undo operation, the most recent action should be undone first. These are two different requirements, and Java offers suitable collections for them.
 
 <!-- course-visual:start -->
-![FIFO means first in, first out. peek reads the head; poll removes it.](../../assets/diagrams/21-queues-deques.svg)
+![Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.](../../assets/diagrams/21-queues-deques.svg)
 
-**Follow the visual:** FIFO means first in, first out. peek reads the head; poll removes it.
+**Follow the execution:** Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.
 <!-- course-visual:end -->
 
 ### Queue: first in, first out
@@ -81,6 +81,12 @@ offer adds at the back of this FIFO queue. peek checks the next person and poll 
 ### Example 2: UndoAndPriority
 
 **Source:** [UndoAndPriority.java](examples/UndoAndPriority.java)
+
+<!-- course-visual-example-2:start -->
+![Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.](../../assets/diagrams/21-queues-deques-example-2.svg)
+
+**Follow the execution:** Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.
+<!-- course-visual-example-2:end -->
 
 #### UndoAndPriority.java
 

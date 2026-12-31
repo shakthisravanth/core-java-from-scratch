@@ -7,9 +7,9 @@
 When you pay at a supermarket, you only need to know that the payment terminal accepts the payment. You do not need to know its internal network communication. Good code exposes what can be done and hides unnecessary implementation detail.
 
 <!-- course-visual:start -->
-![The caller relies on the contract rather than knowing each implementation's details.](../../assets/diagrams/13-abstraction-interfaces.svg)
+![The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.](../../assets/diagrams/13-abstraction-interfaces.svg)
 
-**Follow the visual:** The caller relies on the contract rather than knowing each implementation's details.
+**Follow the execution:** The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.
 <!-- course-visual:end -->
 
 ### Abstract classes
@@ -82,6 +82,12 @@ Shape provides the shared display method. Square supplies area because only it k
 ### Example 2: DeliveryDemo
 
 **Source:** [DeliveryDemo.java](examples/DeliveryDemo.java)
+
+<!-- course-visual-example-2:start -->
+![A Deliverable reference works with either class without needing to know how each delivery is implemented.](../../assets/diagrams/13-abstraction-interfaces-example-2.svg)
+
+**Follow the execution:** A Deliverable reference works with either class without needing to know how each delivery is implemented.
+<!-- course-visual-example-2:end -->
 
 #### DeliveryDemo.java
 

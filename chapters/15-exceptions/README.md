@@ -7,9 +7,9 @@
 Imagine an ATM where someone enters text instead of an amount. The application should not simply disappear; it should handle the problem and respond appropriately. Exceptions describe exceptional conditions during program execution.
 
 <!-- course-visual:start -->
-![Handle a specific failure without losing control of the program.](../../assets/diagrams/15-exceptions.svg)
+![100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.](../../assets/diagrams/15-exceptions.svg)
 
-**Follow the visual:** Handle a specific failure without losing control of the program.
+**Follow the execution:** 100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.
 <!-- course-visual:end -->
 
 ### Recover from a problem deliberately
@@ -69,6 +69,12 @@ Integer division by zero raises ArithmeticException. Java skips the print operat
 ### Example 2: AgeValidation
 
 **Source:** [AgeValidation.java](examples/AgeValidation.java)
+
+<!-- course-visual-example-2:start -->
+![register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.](../../assets/diagrams/15-exceptions-example-2.svg)
+
+**Follow the execution:** register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.
+<!-- course-visual-example-2:end -->
 
 #### AgeValidation.java
 

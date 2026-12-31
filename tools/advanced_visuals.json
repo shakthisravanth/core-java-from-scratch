@@ -1,0 +1,7159 @@
+{
+  "step_seconds": 2.2,
+  "chapters": {
+    "09-classes-objects": [
+      {
+        "title": "Two students, two separate objects",
+        "subtitle": "A reference points to an object. Each object's own fields are initialized by its constructor.",
+        "source": "StudentDemo.java",
+        "caption": "new Student creates two distinct objects. Each introduce call reads the fields of its receiver.",
+        "items": [
+          {
+            "id": "s1",
+            "label": "Student s1",
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 54,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "s2",
+            "label": "Student s2",
+            "x": 510,
+            "y": 0,
+            "w": 390,
+            "h": 54,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "o1",
+            "label": "Student object #1",
+            "x": 0,
+            "y": 90,
+            "w": 420,
+            "h": 152,
+            "kind": "frame",
+            "tone": "blue",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "n1",
+            "label": "name",
+            "x": 12,
+            "y": 130,
+            "w": 190,
+            "h": 85,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "r1",
+            "label": "rollNo",
+            "x": 218,
+            "y": 130,
+            "w": 190,
+            "h": 85,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "o2",
+            "label": "Student object #2",
+            "x": 480,
+            "y": 90,
+            "w": 420,
+            "h": 152,
+            "kind": "frame",
+            "tone": "purple",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "n2",
+            "label": "name",
+            "x": 492,
+            "y": 130,
+            "w": 190,
+            "h": 85,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "r2",
+            "label": "rollNo",
+            "x": 698,
+            "y": 130,
+            "w": 190,
+            "h": 85,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "Student s1 = new Student(\"Anu\", 101);",
+            "say": "Allocate the first Student; s1 will refer to this object.",
+            "set": {
+              "s1": "constructing"
+            },
+            "active": [
+              "o1"
+            ],
+            "show": [
+              "o1",
+              "n1",
+              "r1"
+            ],
+            "edges": [],
+            "move": {
+              "text": "new Student",
+              "from": "s1",
+              "to": "o1"
+            }
+          },
+          {
+            "code": "this.name = name;",
+            "say": "The constructor stores Anu in the first object's own name field.",
+            "set": {
+              "n1": "Anu"
+            },
+            "active": [
+              "n1"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "s1",
+              "to": "n1"
+            }
+          },
+          {
+            "code": "this.rollNo = rollNo;",
+            "say": "Store 101 in the first object's rollNo.",
+            "set": {
+              "r1": "101"
+            },
+            "active": [
+              "r1"
+            ],
+            "move": {
+              "text": "101",
+              "from": "s1",
+              "to": "r1"
+            }
+          },
+          {
+            "code": "Student s1 = new Student(\"Anu\", 101);",
+            "say": "Construction completes. Assign the new object's reference to s1.",
+            "set": {
+              "s1": "object #1"
+            },
+            "active": [
+              "s1"
+            ],
+            "move": {
+              "text": "reference",
+              "from": "o1",
+              "to": "s1"
+            },
+            "edges": [
+              [
+                "s1",
+                "o1"
+              ]
+            ]
+          },
+          {
+            "code": "Student s2 = new Student(\"Ravi\", 102);",
+            "say": "Allocate a separate Student. s2 refers to object #2.",
+            "set": {
+              "s2": "constructing"
+            },
+            "active": [
+              "o2"
+            ],
+            "show": [
+              "o2",
+              "n2",
+              "r2"
+            ],
+            "edges": [
+              [
+                "s1",
+                "o1"
+              ]
+            ],
+            "move": {
+              "text": "new Student",
+              "from": "s2",
+              "to": "o2"
+            }
+          },
+          {
+            "code": "this.name = name;",
+            "say": "The second constructor stores Ravi in its own name field.",
+            "set": {
+              "n2": "Ravi"
+            },
+            "active": [
+              "n2"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "s2",
+              "to": "n2"
+            }
+          },
+          {
+            "code": "this.rollNo = rollNo;",
+            "say": "Store 102 without modifying the first student.",
+            "set": {
+              "r2": "102"
+            },
+            "active": [
+              "r2"
+            ],
+            "move": {
+              "text": "102",
+              "from": "s2",
+              "to": "r2"
+            }
+          },
+          {
+            "code": "Student s2 = new Student(\"Ravi\", 102);",
+            "say": "Construction completes. Assign the new object's reference to s2.",
+            "set": {
+              "s2": "object #2"
+            },
+            "active": [
+              "s2"
+            ],
+            "move": {
+              "text": "reference",
+              "from": "o2",
+              "to": "s2"
+            },
+            "edges": [
+              [
+                "s1",
+                "o1"
+              ],
+              [
+                "s2",
+                "o2"
+              ]
+            ]
+          },
+          {
+            "code": "s1.introduce();",
+            "say": "The receiver is object #1; introduce reads Anu and 101.",
+            "active": [
+              "s1",
+              "o1"
+            ],
+            "console": [
+              "101: Anu"
+            ],
+            "move": {
+              "text": "101: Anu",
+              "from": "o1",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "s2.introduce();",
+            "say": "The receiver is object #2; its fields produce the second line.",
+            "active": [
+              "s2",
+              "o2"
+            ],
+            "console": [
+              "101: Anu",
+              "102: Ravi"
+            ],
+            "move": {
+              "text": "102: Ravi",
+              "from": "o2",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Two references, one account",
+        "subtitle": "Assignment copies a reference, not the Account object. Both variables refer to the same balance.",
+        "source": "BankAccountReference.java",
+        "caption": "b = a does not create another object; depositing through b changes the balance observed through a.",
+        "items": [
+          {
+            "id": "a",
+            "label": "Account a",
+            "x": 0,
+            "y": 30,
+            "w": 250,
+            "h": 74,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "b",
+            "label": "Account b",
+            "x": 0,
+            "y": 145,
+            "w": 250,
+            "h": 74,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "obj",
+            "label": "ONE Account object",
+            "x": 405,
+            "y": 25,
+            "w": 495,
+            "h": 195,
+            "kind": "frame",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "balance",
+            "label": "int balance",
+            "x": 450,
+            "y": 87,
+            "w": 405,
+            "h": 90,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "Account a = new Account(100);",
+            "say": "Create a single Account object and store its reference in a.",
+            "set": {
+              "a": "account #1"
+            },
+            "active": [
+              "a"
+            ],
+            "show": [
+              "obj",
+              "balance"
+            ],
+            "edges": [
+              [
+                "a",
+                "obj"
+              ]
+            ],
+            "move": {
+              "text": "new Account",
+              "from": "a",
+              "to": "obj"
+            }
+          },
+          {
+            "code": "this.balance = balance;",
+            "say": "The constructor stores 100 in that object's balance.",
+            "set": {
+              "balance": "100"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "100",
+              "from": "a",
+              "to": "balance"
+            }
+          },
+          {
+            "code": "Account b = a;",
+            "say": "Copy the reference from a into b. No second Account is created.",
+            "set": {
+              "b": "account #1"
+            },
+            "active": [
+              "b"
+            ],
+            "edges": [
+              [
+                "a",
+                "obj"
+              ],
+              [
+                "b",
+                "obj"
+              ]
+            ],
+            "move": {
+              "text": "reference",
+              "from": "a",
+              "to": "b"
+            }
+          },
+          {
+            "code": "b.deposit(50);",
+            "say": "Call deposit through b, which points to the same Account.",
+            "active": [
+              "b",
+              "obj"
+            ],
+            "move": {
+              "text": "50",
+              "from": "b",
+              "to": "balance"
+            }
+          },
+          {
+            "code": "balance += amount;",
+            "say": "Add 50 to the existing 100. The single balance becomes 150.",
+            "set": {
+              "balance": "150"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "150",
+              "from": [
+                390,
+                115
+              ],
+              "to": "balance"
+            }
+          },
+          {
+            "code": "System.out.println(a.balance);",
+            "say": "Reading through a sees the updated balance of 150.",
+            "active": [
+              "a",
+              "balance"
+            ],
+            "console": [
+              "150"
+            ],
+            "move": {
+              "text": "150",
+              "from": "balance",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "10-static-encapsulation": [
+      {
+        "title": "One static counter, two admission objects",
+        "subtitle": "The class owns count; each admission object owns its own studentName.",
+        "source": "AdmissionCounter.java",
+        "caption": "Both constructor calls increment the same static count. The names remain separate.",
+        "items": [
+          {
+            "id": "count",
+            "label": "Admission.count · static",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 65,
+            "kind": "box",
+            "tone": "amber",
+            "value": "0"
+          },
+          {
+            "id": "a",
+            "label": "Admission a · object #1",
+            "x": 0,
+            "y": 109,
+            "w": 415,
+            "h": 125,
+            "kind": "frame",
+            "tone": "blue",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "an",
+            "label": "studentName",
+            "x": 17,
+            "y": 144,
+            "w": 381,
+            "h": 72,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "b",
+            "label": "Admission b · object #2",
+            "x": 485,
+            "y": 109,
+            "w": 415,
+            "h": 125,
+            "kind": "frame",
+            "tone": "purple",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "bn",
+            "label": "studentName",
+            "x": 502,
+            "y": 144,
+            "w": 381,
+            "h": 72,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "static int count = 0;",
+            "say": "The class-level counter begins at zero.",
+            "active": [
+              "count"
+            ]
+          },
+          {
+            "code": "Admission a = new Admission(\"Anu\");",
+            "say": "Create the first admission object.",
+            "active": [
+              "a"
+            ],
+            "show": [
+              "a",
+              "an"
+            ],
+            "move": {
+              "text": "new Admission",
+              "from": [
+                210,
+                78
+              ],
+              "to": "a"
+            }
+          },
+          {
+            "code": "this.studentName = studentName;",
+            "say": "Store Anu in object #1.",
+            "set": {
+              "an": "Anu"
+            },
+            "active": [
+              "an"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": [
+                210,
+                78
+              ],
+              "to": "an"
+            }
+          },
+          {
+            "code": "count++;",
+            "say": "Increment the shared counter from 0 to 1.",
+            "set": {
+              "count": "1"
+            },
+            "active": [
+              "count"
+            ],
+            "move": {
+              "text": "1",
+              "from": "a",
+              "to": "count"
+            }
+          },
+          {
+            "code": "Admission b = new Admission(\"Ravi\");",
+            "say": "Create a separate object for Ravi.",
+            "active": [
+              "b"
+            ],
+            "show": [
+              "b",
+              "bn"
+            ],
+            "move": {
+              "text": "new Admission",
+              "from": [
+                690,
+                78
+              ],
+              "to": "b"
+            }
+          },
+          {
+            "code": "this.studentName = studentName;",
+            "say": "Store Ravi in object #2; Anu stays unchanged.",
+            "set": {
+              "bn": "Ravi"
+            },
+            "active": [
+              "bn"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": [
+                690,
+                78
+              ],
+              "to": "bn"
+            }
+          },
+          {
+            "code": "count++;",
+            "say": "The second constructor increments the same class variable to 2.",
+            "set": {
+              "count": "2"
+            },
+            "active": [
+              "count"
+            ],
+            "move": {
+              "text": "2",
+              "from": "b",
+              "to": "count"
+            }
+          },
+          {
+            "code": "System.out.println(a.studentName);",
+            "say": "Read the name belonging to a.",
+            "active": [
+              "an"
+            ],
+            "console": [
+              "Anu"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "an",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(b.studentName);",
+            "say": "Read the name belonging to b.",
+            "active": [
+              "bn"
+            ],
+            "console": [
+              "Anu",
+              "Ravi"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "bn",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(\"Admissions: \" + Admission.count);",
+            "say": "Both admissions share one count: 2.",
+            "active": [
+              "count"
+            ],
+            "console": [
+              "Anu",
+              "Ravi",
+              "Admissions: 2"
+            ],
+            "move": {
+              "text": "Admissions: 2",
+              "from": "count",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "A wallet protects its private balance",
+        "subtitle": "Public methods enforce valid changes; the caller cannot write the private field directly.",
+        "source": "WalletDemo.java",
+        "caption": "deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.",
+        "items": [
+          {
+            "id": "caller",
+            "label": "CALLER",
+            "x": 0,
+            "y": 35,
+            "w": 265,
+            "h": 70,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "gate",
+            "label": "PUBLIC METHOD",
+            "x": 0,
+            "y": 150,
+            "w": 265,
+            "h": 70,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "object",
+            "label": "Wallet object · private state",
+            "x": 335,
+            "y": 0,
+            "w": 565,
+            "h": 242,
+            "kind": "frame",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "balance",
+            "label": "private int balance",
+            "x": 365,
+            "y": 48,
+            "w": 505,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "100"
+          },
+          {
+            "id": "result",
+            "label": "METHOD RESULT",
+            "x": 365,
+            "y": 151,
+            "w": 505,
+            "h": 72,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Wallet wallet = new Wallet();",
+            "say": "Create a Wallet whose balance starts at 100.",
+            "active": [
+              "object",
+              "balance"
+            ]
+          },
+          {
+            "code": "wallet.deposit(50);",
+            "say": "Pass the amount through the public deposit method.",
+            "set": {
+              "caller": "50",
+              "gate": "deposit(50)"
+            },
+            "active": [
+              "gate"
+            ],
+            "move": {
+              "text": "50",
+              "from": "caller",
+              "to": "gate"
+            }
+          },
+          {
+            "code": "if (amount > 0) balance += amount;",
+            "say": "50 is positive, so update the private balance to 150.",
+            "set": {
+              "balance": "150"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "150",
+              "from": "gate",
+              "to": "balance"
+            }
+          },
+          {
+            "code": "System.out.println(wallet.withdraw(200));",
+            "say": "Request a withdrawal of 200 through the public method.",
+            "set": {
+              "caller": "200",
+              "gate": "withdraw(200)"
+            },
+            "active": [
+              "gate"
+            ],
+            "move": {
+              "text": "200",
+              "from": "caller",
+              "to": "gate"
+            }
+          },
+          {
+            "code": "if (amount <= 0 || amount > balance) return false;",
+            "say": "200 exceeds 150. Return false without changing balance.",
+            "set": {
+              "result": "false"
+            },
+            "active": [
+              "result"
+            ],
+            "console": [
+              "false"
+            ],
+            "move": {
+              "text": "false",
+              "from": "gate",
+              "to": "result"
+            }
+          },
+          {
+            "code": "System.out.println(wallet.withdraw(30));",
+            "say": "A new withdrawal request of 30 is valid.",
+            "set": {
+              "caller": "30",
+              "gate": "withdraw(30)"
+            },
+            "active": [
+              "gate"
+            ],
+            "move": {
+              "text": "30",
+              "from": "caller",
+              "to": "gate"
+            }
+          },
+          {
+            "code": "balance -= amount;",
+            "say": "Subtract 30 from 150, leaving 120.",
+            "set": {
+              "balance": "120"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "120",
+              "from": "gate",
+              "to": "balance"
+            }
+          },
+          {
+            "code": "return true;",
+            "say": "Return true to the caller and print it.",
+            "set": {
+              "result": "true"
+            },
+            "active": [
+              "result"
+            ],
+            "console": [
+              "false",
+              "true"
+            ],
+            "move": {
+              "text": "true",
+              "from": "result",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(wallet.getBalance());",
+            "say": "getBalance reads the private field and returns 120.",
+            "set": {
+              "gate": "getBalance()",
+              "result": "120",
+              "caller": "No argument"
+            },
+            "active": [
+              "balance",
+              "result"
+            ],
+            "console": [
+              "false",
+              "true",
+              "120"
+            ],
+            "move": {
+              "text": "120",
+              "from": "balance",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "caller",
+            "gate"
+          ],
+          [
+            "gate",
+            "balance"
+          ],
+          [
+            "balance",
+            "result"
+          ]
+        ]
+      }
+    ],
+    "11-inheritance": [
+      {
+        "title": "A Car inherits Vehicle behavior",
+        "subtitle": "A Car is one object. The inherited Vehicle field belongs to that object.",
+        "source": "VehicleDemo.java",
+        "caption": "Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.",
+        "items": [
+          {
+            "id": "ref",
+            "label": "Car car",
+            "x": 0,
+            "y": 25,
+            "w": 235,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "ctor",
+            "label": "CONSTRUCTOR",
+            "x": 0,
+            "y": 151,
+            "w": 235,
+            "h": 75,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "obj",
+            "label": "Car object",
+            "x": 305,
+            "y": 0,
+            "w": 595,
+            "h": 242,
+            "kind": "frame",
+            "tone": "teal",
+            "value": ""
+          },
+          {
+            "id": "parent",
+            "label": "Vehicle · inherited brand",
+            "x": 325,
+            "y": 42,
+            "w": 555,
+            "h": 73,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "method",
+            "label": "METHOD EXECUTED",
+            "x": 325,
+            "y": 151,
+            "w": 555,
+            "h": 72,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Car car = new Car(\"Tata\");",
+            "say": "Create a Car object and pass Tata to its constructor.",
+            "set": {
+              "ref": "Car #1",
+              "ctor": "Car(Tata)"
+            },
+            "active": [
+              "ref",
+              "ctor"
+            ],
+            "move": {
+              "text": "Tata",
+              "from": "ref",
+              "to": "ctor"
+            }
+          },
+          {
+            "code": "super(brand);",
+            "say": "Car delegates initialization of the inherited field to Vehicle.",
+            "set": {
+              "ctor": "Vehicle(Tata)"
+            },
+            "active": [
+              "parent"
+            ],
+            "move": {
+              "text": "Tata",
+              "from": "ctor",
+              "to": "parent"
+            }
+          },
+          {
+            "code": "this.brand = brand;",
+            "say": "Vehicle's constructor initializes the brand field in this Car object.",
+            "set": {
+              "parent": "Tata"
+            },
+            "active": [
+              "parent"
+            ],
+            "move": {
+              "text": "Tata",
+              "from": "ctor",
+              "to": "parent"
+            }
+          },
+          {
+            "code": "car.start();",
+            "say": "Invoke start inherited from Vehicle on the Car object.",
+            "set": {
+              "method": "Vehicle.start()"
+            },
+            "active": [
+              "method"
+            ],
+            "move": {
+              "text": "start()",
+              "from": "ref",
+              "to": "method"
+            }
+          },
+          {
+            "code": "System.out.println(brand + \" started\");",
+            "say": "Read the inherited brand and print Tata started.",
+            "active": [
+              "parent",
+              "method"
+            ],
+            "console": [
+              "Tata started"
+            ],
+            "move": {
+              "text": "Tata started",
+              "from": "method",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "car.openBoot();",
+            "say": "Invoke the behavior declared directly by Car.",
+            "set": {
+              "method": "Car.openBoot()"
+            },
+            "active": [
+              "method"
+            ],
+            "move": {
+              "text": "openBoot()",
+              "from": "ref",
+              "to": "method"
+            }
+          },
+          {
+            "code": "System.out.println(\"Boot opened\");",
+            "say": "Print Boot opened from the Car method.",
+            "active": [
+              "method"
+            ],
+            "console": [
+              "Tata started",
+              "Boot opened"
+            ],
+            "move": {
+              "text": "Boot opened",
+              "from": "method",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "ref",
+            "obj"
+          ]
+        ]
+      },
+      {
+        "title": "Constructor order: parent before child",
+        "subtitle": "Calling super() runs the parent constructor before the rest of the child constructor.",
+        "source": "ConstructionOrder.java",
+        "caption": "new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.",
+        "items": [
+          {
+            "id": "new",
+            "label": "NEW OBJECT",
+            "x": 0,
+            "y": 75,
+            "w": 235,
+            "h": 88,
+            "kind": "box",
+            "tone": "blue",
+            "value": "StudentPerson"
+          },
+          {
+            "id": "child",
+            "label": "StudentPerson()",
+            "x": 300,
+            "y": 20,
+            "w": 280,
+            "h": 80,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Waiting"
+          },
+          {
+            "id": "parent",
+            "label": "Person()",
+            "x": 620,
+            "y": 20,
+            "w": 280,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Waiting"
+          },
+          {
+            "id": "done",
+            "label": "OBJECT INITIALIZED",
+            "x": 300,
+            "y": 150,
+            "w": 600,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "new StudentPerson();",
+            "say": "Allocation begins; enter the StudentPerson constructor.",
+            "set": {
+              "child": "Entered"
+            },
+            "active": [
+              "child"
+            ],
+            "move": {
+              "text": "new",
+              "from": "new",
+              "to": "child"
+            }
+          },
+          {
+            "code": "super();",
+            "say": "Before executing the child body, call the parent constructor.",
+            "set": {
+              "parent": "Running",
+              "child": "Waiting"
+            },
+            "active": [
+              "parent"
+            ],
+            "move": {
+              "text": "super()",
+              "from": "child",
+              "to": "parent"
+            }
+          },
+          {
+            "code": "System.out.println(\"Person constructor\");",
+            "say": "Person's constructor prints first.",
+            "active": [
+              "parent"
+            ],
+            "console": [
+              "Person constructor"
+            ],
+            "move": {
+              "text": "Person constructor",
+              "from": "parent",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(\"Student constructor\");",
+            "say": "The parent returns; StudentPerson prints next.",
+            "set": {
+              "parent": "Finished",
+              "child": "Running"
+            },
+            "active": [
+              "child"
+            ],
+            "console": [
+              "Person constructor",
+              "Student constructor"
+            ],
+            "move": {
+              "text": "Student constructor",
+              "from": "child",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "new StudentPerson();",
+            "say": "Both constructors have finished; the object is initialized.",
+            "set": {
+              "child": "Finished",
+              "done": "StudentPerson"
+            },
+            "active": [
+              "done"
+            ],
+            "move": {
+              "text": "ready",
+              "from": "child",
+              "to": "done"
+            }
+          }
+        ],
+        "edges": [
+          [
+            "new",
+            "child"
+          ],
+          [
+            "child",
+            "parent"
+          ],
+          [
+            "child",
+            "done"
+          ]
+        ]
+      }
+    ],
+    "12-polymorphism": [
+      {
+        "title": "One reference, different runtime behavior",
+        "subtitle": "The declared type is Notification; dynamic dispatch selects the receiver's overridden send method.",
+        "source": "NotificationDemo.java",
+        "caption": "n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.",
+        "items": [
+          {
+            "id": "n",
+            "label": "Notification n",
+            "x": 0,
+            "y": 73,
+            "w": 245,
+            "h": 94,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "email",
+            "label": "EmailNotification object",
+            "x": 330,
+            "y": 0,
+            "w": 330,
+            "h": 90,
+            "kind": "box",
+            "tone": "teal",
+            "value": "send()",
+            "hidden": true
+          },
+          {
+            "id": "sms",
+            "label": "SmsNotification object",
+            "x": 330,
+            "y": 151,
+            "w": 330,
+            "h": 90,
+            "kind": "box",
+            "tone": "purple",
+            "value": "send()",
+            "hidden": true
+          },
+          {
+            "id": "result",
+            "label": "DISPATCH",
+            "x": 720,
+            "y": 73,
+            "w": 180,
+            "h": 94,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Notification n = new EmailNotification();",
+            "say": "The reference type is Notification, but the object is EmailNotification.",
+            "set": {
+              "n": "email #1"
+            },
+            "active": [
+              "email"
+            ],
+            "show": [
+              "email"
+            ],
+            "edges": [
+              [
+                "n",
+                "email"
+              ]
+            ],
+            "move": {
+              "text": "reference",
+              "from": "n",
+              "to": "email"
+            }
+          },
+          {
+            "code": "n.send();",
+            "say": "The runtime receiver selects EmailNotification.send().",
+            "set": {
+              "result": "Email.send()"
+            },
+            "active": [
+              "email",
+              "result"
+            ],
+            "line": 24,
+            "move": {
+              "text": "send()",
+              "from": "n",
+              "to": "email"
+            }
+          },
+          {
+            "code": "System.out.println(\"Sending email\");",
+            "say": "The overridden email implementation produces its own output.",
+            "active": [
+              "email"
+            ],
+            "console": [
+              "Sending email"
+            ],
+            "move": {
+              "text": "Sending email",
+              "from": "email",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "n = new SmsNotification();",
+            "say": "Assign a new SmsNotification reference to n. The old object is no longer referenced by n.",
+            "set": {
+              "n": "sms #2"
+            },
+            "active": [
+              "sms"
+            ],
+            "show": [
+              "sms"
+            ],
+            "hide": [
+              "email"
+            ],
+            "edges": [
+              [
+                "n",
+                "sms"
+              ]
+            ],
+            "move": {
+              "text": "reference",
+              "from": "n",
+              "to": "sms"
+            }
+          },
+          {
+            "code": "n.send();",
+            "say": "Same source call, different receiver: select SmsNotification.send().",
+            "set": {
+              "result": "SMS.send()"
+            },
+            "active": [
+              "sms",
+              "result"
+            ],
+            "line": 26,
+            "move": {
+              "text": "send()",
+              "from": "n",
+              "to": "sms"
+            }
+          },
+          {
+            "code": "System.out.println(\"Sending SMS\");",
+            "say": "The SMS override prints the second line.",
+            "active": [
+              "sms"
+            ],
+            "console": [
+              "Sending email",
+              "Sending SMS"
+            ],
+            "move": {
+              "text": "Sending SMS",
+              "from": "sms",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "println on an object calls toString",
+        "subtitle": "The Item overrides Object.toString to return readable text; final fields are set during construction.",
+        "source": "ProductDescription.java",
+        "caption": "println(item) uses the Item's toString result, Notebook costs 50.",
+        "items": [
+          {
+            "id": "ref",
+            "label": "Item item",
+            "x": 0,
+            "y": 60,
+            "w": 240,
+            "h": 95,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "obj",
+            "label": "Item object · private final fields",
+            "x": 305,
+            "y": 0,
+            "w": 595,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "name",
+            "label": "name",
+            "x": 320,
+            "y": 38,
+            "w": 270,
+            "h": 77,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "price",
+            "label": "price",
+            "x": 610,
+            "y": 38,
+            "w": 275,
+            "h": 77,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "str",
+            "label": "toString() RETURN",
+            "x": 320,
+            "y": 151,
+            "w": 565,
+            "h": 73,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Item item = new Item(\"Notebook\", 50);",
+            "say": "Construct one Item and initialize its final fields.",
+            "set": {
+              "ref": "item #1"
+            },
+            "active": [
+              "obj"
+            ],
+            "move": {
+              "text": "new Item",
+              "from": "ref",
+              "to": "obj"
+            }
+          },
+          {
+            "code": "this.name = name;",
+            "say": "Store Notebook in the name field.",
+            "set": {
+              "name": "Notebook"
+            },
+            "active": [
+              "name"
+            ],
+            "move": {
+              "text": "Notebook",
+              "from": "ref",
+              "to": "name"
+            }
+          },
+          {
+            "code": "this.price = price;",
+            "say": "Store 50 in the final price field.",
+            "set": {
+              "price": "50"
+            },
+            "active": [
+              "price"
+            ],
+            "move": {
+              "text": "50",
+              "from": "ref",
+              "to": "price"
+            }
+          },
+          {
+            "code": "System.out.println(item);",
+            "say": "println needs a String representation of the Item.",
+            "active": [
+              "ref",
+              "str"
+            ],
+            "move": {
+              "text": "toString()",
+              "from": "ref",
+              "to": "str"
+            }
+          },
+          {
+            "code": "return name + \" costs \" + price;",
+            "say": "The override builds Notebook costs 50 from the object's fields.",
+            "set": {
+              "str": "Notebook costs 50"
+            },
+            "active": [
+              "str"
+            ],
+            "moves": [
+              {
+                "text": "Notebook",
+                "from": "name",
+                "to": "str"
+              },
+              {
+                "text": "50",
+                "from": "price",
+                "to": "str"
+              }
+            ]
+          },
+          {
+            "code": "System.out.println(item);",
+            "say": "The returned String is printed.",
+            "active": [
+              "str"
+            ],
+            "console": [
+              "Notebook costs 50"
+            ],
+            "move": {
+              "text": "Notebook costs 50",
+              "from": "str",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "ref",
+            "obj"
+          ]
+        ]
+      }
+    ],
+    "13-abstraction-interfaces": [
+      {
+        "title": "An abstract contract, a concrete square",
+        "subtitle": "Shape defines area() without a body. Square supplies the implementation used by display().",
+        "source": "ShapeDemo.java",
+        "caption": "The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.",
+        "items": [
+          {
+            "id": "shape",
+            "label": "Shape shape",
+            "x": 0,
+            "y": 30,
+            "w": 235,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "display",
+            "label": "Shape.display()",
+            "x": 0,
+            "y": 150,
+            "w": 235,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Waiting"
+          },
+          {
+            "id": "square",
+            "label": "Square object",
+            "x": 305,
+            "y": 0,
+            "w": 595,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "side",
+            "label": "private int side",
+            "x": 325,
+            "y": 40,
+            "w": 555,
+            "h": 76,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "area",
+            "label": "Square.area() · return",
+            "x": 325,
+            "y": 150,
+            "w": 555,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Shape shape = new Square(4);",
+            "say": "Instantiate Square, the concrete subclass of abstract Shape.",
+            "set": {
+              "shape": "Square #1"
+            },
+            "active": [
+              "square"
+            ],
+            "move": {
+              "text": "new Square",
+              "from": "shape",
+              "to": "square"
+            }
+          },
+          {
+            "code": "this.side = side;",
+            "say": "Initialize the Square's private side field to 4.",
+            "set": {
+              "side": "4"
+            },
+            "active": [
+              "side"
+            ],
+            "move": {
+              "text": "4",
+              "from": "shape",
+              "to": "side"
+            }
+          },
+          {
+            "code": "shape.display();",
+            "say": "Run the concrete inherited display method.",
+            "set": {
+              "display": "Running"
+            },
+            "active": [
+              "display"
+            ],
+            "move": {
+              "text": "display()",
+              "from": "shape",
+              "to": "display"
+            }
+          },
+          {
+            "code": "System.out.println(\"Area: \" + area());",
+            "say": "display calls abstract area(); runtime dispatch selects Square.area().",
+            "active": [
+              "area"
+            ],
+            "move": {
+              "text": "area()",
+              "from": "display",
+              "to": "area"
+            }
+          },
+          {
+            "code": "return side * side;",
+            "say": "Square computes side × side = 4 × 4 = 16.",
+            "set": {
+              "area": "16"
+            },
+            "active": [
+              "side",
+              "area"
+            ],
+            "move": {
+              "text": "16",
+              "from": "side",
+              "to": "area"
+            }
+          },
+          {
+            "code": "System.out.println(\"Area: \" + area());",
+            "say": "The returned 16 is included in the output.",
+            "set": {
+              "display": "Finished"
+            },
+            "active": [
+              "display"
+            ],
+            "console": [
+              "Area: 16"
+            ],
+            "move": {
+              "text": "Area: 16",
+              "from": "area",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "shape",
+            "square"
+          ],
+          [
+            "display",
+            "area"
+          ]
+        ]
+      },
+      {
+        "title": "The same interface, different implementations",
+        "subtitle": "Deliverable specifies a deliver() operation; FoodOrder and BookOrder provide their own implementations.",
+        "source": "DeliveryDemo.java",
+        "caption": "A Deliverable reference works with either class without needing to know how each delivery is implemented.",
+        "items": [
+          {
+            "id": "d",
+            "label": "Deliverable d",
+            "x": 0,
+            "y": 79,
+            "w": 260,
+            "h": 86,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "food",
+            "label": "FoodOrder",
+            "x": 335,
+            "y": 0,
+            "w": 340,
+            "h": 94,
+            "kind": "box",
+            "tone": "teal",
+            "value": "deliver()",
+            "hidden": true
+          },
+          {
+            "id": "book",
+            "label": "BookOrder",
+            "x": 335,
+            "y": 147,
+            "w": 340,
+            "h": 94,
+            "kind": "box",
+            "tone": "purple",
+            "value": "deliver()",
+            "hidden": true
+          },
+          {
+            "id": "dispatch",
+            "label": "INTERFACE CALL",
+            "x": 725,
+            "y": 79,
+            "w": 175,
+            "h": 86,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Deliverable d = new FoodOrder();",
+            "say": "Create FoodOrder and assign its reference to Deliverable d.",
+            "set": {
+              "d": "FoodOrder #1"
+            },
+            "active": [
+              "food"
+            ],
+            "show": [
+              "food"
+            ],
+            "edges": [
+              [
+                "d",
+                "food"
+              ]
+            ],
+            "move": {
+              "text": "reference",
+              "from": "d",
+              "to": "food"
+            }
+          },
+          {
+            "code": "d.deliver();",
+            "say": "Invoke the implementation belonging to FoodOrder.",
+            "set": {
+              "dispatch": "FoodOrder"
+            },
+            "active": [
+              "food",
+              "dispatch"
+            ],
+            "line": 22,
+            "move": {
+              "text": "deliver()",
+              "from": "d",
+              "to": "food"
+            }
+          },
+          {
+            "code": "System.out.println(\"Deliver food\");",
+            "say": "FoodOrder supplies its own delivery behavior.",
+            "active": [
+              "food"
+            ],
+            "console": [
+              "Deliver food"
+            ],
+            "move": {
+              "text": "Deliver food",
+              "from": "food",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "d = new BookOrder();",
+            "say": "Point the same interface reference at BookOrder.",
+            "set": {
+              "d": "BookOrder #2"
+            },
+            "active": [
+              "book"
+            ],
+            "show": [
+              "book"
+            ],
+            "hide": [
+              "food"
+            ],
+            "edges": [
+              [
+                "d",
+                "book"
+              ]
+            ],
+            "move": {
+              "text": "reference",
+              "from": "d",
+              "to": "book"
+            }
+          },
+          {
+            "code": "d.deliver();",
+            "say": "The same interface call now reaches BookOrder.",
+            "set": {
+              "dispatch": "BookOrder"
+            },
+            "active": [
+              "book",
+              "dispatch"
+            ],
+            "line": 24,
+            "move": {
+              "text": "deliver()",
+              "from": "d",
+              "to": "book"
+            }
+          },
+          {
+            "code": "System.out.println(\"Deliver book\");",
+            "say": "BookOrder supplies its own output.",
+            "active": [
+              "book"
+            ],
+            "console": [
+              "Deliver food",
+              "Deliver book"
+            ],
+            "move": {
+              "text": "Deliver book",
+              "from": "book",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "14-packages-access": [
+      {
+        "title": "Import a class from another package",
+        "subtitle": "PackageDemo uses training.Course through its public constructor and public display method.",
+        "source": "PackageDemo.java",
+        "caption": "The import resolves Course from training; its private name is initialized inside Course and read through display().",
+        "items": [
+          {
+            "id": "caller",
+            "label": "PackageDemo.java · default package",
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 242,
+            "kind": "frame",
+            "tone": "blue",
+            "value": ""
+          },
+          {
+            "id": "import",
+            "label": "import training.Course",
+            "x": 16,
+            "y": 40,
+            "w": 378,
+            "h": 72,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Course"
+          },
+          {
+            "id": "c",
+            "label": "Course c",
+            "x": 16,
+            "y": 151,
+            "w": 378,
+            "h": 73,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "training",
+            "label": "training package · Course.java",
+            "x": 490,
+            "y": 0,
+            "w": 410,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "name",
+            "label": "private String name",
+            "x": 506,
+            "y": 40,
+            "w": 378,
+            "h": 72,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "display",
+            "label": "public display()",
+            "x": 506,
+            "y": 151,
+            "w": 378,
+            "h": 73,
+            "kind": "box",
+            "tone": "green",
+            "value": "Waiting"
+          }
+        ],
+        "steps": [
+          {
+            "code": "import training.Course;",
+            "say": "The import lets PackageDemo use the simple class name Course.",
+            "active": [
+              "import"
+            ],
+            "move": {
+              "text": "Course",
+              "from": "training",
+              "to": "import"
+            }
+          },
+          {
+            "code": "Course c = new Course(\"Core Java\");",
+            "say": "Call Course's public constructor with the name Core Java.",
+            "set": {
+              "c": "Course #1"
+            },
+            "active": [
+              "c"
+            ],
+            "move": {
+              "text": "Core Java",
+              "from": "c",
+              "to": "name"
+            }
+          },
+          {
+            "code": "this.name = name;",
+            "say": "Code inside Course sets the private field.",
+            "set": {
+              "name": "Core Java"
+            },
+            "active": [
+              "name"
+            ],
+            "source_file": "training/Course.java",
+            "move": {
+              "text": "Core Java",
+              "from": "c",
+              "to": "name"
+            }
+          },
+          {
+            "code": "c.display();",
+            "say": "The public display method is accessible from PackageDemo.",
+            "set": {
+              "display": "Running"
+            },
+            "active": [
+              "display"
+            ],
+            "move": {
+              "text": "display()",
+              "from": "c",
+              "to": "display"
+            }
+          },
+          {
+            "code": "System.out.println(\"Course: \" + name);",
+            "say": "Course itself can read its private field and print the result.",
+            "active": [
+              "name",
+              "display"
+            ],
+            "console": [
+              "Course: Core Java"
+            ],
+            "source_file": "training/Course.java",
+            "move": {
+              "text": "Course: Core Java",
+              "from": "display",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "import",
+            "training"
+          ],
+          [
+            "c",
+            "display"
+          ]
+        ]
+      },
+      {
+        "title": "Access modifiers: which members can be reached?",
+        "subtitle": "Package-private is accessible in the same package; private is only accessed inside its declaring class.",
+        "source": "AccessDemo.java",
+        "caption": "AccessDemo reads department directly and obtains the private secret only through getSecret().",
+        "items": [
+          {
+            "id": "caller",
+            "label": "AccessDemo · same package",
+            "x": 0,
+            "y": 75,
+            "w": 280,
+            "h": 86,
+            "kind": "box",
+            "tone": "blue",
+            "value": "LocalDetails d"
+          },
+          {
+            "id": "obj",
+            "label": "LocalDetails object",
+            "x": 350,
+            "y": 0,
+            "w": 550,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "secret",
+            "label": "private secret",
+            "x": 637,
+            "y": 39,
+            "w": 245,
+            "h": 73,
+            "kind": "box",
+            "tone": "amber",
+            "value": "internal"
+          },
+          {
+            "id": "dept",
+            "label": "package-private department",
+            "x": 368,
+            "y": 39,
+            "w": 245,
+            "h": 73,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Training"
+          },
+          {
+            "id": "getter",
+            "label": "public getSecret()",
+            "x": 368,
+            "y": 150,
+            "w": 514,
+            "h": 76,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "LocalDetails d = new LocalDetails();",
+            "say": "Create LocalDetails. Both fields are initialized in the object.",
+            "active": [
+              "obj"
+            ]
+          },
+          {
+            "code": "System.out.println(d.department);",
+            "say": "The caller is in the same package, so department is accessible.",
+            "active": [
+              "dept"
+            ],
+            "console": [
+              "Training"
+            ],
+            "move": {
+              "text": "Training",
+              "from": "dept",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(d.getSecret());",
+            "say": "Use the public getter rather than directly accessing private secret.",
+            "set": {
+              "getter": "Called"
+            },
+            "active": [
+              "getter"
+            ],
+            "move": {
+              "text": "getSecret()",
+              "from": "caller",
+              "to": "getter"
+            }
+          },
+          {
+            "code": "return secret;",
+            "say": "Inside LocalDetails, the method can read secret and return its value.",
+            "set": {
+              "getter": "internal"
+            },
+            "active": [
+              "secret",
+              "getter"
+            ],
+            "move": {
+              "text": "internal",
+              "from": "secret",
+              "to": "getter"
+            }
+          },
+          {
+            "code": "System.out.println(d.getSecret());",
+            "say": "The caller prints the returned value, internal.",
+            "active": [
+              "getter"
+            ],
+            "console": [
+              "Training",
+              "internal"
+            ],
+            "move": {
+              "text": "internal",
+              "from": "getter",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "caller",
+            "dept"
+          ],
+          [
+            "caller",
+            "getter"
+          ],
+          [
+            "getter",
+            "secret"
+          ]
+        ]
+      }
+    ],
+    "15-exceptions": [
+      {
+        "title": "An exception changes the execution path",
+        "subtitle": "Integer division by zero throws ArithmeticException. The catch block handles it; finally still runs.",
+        "source": "SafeDivision.java",
+        "caption": "100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.",
+        "items": [
+          {
+            "id": "bill",
+            "label": "int bill",
+            "x": 0,
+            "y": 3,
+            "w": 200,
+            "h": 70,
+            "kind": "box",
+            "tone": "blue",
+            "value": "100"
+          },
+          {
+            "id": "people",
+            "label": "int people",
+            "x": 225,
+            "y": 3,
+            "w": 200,
+            "h": 70,
+            "kind": "box",
+            "tone": "blue",
+            "value": "0"
+          },
+          {
+            "id": "try",
+            "label": "try · division",
+            "x": 470,
+            "y": 3,
+            "w": 430,
+            "h": 70,
+            "kind": "box",
+            "tone": "amber",
+            "value": "100 / 0"
+          },
+          {
+            "id": "error",
+            "label": "EXCEPTION",
+            "x": 0,
+            "y": 155,
+            "w": 275,
+            "h": 75,
+            "kind": "box",
+            "tone": "red",
+            "value": "—"
+          },
+          {
+            "id": "catch",
+            "label": "catch",
+            "x": 310,
+            "y": 155,
+            "w": 275,
+            "h": 75,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Waiting"
+          },
+          {
+            "id": "finally",
+            "label": "finally",
+            "x": 620,
+            "y": 155,
+            "w": 280,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "Waiting"
+          }
+        ],
+        "steps": [
+          {
+            "code": "System.out.println(bill / people);",
+            "say": "The try block evaluates integer division with divisor zero.",
+            "active": [
+              "bill",
+              "people",
+              "try"
+            ],
+            "moves": [
+              {
+                "text": "100",
+                "from": "bill",
+                "to": "try"
+              },
+              {
+                "text": "0",
+                "from": "people",
+                "to": "try"
+              }
+            ]
+          },
+          {
+            "code": "System.out.println(bill / people);",
+            "say": "ArithmeticException is thrown before println can produce a number.",
+            "set": {
+              "error": "ArithmeticException"
+            },
+            "active": [
+              "error"
+            ],
+            "move": {
+              "text": "exception",
+              "from": "try",
+              "to": "error"
+            }
+          },
+          {
+            "code": "} catch (ArithmeticException e) {",
+            "say": "Control transfers to the matching catch block.",
+            "set": {
+              "catch": "Handling"
+            },
+            "active": [
+              "catch"
+            ],
+            "move": {
+              "text": "exception",
+              "from": "error",
+              "to": "catch"
+            }
+          },
+          {
+            "code": "System.out.println(\"People must be greater than zero.\");",
+            "say": "The catch block explains the invalid divisor.",
+            "active": [
+              "catch"
+            ],
+            "console": [
+              "People must be greater than zero."
+            ],
+            "move": {
+              "text": "Error message",
+              "from": "catch",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "} finally {",
+            "say": "The finally block is executed after the handled exception.",
+            "set": {
+              "finally": "Running",
+              "catch": "Handled"
+            },
+            "active": [
+              "finally"
+            ],
+            "move": {
+              "text": "control",
+              "from": "catch",
+              "to": "finally"
+            }
+          },
+          {
+            "code": "System.out.println(\"Calculation finished.\");",
+            "say": "finally prints the completion message.",
+            "set": {
+              "finally": "Finished"
+            },
+            "active": [
+              "finally"
+            ],
+            "console": [
+              "People must be greater than zero.",
+              "Calculation finished."
+            ],
+            "move": {
+              "text": "Calculation finished.",
+              "from": "finally",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "bill",
+            [
+              100,
+              106
+            ],
+            [
+              685,
+              106
+            ],
+            "try"
+          ],
+          [
+            "people",
+            "try"
+          ],
+          [
+            "try",
+            "error"
+          ],
+          [
+            "error",
+            "catch"
+          ],
+          [
+            "catch",
+            "finally"
+          ]
+        ]
+      },
+      {
+        "title": "Throw, catch, then recover with valid input",
+        "subtitle": "An invalid age causes register to throw; the next call with a valid age can succeed.",
+        "source": "AgeValidation.java",
+        "caption": "register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.",
+        "items": [
+          {
+            "id": "main",
+            "label": "main()",
+            "x": 0,
+            "y": 35,
+            "w": 250,
+            "h": 85,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "method",
+            "label": "register(int age)",
+            "x": 320,
+            "y": 0,
+            "w": 285,
+            "h": 85,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "condition",
+            "label": "age < 18?",
+            "x": 650,
+            "y": 0,
+            "w": 250,
+            "h": 120,
+            "kind": "decision",
+            "tone": "amber",
+            "value": "?"
+          },
+          {
+            "id": "exception",
+            "label": "catch · message",
+            "x": 0,
+            "y": 155,
+            "w": 420,
+            "h": 75,
+            "kind": "box",
+            "tone": "red",
+            "value": "—"
+          },
+          {
+            "id": "result",
+            "label": "REGISTRATION",
+            "x": 490,
+            "y": 155,
+            "w": 410,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "register(15);",
+            "say": "Pass 15 to the register method.",
+            "set": {
+              "main": "register(15)",
+              "method": "15"
+            },
+            "active": [
+              "method"
+            ],
+            "move": {
+              "text": "15",
+              "from": "main",
+              "to": "method"
+            }
+          },
+          {
+            "code": "if (age < 18) {",
+            "say": "15 < 18 is true; enter the invalid-age branch.",
+            "set": {
+              "condition": "true"
+            },
+            "active": [
+              "condition"
+            ],
+            "move": {
+              "text": "15",
+              "from": "method",
+              "to": "condition"
+            }
+          },
+          {
+            "code": "throw new IllegalArgumentException(\"Minimum age is 18\");",
+            "say": "Throw the exception; the current register call ends before printing Registered.",
+            "set": {
+              "exception": "Minimum age is 18",
+              "result": "Not registered"
+            },
+            "active": [
+              "exception"
+            ],
+            "move": {
+              "text": "exception",
+              "from": "condition",
+              "to": "exception"
+            }
+          },
+          {
+            "code": "System.out.println(e.getMessage());",
+            "say": "main catches the exception and prints its message.",
+            "active": [
+              "exception"
+            ],
+            "console": [
+              "Minimum age is 18"
+            ],
+            "move": {
+              "text": "Minimum age is 18",
+              "from": "exception",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "register(20);",
+            "say": "Pass valid age 20 into a new method call.",
+            "set": {
+              "main": "register(20)",
+              "method": "20",
+              "condition": "?"
+            },
+            "active": [
+              "method"
+            ],
+            "move": {
+              "text": "20",
+              "from": "main",
+              "to": "method"
+            }
+          },
+          {
+            "code": "if (age < 18) {",
+            "say": "20 < 18 is false; skip the throw statement.",
+            "set": {
+              "condition": "false"
+            },
+            "active": [
+              "condition"
+            ],
+            "move": {
+              "text": "20",
+              "from": "method",
+              "to": "condition"
+            }
+          },
+          {
+            "code": "System.out.println(\"Registered\");",
+            "say": "The valid call reaches the print statement.",
+            "set": {
+              "result": "Registered"
+            },
+            "active": [
+              "result"
+            ],
+            "console": [
+              "Minimum age is 18",
+              "Registered"
+            ],
+            "move": {
+              "text": "Registered",
+              "from": "result",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "main",
+            "method"
+          ],
+          [
+            "method",
+            "condition"
+          ],
+          [
+            "condition",
+            "exception"
+          ],
+          [
+            "condition",
+            "result"
+          ]
+        ]
+      }
+    ],
+    "16-file-handling": [
+      {
+        "title": "Text moves from Java into a file and back",
+        "subtitle": "UTF-8 bytes are written to a temporary file, read back as text, then the file is deleted.",
+        "source": "AttendanceFile.java",
+        "caption": "Files.write stores Anu and Ravi; Files.readAllBytes reads them back, and finally deletes the temporary file.",
+        "items": [
+          {
+            "id": "writer",
+            "label": "JAVA · string",
+            "x": 0,
+            "y": 32,
+            "w": 275,
+            "h": 85,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Anu / Ravi"
+          },
+          {
+            "id": "file",
+            "label": "TEMP FILE · logical lines",
+            "x": 335,
+            "y": 0,
+            "w": 270,
+            "h": 242,
+            "kind": "frame",
+            "tone": "amber",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "l1",
+            "label": "line 1",
+            "x": 350,
+            "y": 43,
+            "w": 240,
+            "h": 65,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "l2",
+            "label": "line 2",
+            "x": 350,
+            "y": 145,
+            "w": 240,
+            "h": 65,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "read",
+            "label": "String text",
+            "x": 665,
+            "y": 32,
+            "w": 235,
+            "h": 85,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "status",
+            "label": "FILE STATUS",
+            "x": 665,
+            "y": 153,
+            "w": 235,
+            "h": 75,
+            "kind": "box",
+            "tone": "green",
+            "value": "Not created"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Path file = Files.createTempFile(\"attendance\", \".txt\");",
+            "say": "Create a temporary text file with a platform-generated name.",
+            "set": {
+              "status": "Created"
+            },
+            "active": [
+              "file"
+            ],
+            "show": [
+              "file",
+              "l1",
+              "l2"
+            ]
+          },
+          {
+            "code": "Files.write(file, \"Anu\\nRavi\\n\".getBytes(StandardCharsets.UTF_8));",
+            "say": "Encode the text as UTF-8 and write the two lines to the file.",
+            "set": {
+              "l1": "Anu",
+              "l2": "Ravi",
+              "status": "Written"
+            },
+            "active": [
+              "l1",
+              "l2"
+            ],
+            "moves": [
+              {
+                "text": "Anu",
+                "from": "writer",
+                "to": "l1"
+              },
+              {
+                "text": "Ravi",
+                "from": "writer",
+                "to": "l2"
+              }
+            ]
+          },
+          {
+            "code": "String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);",
+            "say": "Read the file bytes and decode them back into a String.",
+            "set": {
+              "read": "Anu / Ravi"
+            },
+            "active": [
+              "read"
+            ],
+            "moves": [
+              {
+                "text": "Anu",
+                "from": "l1",
+                "to": "read"
+              },
+              {
+                "text": "Ravi",
+                "from": "l2",
+                "to": "read"
+              }
+            ]
+          },
+          {
+            "code": "System.out.print(text);",
+            "say": "The stored newline characters produce two console lines.",
+            "active": [
+              "read"
+            ],
+            "console": [
+              "Anu",
+              "Ravi"
+            ],
+            "move": {
+              "text": "Anu / Ravi",
+              "from": "read",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "Files.deleteIfExists(file);",
+            "say": "finally deletes the temporary file after the read completes.",
+            "set": {
+              "status": "Deleted"
+            },
+            "active": [
+              "status"
+            ],
+            "hide": [
+              "file",
+              "l1",
+              "l2"
+            ],
+            "move": {
+              "text": "delete",
+              "from": [
+                470,
+                118
+              ],
+              "to": "status"
+            }
+          }
+        ]
+      },
+      {
+        "title": "BufferedReader reads one line at a time",
+        "subtitle": "readLine returns a String without its line terminator, then null at end-of-file.",
+        "source": "ReadLines.java",
+        "caption": "The cursor reads Anu then Ravi. At EOF, readLine returns null; the reader closes and the temporary file is deleted.",
+        "items": [
+          {
+            "id": "file",
+            "label": "TEMP FILE · lines",
+            "x": 0,
+            "y": 0,
+            "w": 330,
+            "h": 242,
+            "kind": "frame",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "l1",
+            "label": "1",
+            "x": 20,
+            "y": 40,
+            "w": 290,
+            "h": 75,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "Anu"
+          },
+          {
+            "id": "l2",
+            "label": "2",
+            "x": 20,
+            "y": 155,
+            "w": 290,
+            "h": 75,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "Ravi"
+          },
+          {
+            "id": "reader",
+            "label": "BufferedReader br",
+            "x": 390,
+            "y": 26,
+            "w": 245,
+            "h": 84,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Not opened"
+          },
+          {
+            "id": "line",
+            "label": "String line",
+            "x": 690,
+            "y": 26,
+            "w": 210,
+            "h": 84,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "status",
+            "label": "RESOURCE STATUS",
+            "x": 390,
+            "y": 151,
+            "w": 510,
+            "h": 77,
+            "kind": "box",
+            "tone": "green",
+            "value": "File written"
+          }
+        ],
+        "steps": [
+          {
+            "code": "try (BufferedReader br = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {",
+            "say": "Open a reader for the temporary file in a try-with-resources block.",
+            "set": {
+              "reader": "Open"
+            },
+            "active": [
+              "reader"
+            ],
+            "move": {
+              "text": "open",
+              "from": "file",
+              "to": "reader"
+            }
+          },
+          {
+            "code": "while ((line = br.readLine()) != null) {",
+            "say": "Read the first line, Anu; it is not null.",
+            "set": {
+              "line": "Anu",
+              "reader": "Line 1"
+            },
+            "active": [
+              "l1",
+              "line"
+            ],
+            "pointer": [
+              "l1",
+              "l1"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "Anu",
+              "from": "l1",
+              "to": "line"
+            }
+          },
+          {
+            "code": "System.out.println(\"Student: \" + line);",
+            "say": "Print the returned line with the prefix.",
+            "active": [
+              "line"
+            ],
+            "console": [
+              "Student: Anu"
+            ],
+            "move": {
+              "text": "Student: Anu",
+              "from": "line",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "while ((line = br.readLine()) != null) {",
+            "say": "Move to the next line and read Ravi.",
+            "set": {
+              "line": "Ravi",
+              "reader": "Line 2"
+            },
+            "active": [
+              "l2",
+              "line"
+            ],
+            "pointer": [
+              "l1",
+              "l2"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "Ravi",
+              "from": "l2",
+              "to": "line"
+            }
+          },
+          {
+            "code": "System.out.println(\"Student: \" + line);",
+            "say": "Print the second student's name.",
+            "active": [
+              "line"
+            ],
+            "console": [
+              "Student: Anu",
+              "Student: Ravi"
+            ],
+            "move": {
+              "text": "Student: Ravi",
+              "from": "line",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "while ((line = br.readLine()) != null) {",
+            "say": "At end-of-file, readLine returns null and the loop exits.",
+            "set": {
+              "line": "null",
+              "reader": "EOF",
+              "status": "Reader closes"
+            },
+            "active": [
+              "line"
+            ],
+            "move": {
+              "text": "null",
+              "from": "reader",
+              "to": "line"
+            }
+          },
+          {
+            "code": "Files.deleteIfExists(file);",
+            "say": "The reader has closed; finally deletes the temporary file.",
+            "set": {
+              "reader": "Closed",
+              "status": "File deleted"
+            },
+            "active": [
+              "status"
+            ],
+            "hide": [
+              "file",
+              "l1",
+              "l2"
+            ],
+            "move": {
+              "text": "delete",
+              "from": [
+                165,
+                120
+              ],
+              "to": "status"
+            }
+          }
+        ],
+        "edges": [
+          [
+            "reader",
+            "line"
+          ]
+        ]
+      }
+    ],
+    "17-threads": [
+      {
+        "title": "Two execution paths: start and join",
+        "subtitle": "One possible scheduling order. start creates a worker execution path; join waits for it to finish if necessary.",
+        "source": "BackgroundTask.java",
+        "caption": "main starts worker, joins it, and prints Main continues only after the worker has completed.",
+        "items": [
+          {
+            "id": "mainframe",
+            "label": "MAIN THREAD",
+            "x": 0,
+            "y": 0,
+            "w": 900,
+            "h": 104,
+            "kind": "frame",
+            "tone": "blue",
+            "value": ""
+          },
+          {
+            "id": "m",
+            "label": "MAIN STATE",
+            "x": 20,
+            "y": 32,
+            "w": 340,
+            "h": 60,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Running"
+          },
+          {
+            "id": "join",
+            "label": "join()",
+            "x": 575,
+            "y": 32,
+            "w": 305,
+            "h": 60,
+            "kind": "box",
+            "tone": "amber",
+            "value": "Not called"
+          },
+          {
+            "id": "workerframe",
+            "label": "WORKER THREAD",
+            "x": 0,
+            "y": 138,
+            "w": 900,
+            "h": 104,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "worker",
+            "label": "WORKER STATE",
+            "x": 20,
+            "y": 170,
+            "w": 340,
+            "h": 60,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Not created"
+          },
+          {
+            "id": "task",
+            "label": "Runnable.run()",
+            "x": 575,
+            "y": 170,
+            "w": 305,
+            "h": 60,
+            "kind": "box",
+            "tone": "teal",
+            "value": "Waiting"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Thread worker = new Thread(new DownloadTask());",
+            "say": "Create the worker Thread object; it has not started executing run yet.",
+            "set": {
+              "worker": "NEW"
+            },
+            "active": [
+              "worker"
+            ],
+            "move": {
+              "text": "new Thread",
+              "from": "m",
+              "to": "worker"
+            }
+          },
+          {
+            "code": "worker.start();",
+            "say": "start makes the worker eligible to run on a separate execution path.",
+            "set": {
+              "worker": "RUNNABLE"
+            },
+            "active": [
+              "worker"
+            ],
+            "move": {
+              "text": "start()",
+              "from": "m",
+              "to": "worker"
+            }
+          },
+          {
+            "code": "worker.join();",
+            "say": "In this illustrated schedule, main waits in join while the worker runs.",
+            "set": {
+              "m": "Waiting",
+              "join": "Waiting for worker"
+            },
+            "active": [
+              "join",
+              "worker"
+            ],
+            "move": {
+              "text": "join()",
+              "from": "m",
+              "to": "join"
+            }
+          },
+          {
+            "code": "System.out.println(\"Download completed\");",
+            "say": "The worker executes run and prints Download completed.",
+            "set": {
+              "task": "Running"
+            },
+            "active": [
+              "task"
+            ],
+            "console": [
+              "Download completed"
+            ],
+            "move": {
+              "text": "Download completed",
+              "from": "task",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "worker.join();",
+            "say": "The worker finishes. join returns and main can continue.",
+            "set": {
+              "m": "Running",
+              "join": "Returned",
+              "worker": "TERMINATED",
+              "task": "Finished"
+            },
+            "active": [
+              "join",
+              "m"
+            ],
+            "move": {
+              "text": "finished",
+              "from": "task",
+              "to": "join"
+            }
+          },
+          {
+            "code": "System.out.println(\"Main continues\");",
+            "say": "main prints its message after the worker output.",
+            "active": [
+              "m"
+            ],
+            "console": [
+              "Download completed",
+              "Main continues"
+            ],
+            "move": {
+              "text": "Main continues",
+              "from": "m",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "m",
+            "join"
+          ],
+          [
+            "worker",
+            "task"
+          ]
+        ]
+      },
+      {
+        "title": "A shared counter protected by synchronization",
+        "subtitle": "Illustrative interleaving, not a guaranteed schedule. Each thread performs 1000 increments using the same Counter monitor.",
+        "source": "SharedCounter.java",
+        "caption": "The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.",
+        "items": [
+          {
+            "id": "t1",
+            "label": "Thread t1",
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 71,
+            "kind": "box",
+            "tone": "blue",
+            "value": "NEW"
+          },
+          {
+            "id": "t2",
+            "label": "Thread t2",
+            "x": 630,
+            "y": 0,
+            "w": 270,
+            "h": 71,
+            "kind": "box",
+            "tone": "purple",
+            "value": "NEW"
+          },
+          {
+            "id": "lock",
+            "label": "Counter monitor",
+            "x": 315,
+            "y": 0,
+            "w": 270,
+            "h": 71,
+            "kind": "box",
+            "tone": "amber",
+            "value": "Free"
+          },
+          {
+            "id": "count",
+            "label": "private int count",
+            "x": 315,
+            "y": 105,
+            "w": 270,
+            "h": 76,
+            "kind": "box",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "done1",
+            "label": "t1 increments",
+            "x": 0,
+            "y": 105,
+            "w": 270,
+            "h": 76,
+            "kind": "box",
+            "tone": "blue",
+            "value": "0 / 1000"
+          },
+          {
+            "id": "done2",
+            "label": "t2 increments",
+            "x": 630,
+            "y": 105,
+            "w": 270,
+            "h": 76,
+            "kind": "box",
+            "tone": "purple",
+            "value": "0 / 1000"
+          },
+          {
+            "id": "note",
+            "label": "One thread enters the synchronized method at a time",
+            "x": 0,
+            "y": 207,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "t1.start();",
+            "say": "Start t1; t2 is still NEW.",
+            "set": {
+              "t1": "RUNNABLE"
+            },
+            "active": [
+              "t1"
+            ]
+          },
+          {
+            "code": "t2.start();",
+            "say": "Start t2; both threads may now execute.",
+            "set": {
+              "t2": "RUNNABLE"
+            },
+            "active": [
+              "t2"
+            ]
+          },
+          {
+            "code": "synchronized void increment() {",
+            "say": "One possible schedule: t1 owns the monitor, so t2 is blocked when it tries to enter.",
+            "set": {
+              "lock": "Owned by t1",
+              "t1": "In increment",
+              "t2": "BLOCKED"
+            },
+            "active": [
+              "lock"
+            ],
+            "move": {
+              "text": "t1",
+              "from": "t1",
+              "to": "lock"
+            }
+          },
+          {
+            "code": "count++;",
+            "say": "t1 increments the shared count from 0 to 1 while holding the monitor.",
+            "set": {
+              "count": "1",
+              "done1": "1 / 1000"
+            },
+            "active": [
+              "count"
+            ],
+            "move": {
+              "text": "1",
+              "from": "lock",
+              "to": "count"
+            }
+          },
+          {
+            "code": "synchronized void increment() {",
+            "say": "After t1 exits, t2 acquires the monitor and enters increment.",
+            "set": {
+              "lock": "Owned by t2",
+              "t1": "RUNNABLE",
+              "t2": "In increment"
+            },
+            "active": [
+              "lock"
+            ],
+            "move": {
+              "text": "t2",
+              "from": "t2",
+              "to": "lock"
+            }
+          },
+          {
+            "code": "count++;",
+            "say": "t2 sees the new count and increments it to 2.",
+            "set": {
+              "count": "2",
+              "done2": "1 / 1000"
+            },
+            "active": [
+              "count"
+            ],
+            "move": {
+              "text": "2",
+              "from": "lock",
+              "to": "count"
+            }
+          },
+          {
+            "code": "for (int i = 0; i < 1000; i++) counter.increment();",
+            "say": "Skip visual repetition: the remaining 999 increments from each thread are also serialized.",
+            "set": {
+              "count": "2000",
+              "done1": "1000 / 1000",
+              "done2": "1000 / 1000",
+              "lock": "Free",
+              "t1": "TERMINATED",
+              "t2": "TERMINATED"
+            },
+            "active": [
+              "count",
+              "done1",
+              "done2"
+            ],
+            "moves": [
+              {
+                "text": "+999",
+                "from": "done1",
+                "to": "count"
+              },
+              {
+                "text": "+999",
+                "from": "done2",
+                "to": "count"
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "t1.join();",
+            "say": "main waits until t1 has finished (or returns immediately if already done).",
+            "active": [
+              "t1"
+            ]
+          },
+          {
+            "code": "t2.join();",
+            "say": "main also waits for t2 to finish.",
+            "active": [
+              "t2"
+            ]
+          },
+          {
+            "code": "System.out.println(counter.getCount());",
+            "say": "Both threads have completed. The synchronized getter returns 2000.",
+            "active": [
+              "count"
+            ],
+            "console": [
+              "2000"
+            ],
+            "move": {
+              "text": "2000",
+              "from": "count",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "t1",
+            "lock"
+          ],
+          [
+            "t2",
+            "lock"
+          ],
+          [
+            "lock",
+            "count"
+          ]
+        ]
+      }
+    ],
+    "18-wrappers-generics": [
+      {
+        "title": "Boxing, unboxing and parsing are different",
+        "subtitle": "A primitive int is boxed as an Integer; unboxing returns an int; parsing converts numeric text.",
+        "source": "WrapperDemo.java",
+        "caption": "85 is boxed and unboxed; Integer.parseInt converts \"42\" to 42; the addition gives 127.",
+        "items": [
+          {
+            "id": "marks",
+            "label": "int marks",
+            "x": 0,
+            "y": 26,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "blue",
+            "value": "85"
+          },
+          {
+            "id": "boxed",
+            "label": "Integer boxed",
+            "x": 320,
+            "y": 26,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "again",
+            "label": "int again",
+            "x": 635,
+            "y": 26,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "text",
+            "label": "String input",
+            "x": 0,
+            "y": 150,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "amber",
+            "value": "\"42\""
+          },
+          {
+            "id": "parsed",
+            "label": "int parsed",
+            "x": 320,
+            "y": 150,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "sum",
+            "label": "again + parsed",
+            "x": 635,
+            "y": 150,
+            "w": 265,
+            "h": 77,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Integer boxed = marks;",
+            "say": "Autoboxing converts the primitive value 85 to an Integer reference.",
+            "set": {
+              "boxed": "Integer(85)"
+            },
+            "active": [
+              "boxed"
+            ],
+            "move": {
+              "text": "85",
+              "from": "marks",
+              "to": "boxed"
+            }
+          },
+          {
+            "code": "int again = boxed;",
+            "say": "Unboxing obtains the primitive int value 85.",
+            "set": {
+              "again": "85"
+            },
+            "active": [
+              "again"
+            ],
+            "move": {
+              "text": "85",
+              "from": "boxed",
+              "to": "again"
+            }
+          },
+          {
+            "code": "int parsed = Integer.parseInt(\"42\");",
+            "say": "Parse numeric text to produce the primitive int 42.",
+            "set": {
+              "parsed": "42"
+            },
+            "active": [
+              "parsed"
+            ],
+            "move": {
+              "text": "42",
+              "from": "text",
+              "to": "parsed"
+            }
+          },
+          {
+            "code": "System.out.println(boxed);",
+            "say": "Printing the wrapper displays 85.",
+            "active": [
+              "boxed"
+            ],
+            "console": [
+              "85"
+            ],
+            "move": {
+              "text": "85",
+              "from": "boxed",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(again + parsed);",
+            "say": "Add the two primitive values: 85 + 42 = 127.",
+            "set": {
+              "sum": "127"
+            },
+            "active": [
+              "sum"
+            ],
+            "moves": [
+              {
+                "text": "85",
+                "from": "again",
+                "to": "sum"
+              },
+              {
+                "text": "42",
+                "from": "parsed",
+                "to": "sum"
+              }
+            ],
+            "console": [
+              "85",
+              "127"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "marks",
+            "boxed"
+          ],
+          [
+            "boxed",
+            "again"
+          ],
+          [
+            "text",
+            "parsed"
+          ]
+        ]
+      },
+      {
+        "title": "Generics: type-safe boxes",
+        "subtitle": "Each Box<T> stores values of its declared type. Box<String> and Box<Integer> remain independent.",
+        "source": "StorageBox.java",
+        "caption": "Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.",
+        "items": [
+          {
+            "id": "incoming",
+            "label": "VALUE TO STORE",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 61,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "strbox",
+            "label": "Box<String> name",
+            "x": 0,
+            "y": 103,
+            "w": 420,
+            "h": 139,
+            "kind": "frame",
+            "tone": "blue",
+            "value": ""
+          },
+          {
+            "id": "str",
+            "label": "T value · String",
+            "x": 18,
+            "y": 145,
+            "w": 384,
+            "h": 78,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "intbox",
+            "label": "Box<Integer> marks",
+            "x": 480,
+            "y": 103,
+            "w": 420,
+            "h": 139,
+            "kind": "frame",
+            "tone": "purple",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "int",
+            "label": "T value · Integer",
+            "x": 498,
+            "y": 145,
+            "w": 384,
+            "h": 78,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "Box<String> name = new Box<>();",
+            "say": "The compiler checks that the first box is used with String values.",
+            "active": [
+              "strbox"
+            ]
+          },
+          {
+            "code": "name.put(\"Anu\");",
+            "say": "Anu matches String; put stores it inside the name box.",
+            "set": {
+              "incoming": "Anu",
+              "str": "Anu"
+            },
+            "active": [
+              "str"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "incoming",
+              "to": "str"
+            }
+          },
+          {
+            "code": "Box<Integer> marks = new Box<>();",
+            "say": "Create an independent Integer box.",
+            "active": [
+              "intbox"
+            ],
+            "show": [
+              "intbox",
+              "int"
+            ]
+          },
+          {
+            "code": "marks.put(90);",
+            "say": "90 is autoboxed and passed to put for the Integer box.",
+            "set": {
+              "incoming": "90",
+              "int": "90"
+            },
+            "active": [
+              "int"
+            ],
+            "move": {
+              "text": "90",
+              "from": "incoming",
+              "to": "int"
+            }
+          },
+          {
+            "code": "System.out.println(name.get());",
+            "say": "get on Box<String> returns the name String.",
+            "active": [
+              "str"
+            ],
+            "console": [
+              "Anu"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "str",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(marks.get());",
+            "say": "get on Box<Integer> returns its Integer value.",
+            "active": [
+              "int"
+            ],
+            "console": [
+              "Anu",
+              "90"
+            ],
+            "move": {
+              "text": "90",
+              "from": "int",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "19-collections-lists": [
+      {
+        "title": "ArrayList: insert, shift, replace, remove",
+        "subtitle": "Values move between indexed logical positions. List size changes only when elements are added or removed.",
+        "source": "AttendanceList.java",
+        "caption": "add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].",
+        "items": [
+          {
+            "id": "incoming",
+            "label": "NEXT VALUE / OPERATION",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 61,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "c0",
+            "label": "[0]",
+            "x": 70,
+            "y": 112,
+            "w": 190,
+            "h": 68,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "c1",
+            "label": "[1]",
+            "x": 260,
+            "y": 112,
+            "w": 190,
+            "h": 68,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "c2",
+            "label": "[2]",
+            "x": 450,
+            "y": 112,
+            "w": 190,
+            "h": 68,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "c3",
+            "label": "[3]",
+            "x": 640,
+            "y": 112,
+            "w": 190,
+            "h": 68,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "size",
+            "label": "size()",
+            "x": 0,
+            "y": 190,
+            "w": 230,
+            "h": 51,
+            "kind": "box",
+            "tone": "green",
+            "value": "0"
+          },
+          {
+            "id": "note",
+            "label": "Logical list positions (not internal capacity)",
+            "x": 290,
+            "y": 205,
+            "w": 610,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "List<String> students = new ArrayList<>();",
+            "say": "Create an empty list; the shown slots are logical positions.",
+            "active": [
+              "size"
+            ]
+          },
+          {
+            "code": "students.add(\"Anu\");",
+            "say": "Append Anu at index 0.",
+            "set": {
+              "incoming": "Anu",
+              "c0": "Anu",
+              "size": "1"
+            },
+            "active": [
+              "c0"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "incoming",
+              "to": "c0"
+            },
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "students.add(\"Ravi\");",
+            "say": "Append Ravi at index 1.",
+            "set": {
+              "incoming": "Ravi",
+              "c1": "Ravi",
+              "size": "2"
+            },
+            "active": [
+              "c1"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "incoming",
+              "to": "c1"
+            },
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "students.add(\"Meera\");",
+            "say": "Append Meera at index 2.",
+            "set": {
+              "incoming": "Meera",
+              "c2": "Meera",
+              "size": "3"
+            },
+            "active": [
+              "c2"
+            ],
+            "move": {
+              "text": "Meera",
+              "from": "incoming",
+              "to": "c2"
+            },
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "students.add(1, \"Priya\");",
+            "say": "Insert Priya at index 1. Ravi and Meera shift right to make room.",
+            "set": {
+              "incoming": "Priya",
+              "c1": "Priya",
+              "c2": "Ravi",
+              "c3": "Meera",
+              "size": "4"
+            },
+            "active": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "moves": [
+              {
+                "text": "Meera",
+                "from": "c2",
+                "to": "c3"
+              },
+              {
+                "text": "Ravi",
+                "from": "c1",
+                "to": "c2"
+              },
+              {
+                "text": "Priya",
+                "from": "incoming",
+                "to": "c1"
+              }
+            ],
+            "seconds": 3,
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "students.set(0, \"Ananya\");",
+            "say": "Replace index 0; no elements shift and size stays 4.",
+            "set": {
+              "incoming": "Ananya",
+              "c0": "Ananya"
+            },
+            "active": [
+              "c0"
+            ],
+            "move": {
+              "text": "Ananya",
+              "from": "incoming",
+              "to": "c0"
+            }
+          },
+          {
+            "code": "students.remove(\"Ravi\");",
+            "say": "Remove Ravi at index 2. Meera shifts left and size becomes 3.",
+            "set": {
+              "incoming": "remove Ravi",
+              "c2": "Meera",
+              "c3": "—",
+              "size": "3"
+            },
+            "active": [
+              "c2"
+            ],
+            "moves": [
+              {
+                "text": "Ravi",
+                "from": "c2",
+                "to": [
+                  700,
+                  25
+                ]
+              },
+              {
+                "text": "Meera",
+                "from": "c3",
+                "to": "c2"
+              }
+            ],
+            "seconds": 3,
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "System.out.println(students);",
+            "say": "Print the remaining list in its current order.",
+            "active": [
+              "c0",
+              "c1",
+              "c2"
+            ],
+            "console": [
+              "[Ananya, Priya, Meera]"
+            ],
+            "move": {
+              "text": "[Ananya, Priya, Meera]",
+              "from": [
+                450,
+                145
+              ],
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(\"First: \" + students.get(0));",
+            "say": "Read index 0; the value is Ananya.",
+            "active": [
+              "c0"
+            ],
+            "console": [
+              "[Ananya, Priya, Meera]",
+              "First: Ananya"
+            ],
+            "move": {
+              "text": "Ananya",
+              "from": "c0",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(\"Count: \" + students.size());",
+            "say": "size returns the number of elements, 3.",
+            "active": [
+              "size"
+            ],
+            "console": [
+              "[Ananya, Priya, Meera]",
+              "First: Ananya",
+              "Count: 3"
+            ],
+            "move": {
+              "text": "Count: 3",
+              "from": "size",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "LinkedList: insert a node between two stops",
+        "subtitle": "Logical linked nodes; forward links are shown. Java LinkedList also maintains previous links.",
+        "source": "TravelRoute.java",
+        "caption": "Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.",
+        "items": [
+          {
+            "id": "incoming",
+            "label": "NEW STOP",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 61,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "home",
+            "label": "NODE",
+            "x": 0,
+            "y": 111,
+            "w": 250,
+            "h": 87,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "bus",
+            "label": "NODE",
+            "x": 325,
+            "y": 111,
+            "w": 250,
+            "h": 87,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "college",
+            "label": "NODE",
+            "x": 650,
+            "y": 111,
+            "w": 250,
+            "h": 87,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "note",
+            "label": "Forward links · traversal uses the linked order",
+            "x": 0,
+            "y": 213,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "List<String> stops = new LinkedList<>();",
+            "say": "Create an empty LinkedList with no stop nodes."
+          },
+          {
+            "code": "stops.add(\"Home\");",
+            "say": "Create the first node containing Home.",
+            "set": {
+              "incoming": "Home",
+              "home": "Home"
+            },
+            "active": [
+              "home"
+            ],
+            "show": [
+              "home"
+            ],
+            "move": {
+              "text": "Home",
+              "from": "incoming",
+              "to": "home"
+            }
+          },
+          {
+            "code": "stops.add(\"College\");",
+            "say": "Append College and link Home to College.",
+            "set": {
+              "incoming": "College",
+              "college": "College"
+            },
+            "active": [
+              "college"
+            ],
+            "show": [
+              "college"
+            ],
+            "edges": [
+              [
+                "home",
+                "college"
+              ]
+            ],
+            "move": {
+              "text": "College",
+              "from": "incoming",
+              "to": "college"
+            }
+          },
+          {
+            "code": "stops.add(1, \"Bus stop\");",
+            "say": "Insert a node between Home and College; reconnect links in both directions.",
+            "set": {
+              "incoming": "Bus stop",
+              "bus": "Bus stop"
+            },
+            "active": [
+              "bus"
+            ],
+            "show": [
+              "bus"
+            ],
+            "edges": [
+              [
+                "home",
+                "bus"
+              ],
+              [
+                "bus",
+                "college"
+              ]
+            ],
+            "move": {
+              "text": "Bus stop",
+              "from": "incoming",
+              "to": "bus"
+            }
+          },
+          {
+            "code": "System.out.println(stop);",
+            "say": "The enhanced for loop visits Home first.",
+            "active": [
+              "home"
+            ],
+            "pointer": [
+              "home",
+              "home"
+            ],
+            "pointer_offset": -54,
+            "console": [
+              "Home"
+            ],
+            "move": {
+              "text": "Home",
+              "from": "home",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(stop);",
+            "say": "Follow the link to Bus stop.",
+            "active": [
+              "bus"
+            ],
+            "pointer": [
+              "home",
+              "bus"
+            ],
+            "pointer_offset": -54,
+            "console": [
+              "Home",
+              "Bus stop"
+            ],
+            "move": {
+              "text": "Bus stop",
+              "from": "bus",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(stop);",
+            "say": "Follow the next link to College.",
+            "active": [
+              "college"
+            ],
+            "pointer": [
+              "bus",
+              "college"
+            ],
+            "pointer_offset": -54,
+            "console": [
+              "Home",
+              "Bus stop",
+              "College"
+            ],
+            "move": {
+              "text": "College",
+              "from": "college",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(stops.contains(\"College\"));",
+            "say": "contains finds College, so it returns true.",
+            "active": [
+              "college"
+            ],
+            "console": [
+              "Home",
+              "Bus stop",
+              "College",
+              "true"
+            ],
+            "move": {
+              "text": "true",
+              "from": "college",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "20-sets": [
+      {
+        "title": "A Set rejects duplicate registrations",
+        "subtitle": "LinkedHashSet preserves insertion order while keeping each registration ID unique.",
+        "source": "UniqueRegistration.java",
+        "caption": "S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.",
+        "items": [
+          {
+            "id": "input",
+            "label": "INCOMING ID",
+            "x": 0,
+            "y": 20,
+            "w": 255,
+            "h": 87,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "check",
+            "label": "MEMBERSHIP TEST",
+            "x": 315,
+            "y": 20,
+            "w": 280,
+            "h": 87,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "result",
+            "label": "add() RETURNS",
+            "x": 650,
+            "y": 20,
+            "w": 250,
+            "h": 87,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "e1",
+            "label": "first inserted",
+            "x": 175,
+            "y": 155,
+            "w": 240,
+            "h": 72,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "e2",
+            "label": "second inserted",
+            "x": 415,
+            "y": 155,
+            "w": 240,
+            "h": 72,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "size",
+            "label": "size()",
+            "x": 710,
+            "y": 155,
+            "w": 190,
+            "h": 72,
+            "kind": "box",
+            "tone": "blue",
+            "value": "0"
+          }
+        ],
+        "steps": [
+          {
+            "code": "Set<String> ids = new LinkedHashSet<>();",
+            "say": "The set begins empty.",
+            "active": [
+              "size"
+            ]
+          },
+          {
+            "code": "System.out.println(ids.add(\"S101\"));",
+            "say": "S101 is not present: insert it and return true.",
+            "set": {
+              "input": "S101",
+              "check": "Not present",
+              "result": "true",
+              "e1": "S101",
+              "size": "1"
+            },
+            "active": [
+              "e1",
+              "result"
+            ],
+            "console": [
+              "true"
+            ],
+            "move": {
+              "text": "S101",
+              "from": "input",
+              "to": "e1"
+            },
+            "line": 7,
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "System.out.println(ids.add(\"S102\"));",
+            "say": "S102 is new, so insert it after S101.",
+            "set": {
+              "input": "S102",
+              "check": "Not present",
+              "result": "true",
+              "e2": "S102",
+              "size": "2"
+            },
+            "active": [
+              "e2",
+              "result"
+            ],
+            "console": [
+              "true",
+              "true"
+            ],
+            "move": {
+              "text": "S102",
+              "from": "input",
+              "to": "e2"
+            },
+            "settle": [
+              "size"
+            ]
+          },
+          {
+            "code": "System.out.println(ids.add(\"S101\"));",
+            "say": "S101 reaches the membership check. It is already present.",
+            "set": {
+              "input": "S101",
+              "check": "Already present"
+            },
+            "active": [
+              "check",
+              "e1"
+            ],
+            "line": 9,
+            "move": {
+              "text": "S101",
+              "from": "input",
+              "to": "check"
+            }
+          },
+          {
+            "code": "System.out.println(ids.add(\"S101\"));",
+            "line": 9,
+            "say": "Reject the duplicate; add returns false and size stays 2.",
+            "set": {
+              "result": "false"
+            },
+            "active": [
+              "result"
+            ],
+            "move": {
+              "text": "false",
+              "from": "check",
+              "to": "result"
+            },
+            "console": [
+              "true",
+              "true",
+              "false"
+            ]
+          },
+          {
+            "code": "System.out.println(ids);",
+            "say": "LinkedHashSet displays unique IDs in insertion order.",
+            "active": [
+              "e1",
+              "e2"
+            ],
+            "console": [
+              "true",
+              "true",
+              "false",
+              "[S101, S102]"
+            ],
+            "move": {
+              "text": "[S101, S102]",
+              "from": [
+                415,
+                175
+              ],
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(\"Count: \" + ids.size());",
+            "say": "The duplicate never increased the count.",
+            "active": [
+              "size"
+            ],
+            "console": [
+              "true",
+              "true",
+              "false",
+              "[S101, S102]",
+              "Count: 2"
+            ],
+            "move": {
+              "text": "Count: 2",
+              "from": "size",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ],
+        "edges": [
+          [
+            "input",
+            "check"
+          ],
+          [
+            "check",
+            "result"
+          ]
+        ]
+      },
+      {
+        "title": "HashSet uniqueness and TreeSet ordering",
+        "subtitle": "HashSet has no promised iteration order. TreeSet sorts unique numbers by natural order.",
+        "source": "UniqueSortedMarks.java",
+        "caption": "HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.",
+        "items": [
+          {
+            "id": "input",
+            "label": "INCOMING MARK",
+            "x": 0,
+            "y": 20,
+            "w": 220,
+            "h": 85,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "hashframe",
+            "label": "HashSet · membership (unordered)",
+            "x": 280,
+            "y": 0,
+            "w": 620,
+            "h": 105,
+            "kind": "frame",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "h1",
+            "label": "member",
+            "x": 305,
+            "y": 39,
+            "w": 265,
+            "h": 54,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "h2",
+            "label": "member",
+            "x": 610,
+            "y": 39,
+            "w": 265,
+            "h": 54,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "sortedframe",
+            "label": "TreeSet · ascending iteration order",
+            "x": 0,
+            "y": 137,
+            "w": 900,
+            "h": 105,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "s1",
+            "label": "",
+            "x": 170,
+            "y": 179,
+            "w": 185,
+            "h": 51,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "s2",
+            "label": "",
+            "x": 355,
+            "y": 179,
+            "w": 185,
+            "h": 51,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "s3",
+            "label": "",
+            "x": 540,
+            "y": 179,
+            "w": 185,
+            "h": 51,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "seen.add(80);",
+            "say": "Add 80 to the HashSet.",
+            "set": {
+              "input": "80",
+              "h1": "80"
+            },
+            "active": [
+              "h1"
+            ],
+            "move": {
+              "text": "80",
+              "from": "input",
+              "to": "h1"
+            },
+            "line": 8
+          },
+          {
+            "code": "seen.add(60);",
+            "say": "Add 60 as a separate unique member.",
+            "set": {
+              "input": "60",
+              "h2": "60"
+            },
+            "active": [
+              "h2"
+            ],
+            "move": {
+              "text": "60",
+              "from": "input",
+              "to": "h2"
+            }
+          },
+          {
+            "code": "seen.add(80);",
+            "say": "The second 80 is rejected; there are still only two members.",
+            "set": {
+              "input": "80"
+            },
+            "active": [
+              "h1"
+            ],
+            "line": 10,
+            "move": {
+              "text": "80",
+              "from": "input",
+              "to": "h1"
+            }
+          },
+          {
+            "code": "System.out.println(seen.contains(60));",
+            "say": "60 is a member, so contains returns true.",
+            "active": [
+              "h2"
+            ],
+            "console": [
+              "true"
+            ],
+            "move": {
+              "text": "true",
+              "from": "h2",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(seen.size());",
+            "say": "Two unique values remain.",
+            "active": [
+              "h1",
+              "h2"
+            ],
+            "console": [
+              "true",
+              "2"
+            ],
+            "move": {
+              "text": "2",
+              "from": "hashframe",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "Set<Integer> sorted = new TreeSet<>(seen);",
+            "say": "Construct a TreeSet whose iteration order is 60, then 80.",
+            "set": {
+              "s1": "60",
+              "s2": "80"
+            },
+            "active": [
+              "s1",
+              "s2"
+            ],
+            "moves": [
+              {
+                "text": "60",
+                "from": "h2",
+                "to": "s1"
+              },
+              {
+                "text": "80",
+                "from": "h1",
+                "to": "s2"
+              }
+            ]
+          },
+          {
+            "code": "sorted.add(70);",
+            "say": "Insert the new value into its sorted position between 60 and 80.",
+            "set": {
+              "input": "70",
+              "s2": "70",
+              "s3": "80"
+            },
+            "active": [
+              "s2",
+              "s3"
+            ],
+            "moves": [
+              {
+                "text": "80",
+                "from": "s2",
+                "to": "s3"
+              },
+              {
+                "text": "70",
+                "from": "input",
+                "to": "s2"
+              }
+            ]
+          },
+          {
+            "code": "System.out.println(sorted);",
+            "say": "TreeSet's iteration order produces the ascending values.",
+            "active": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "console": [
+              "true",
+              "2",
+              "[60, 70, 80]"
+            ],
+            "move": {
+              "text": "[60, 70, 80]",
+              "from": "sortedframe",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "21-queues-deques": [
+      {
+        "title": "Ticket counter: FIFO queue",
+        "subtitle": "The leftmost slot is the front. offer adds at the rear; peek reads; poll removes the front.",
+        "source": "TicketCounter.java",
+        "caption": "Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.",
+        "items": [
+          {
+            "id": "arrival",
+            "label": "NEXT ARRIVAL",
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 65,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "service",
+            "label": "SERVICE COUNTER",
+            "x": 630,
+            "y": 0,
+            "w": 270,
+            "h": 65,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "label",
+            "label": "FRONT →",
+            "x": 0,
+            "y": 133,
+            "w": 150,
+            "h": 35,
+            "kind": "label",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "q0",
+            "label": "front",
+            "x": 150,
+            "y": 112,
+            "w": 210,
+            "h": 77,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "q1",
+            "label": "",
+            "x": 360,
+            "y": 112,
+            "w": 210,
+            "h": 77,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "q2",
+            "label": "",
+            "x": 570,
+            "y": 112,
+            "w": 210,
+            "h": 77,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "note",
+            "label": "Rear = last occupied slot · logical order, not ArrayDeque storage",
+            "x": 0,
+            "y": 210,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "Queue<String> waiting = new ArrayDeque<>();",
+            "say": "Begin with an empty queue."
+          },
+          {
+            "code": "waiting.offer(\"Anu\");",
+            "say": "Anu joins the empty queue at its front.",
+            "set": {
+              "arrival": "Anu",
+              "q0": "Anu"
+            },
+            "active": [
+              "q0"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "arrival",
+              "to": "q0"
+            }
+          },
+          {
+            "code": "waiting.offer(\"Ravi\");",
+            "say": "Ravi joins behind Anu at the rear.",
+            "set": {
+              "arrival": "Ravi",
+              "q1": "Ravi"
+            },
+            "active": [
+              "q1"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "arrival",
+              "to": "q1"
+            }
+          },
+          {
+            "code": "waiting.offer(\"Meera\");",
+            "say": "Meera joins behind Ravi.",
+            "set": {
+              "arrival": "Meera",
+              "q2": "Meera"
+            },
+            "active": [
+              "q2"
+            ],
+            "move": {
+              "text": "Meera",
+              "from": "arrival",
+              "to": "q2"
+            }
+          },
+          {
+            "code": "System.out.println(\"Next: \" + waiting.peek());",
+            "say": "peek reads Anu without removing the front element.",
+            "set": {
+              "service": "Next: Anu"
+            },
+            "active": [
+              "q0"
+            ],
+            "console": [
+              "Next: Anu"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "q0",
+              "to": "service"
+            },
+            "line": 10
+          },
+          {
+            "code": "System.out.println(\"Served: \" + waiting.poll());",
+            "say": "poll removes Anu. Ravi and Meera advance in the logical queue.",
+            "set": {
+              "service": "Served: Anu",
+              "q0": "Ravi",
+              "q1": "Meera",
+              "q2": "—"
+            },
+            "active": [
+              "q0",
+              "q1"
+            ],
+            "moves": [
+              {
+                "text": "Anu",
+                "from": "q0",
+                "to": "service"
+              },
+              {
+                "text": "Ravi",
+                "from": "q1",
+                "to": "q0"
+              },
+              {
+                "text": "Meera",
+                "from": "q2",
+                "to": "q1"
+              }
+            ],
+            "console": [
+              "Next: Anu",
+              "Served: Anu"
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "System.out.println(\"Next: \" + waiting.peek());",
+            "say": "Ravi is now the front. peek leaves Ravi in the queue.",
+            "set": {
+              "service": "Next: Ravi"
+            },
+            "active": [
+              "q0"
+            ],
+            "console": [
+              "Next: Anu",
+              "Served: Anu",
+              "Next: Ravi"
+            ],
+            "line": 12,
+            "move": {
+              "text": "Ravi",
+              "from": "q0",
+              "to": "service"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Undo stack and min-priority queue",
+        "subtitle": "Deque push/pop follows LIFO. The priority queue returns the smallest integer first; the heap view is illustrative.",
+        "source": "UndoAndPriority.java",
+        "caption": "Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.",
+        "items": [
+          {
+            "id": "stackframe",
+            "label": "Deque · stack (top first)",
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "top",
+            "label": "TOP",
+            "x": 25,
+            "y": 49,
+            "w": 340,
+            "h": 70,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "bottom",
+            "label": "BELOW",
+            "x": 25,
+            "y": 142,
+            "w": 340,
+            "h": 70,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "heapframe",
+            "label": "PriorityQueue · logical min-heap",
+            "x": 440,
+            "y": 0,
+            "w": 460,
+            "h": 242,
+            "kind": "frame",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "root",
+            "label": "min",
+            "x": 585,
+            "y": 41,
+            "w": 170,
+            "h": 70,
+            "kind": "cell",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "left",
+            "label": "child",
+            "x": 460,
+            "y": 164,
+            "w": 170,
+            "h": 70,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "right",
+            "label": "child",
+            "x": 710,
+            "y": 164,
+            "w": 170,
+            "h": 70,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "actions.push(\"Type name\");",
+            "say": "Push the first action to the top.",
+            "set": {
+              "top": "Type name"
+            },
+            "active": [
+              "top"
+            ],
+            "move": {
+              "text": "Type name",
+              "from": [
+                200,
+                25
+              ],
+              "to": "top"
+            }
+          },
+          {
+            "code": "actions.push(\"Type address\");",
+            "say": "Push Type address on top; Type name is below it.",
+            "set": {
+              "top": "Type address",
+              "bottom": "Type name"
+            },
+            "active": [
+              "top",
+              "bottom"
+            ],
+            "moves": [
+              {
+                "text": "Type name",
+                "from": "top",
+                "to": "bottom"
+              },
+              {
+                "text": "Type address",
+                "from": [
+                  200,
+                  25
+                ],
+                "to": "top"
+              }
+            ]
+          },
+          {
+            "code": "System.out.println(\"Undo: \" + actions.pop());",
+            "say": "Pop the top action, Type address. Type name becomes the top.",
+            "set": {
+              "top": "Type name",
+              "bottom": "—"
+            },
+            "active": [
+              "top"
+            ],
+            "moves": [
+              {
+                "text": "Type address",
+                "from": "top",
+                "to": [
+                  450,
+                  315
+                ]
+              },
+              {
+                "text": "Type name",
+                "from": "bottom",
+                "to": "top"
+              }
+            ],
+            "console": [
+              "Undo: Type address"
+            ]
+          },
+          {
+            "code": "priorities.offer(3);",
+            "say": "Insert 3 as the only priority element.",
+            "set": {
+              "root": "3"
+            },
+            "active": [
+              "root"
+            ],
+            "move": {
+              "text": "3",
+              "from": [
+                665,
+                25
+              ],
+              "to": "root"
+            }
+          },
+          {
+            "code": "priorities.offer(1);",
+            "say": "Insert 1; restore min-heap order so the smallest value is at the root.",
+            "set": {
+              "root": "1",
+              "left": "3"
+            },
+            "active": [
+              "root",
+              "left"
+            ],
+            "moves": [
+              {
+                "text": "3",
+                "from": "root",
+                "to": "left"
+              },
+              {
+                "text": "1",
+                "from": [
+                  805,
+                  25
+                ],
+                "to": "root"
+              }
+            ],
+            "edges": [
+              [
+                "root",
+                "left"
+              ]
+            ]
+          },
+          {
+            "code": "priorities.offer(2);",
+            "say": "Insert 2 as another child. The minimum remains 1.",
+            "set": {
+              "right": "2"
+            },
+            "active": [
+              "right"
+            ],
+            "edges": [
+              [
+                "root",
+                "left"
+              ],
+              [
+                "root",
+                "right"
+              ]
+            ],
+            "move": {
+              "text": "2",
+              "from": [
+                805,
+                25
+              ],
+              "to": "right"
+            }
+          },
+          {
+            "code": "System.out.println(priorities.poll());",
+            "say": "poll returns 1. Move 2 into the root to restore heap order.",
+            "set": {
+              "root": "2",
+              "right": "—"
+            },
+            "active": [
+              "root"
+            ],
+            "moves": [
+              {
+                "text": "1",
+                "from": "root",
+                "to": [
+                  450,
+                  315
+                ]
+              },
+              {
+                "text": "2",
+                "from": "right",
+                "to": "root"
+              }
+            ],
+            "console": [
+              "Undo: Type address",
+              "1"
+            ],
+            "edges": [
+              [
+                "root",
+                "left"
+              ]
+            ]
+          },
+          {
+            "code": "System.out.println(priorities.poll());",
+            "say": "poll returns 2; 3 is now the only remaining element.",
+            "set": {
+              "root": "3",
+              "left": "—"
+            },
+            "active": [
+              "root"
+            ],
+            "moves": [
+              {
+                "text": "2",
+                "from": "root",
+                "to": [
+                  450,
+                  315
+                ]
+              },
+              {
+                "text": "3",
+                "from": "left",
+                "to": "root"
+              }
+            ],
+            "console": [
+              "Undo: Type address",
+              "1",
+              "2"
+            ],
+            "edges": []
+          },
+          {
+            "code": "System.out.println(priorities.poll());",
+            "say": "poll returns 3. The priority queue is empty.",
+            "set": {
+              "root": "—"
+            },
+            "active": [
+              "root"
+            ],
+            "console": [
+              "Undo: Type address",
+              "1",
+              "2",
+              "3"
+            ],
+            "move": {
+              "text": "3",
+              "from": "root",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "22-maps": [
+      {
+        "title": "A Map connects a key to one value",
+        "subtitle": "A logical key-value directory, not HashMap bucket order. Reusing a key replaces its value.",
+        "source": "RollNumberDirectory.java",
+        "caption": "put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.",
+        "items": [
+          {
+            "id": "incoming",
+            "label": "put / get REQUEST",
+            "x": 0,
+            "y": 17,
+            "w": 300,
+            "h": 82,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "lookup",
+            "label": "OPERATION RESULT",
+            "x": 0,
+            "y": 151,
+            "w": 300,
+            "h": 82,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "k101",
+            "label": "KEY 101",
+            "x": 370,
+            "y": 22,
+            "w": 175,
+            "h": 72,
+            "kind": "box",
+            "tone": "amber",
+            "value": "101",
+            "hidden": true
+          },
+          {
+            "id": "v101",
+            "label": "VALUE",
+            "x": 560,
+            "y": 22,
+            "w": 340,
+            "h": 72,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "k102",
+            "label": "KEY 102",
+            "x": 370,
+            "y": 151,
+            "w": 175,
+            "h": 72,
+            "kind": "box",
+            "tone": "amber",
+            "value": "102",
+            "hidden": true
+          },
+          {
+            "id": "v102",
+            "label": "VALUE",
+            "x": 560,
+            "y": 151,
+            "w": 340,
+            "h": 72,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "students.put(101, \"Anu\");",
+            "say": "Associate key 101 with value Anu.",
+            "set": {
+              "incoming": "101 → Anu",
+              "v101": "Anu"
+            },
+            "active": [
+              "k101",
+              "v101"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "incoming",
+              "to": "v101"
+            },
+            "show": [
+              "k101",
+              "v101"
+            ],
+            "edges": [
+              [
+                "k101",
+                "v101"
+              ]
+            ]
+          },
+          {
+            "code": "students.put(102, \"Ravi\");",
+            "say": "Create a second mapping for key 102.",
+            "set": {
+              "incoming": "102 → Ravi",
+              "v102": "Ravi"
+            },
+            "active": [
+              "k102",
+              "v102"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "incoming",
+              "to": "v102"
+            },
+            "show": [
+              "k102",
+              "v102"
+            ],
+            "edges": [
+              [
+                "k101",
+                "v101"
+              ],
+              [
+                "k102",
+                "v102"
+              ]
+            ]
+          },
+          {
+            "code": "students.put(102, \"Ravindra\");",
+            "say": "Key 102 is already present. Replace its value, not the key.",
+            "set": {
+              "incoming": "102 → Ravindra",
+              "v102": "Ravindra"
+            },
+            "active": [
+              "k102",
+              "v102"
+            ],
+            "move": {
+              "text": "Ravindra",
+              "from": "incoming",
+              "to": "v102"
+            }
+          },
+          {
+            "code": "System.out.println(students.get(101));",
+            "say": "Look up key 101 and retrieve Anu.",
+            "set": {
+              "lookup": "Anu"
+            },
+            "active": [
+              "k101",
+              "v101"
+            ],
+            "console": [
+              "Anu"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "v101",
+              "to": "lookup"
+            }
+          },
+          {
+            "code": "System.out.println(students.get(102));",
+            "say": "Look up key 102 and retrieve the replacement value.",
+            "set": {
+              "lookup": "Ravindra"
+            },
+            "active": [
+              "k102",
+              "v102"
+            ],
+            "console": [
+              "Anu",
+              "Ravindra"
+            ],
+            "move": {
+              "text": "Ravindra",
+              "from": "v102",
+              "to": "lookup"
+            }
+          },
+          {
+            "code": "System.out.println(students.containsKey(105));",
+            "say": "No mapping has key 105, so containsKey returns false.",
+            "set": {
+              "incoming": "105",
+              "lookup": "false"
+            },
+            "active": [
+              "lookup"
+            ],
+            "console": [
+              "Anu",
+              "Ravindra",
+              "false"
+            ],
+            "move": {
+              "text": "false",
+              "from": "incoming",
+              "to": "lookup"
+            }
+          },
+          {
+            "code": "System.out.println(students.size());",
+            "say": "There are only two unique keys in the map.",
+            "set": {
+              "lookup": "2"
+            },
+            "active": [
+              "lookup"
+            ],
+            "console": [
+              "Anu",
+              "Ravindra",
+              "false",
+              "2"
+            ],
+            "move": {
+              "text": "2",
+              "from": "lookup",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Frequency counting with a LinkedHashMap",
+        "subtitle": "Read each word in order, get its previous count (or zero), and write old + 1 back to the same key.",
+        "source": "WordFrequency.java",
+        "caption": "java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.",
+        "items": [
+          {
+            "id": "w0",
+            "label": "[0]",
+            "x": 0,
+            "y": 26,
+            "w": 170,
+            "h": 62,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "java"
+          },
+          {
+            "id": "w1",
+            "label": "[1]",
+            "x": 170,
+            "y": 26,
+            "w": 170,
+            "h": 62,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "python"
+          },
+          {
+            "id": "w2",
+            "label": "[2]",
+            "x": 340,
+            "y": 26,
+            "w": 170,
+            "h": 62,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "java"
+          },
+          {
+            "id": "w3",
+            "label": "[3]",
+            "x": 510,
+            "y": 26,
+            "w": 170,
+            "h": 62,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "sql"
+          },
+          {
+            "id": "old",
+            "label": "int old",
+            "x": 710,
+            "y": 26,
+            "w": 190,
+            "h": 62,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "java",
+            "label": "KEY java",
+            "x": 0,
+            "y": 155,
+            "w": 280,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "py",
+            "label": "KEY python",
+            "x": 310,
+            "y": 155,
+            "w": 280,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "sql",
+            "label": "KEY sql",
+            "x": 620,
+            "y": 155,
+            "w": 280,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "int old = count.getOrDefault(word, 0);",
+            "say": "Read java at index 0. The key is absent, so old is zero.",
+            "set": {
+              "old": "0"
+            },
+            "active": [
+              "w0",
+              "old"
+            ],
+            "move": {
+              "text": "0",
+              "from": "w0",
+              "to": "old"
+            }
+          },
+          {
+            "code": "count.put(word, old + 1);",
+            "say": "Create the java mapping with count 1.",
+            "set": {
+              "java": "1"
+            },
+            "active": [
+              "java"
+            ],
+            "pointer": [
+              "w0",
+              "w0"
+            ],
+            "pointer_offset": -42,
+            "move": {
+              "text": "1",
+              "from": "old",
+              "to": "java"
+            },
+            "show": [
+              "java"
+            ]
+          },
+          {
+            "code": "int old = count.getOrDefault(word, 0);",
+            "say": "Read python at index 1; old defaults to zero.",
+            "set": {
+              "old": "0"
+            },
+            "active": [
+              "w1",
+              "old"
+            ],
+            "pointer": [
+              "w0",
+              "w1"
+            ],
+            "pointer_offset": -42,
+            "move": {
+              "text": "0",
+              "from": "w1",
+              "to": "old"
+            }
+          },
+          {
+            "code": "count.put(word, old + 1);",
+            "say": "Create python with count 1.",
+            "set": {
+              "py": "1"
+            },
+            "active": [
+              "py"
+            ],
+            "move": {
+              "text": "1",
+              "from": "old",
+              "to": "py"
+            },
+            "show": [
+              "py"
+            ]
+          },
+          {
+            "code": "int old = count.getOrDefault(word, 0);",
+            "say": "java appears again. Read the existing count of 1.",
+            "set": {
+              "old": "1"
+            },
+            "active": [
+              "w2",
+              "java",
+              "old"
+            ],
+            "pointer": [
+              "w1",
+              "w2"
+            ],
+            "pointer_offset": -42,
+            "move": {
+              "text": "1",
+              "from": "java",
+              "to": "old"
+            }
+          },
+          {
+            "code": "count.put(word, old + 1);",
+            "say": "Update the existing java entry to 2; no new key is created.",
+            "set": {
+              "java": "2"
+            },
+            "active": [
+              "java"
+            ],
+            "move": {
+              "text": "2",
+              "from": "old",
+              "to": "java"
+            }
+          },
+          {
+            "code": "int old = count.getOrDefault(word, 0);",
+            "say": "Read sql, a new key; old is zero.",
+            "set": {
+              "old": "0"
+            },
+            "active": [
+              "w3",
+              "old"
+            ],
+            "pointer": [
+              "w2",
+              "w3"
+            ],
+            "pointer_offset": -42,
+            "move": {
+              "text": "0",
+              "from": "w3",
+              "to": "old"
+            }
+          },
+          {
+            "code": "count.put(word, old + 1);",
+            "say": "Create sql with count 1.",
+            "set": {
+              "sql": "1"
+            },
+            "active": [
+              "sql"
+            ],
+            "move": {
+              "text": "1",
+              "from": "old",
+              "to": "sql"
+            },
+            "show": [
+              "sql"
+            ]
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \": \" + entry.getValue());",
+            "say": "Iterate the first inserted key, java.",
+            "active": [
+              "java"
+            ],
+            "console": [
+              "java: 2"
+            ],
+            "move": {
+              "text": "java: 2",
+              "from": "java",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \": \" + entry.getValue());",
+            "say": "Next comes python.",
+            "active": [
+              "py"
+            ],
+            "console": [
+              "java: 2",
+              "python: 1"
+            ],
+            "move": {
+              "text": "python: 1",
+              "from": "py",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \": \" + entry.getValue());",
+            "say": "Finally, print sql.",
+            "active": [
+              "sql"
+            ],
+            "console": [
+              "java: 2",
+              "python: 1",
+              "sql: 1"
+            ],
+            "move": {
+              "text": "sql: 1",
+              "from": "sql",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "23-iterate-and-sort": [
+      {
+        "title": "Iterator: remove safely while traversing",
+        "subtitle": "Iterator.next visits each element; iterator.remove removes the last returned element without breaking iteration.",
+        "source": "RemoveWithdrawn.java",
+        "caption": "Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].",
+        "items": [
+          {
+            "id": "it",
+            "label": "ITERATOR · last returned",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 64,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "c0",
+            "label": "[0]",
+            "x": 100,
+            "y": 115,
+            "w": 230,
+            "h": 75,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "Ravi"
+          },
+          {
+            "id": "c1",
+            "label": "[1]",
+            "x": 330,
+            "y": 115,
+            "w": 230,
+            "h": 75,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "Anu"
+          },
+          {
+            "id": "c2",
+            "label": "[2]",
+            "x": 560,
+            "y": 115,
+            "w": 230,
+            "h": 75,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "Meera"
+          },
+          {
+            "id": "note",
+            "label": "Logical indexed list positions",
+            "x": 0,
+            "y": 210,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "Iterator<String> it = names.iterator();",
+            "say": "Create an iterator positioned before the first element.",
+            "set": {
+              "it": "Before index 0"
+            },
+            "active": [
+              "it"
+            ]
+          },
+          {
+            "code": "if (it.next().equals(\"Ravi\")) {",
+            "say": "next returns Ravi and equals matches the withdrawn name.",
+            "set": {
+              "it": "Ravi"
+            },
+            "active": [
+              "c0",
+              "it"
+            ],
+            "pointer": [
+              "c0",
+              "c0"
+            ],
+            "pointer_offset": -49,
+            "move": {
+              "text": "Ravi",
+              "from": "c0",
+              "to": "it"
+            }
+          },
+          {
+            "code": "it.remove();",
+            "say": "Remove the last returned element through the iterator; Anu and Meera shift left.",
+            "set": {
+              "c0": "Anu",
+              "c1": "Meera",
+              "c2": "—",
+              "it": "After remove"
+            },
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "moves": [
+              {
+                "text": "Ravi",
+                "from": "c0",
+                "to": [
+                  750,
+                  20
+                ]
+              },
+              {
+                "text": "Anu",
+                "from": "c1",
+                "to": "c0"
+              },
+              {
+                "text": "Meera",
+                "from": "c2",
+                "to": "c1"
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "if (it.next().equals(\"Ravi\")) {",
+            "say": "Continue iteration: Anu is not Ravi, so keep it.",
+            "set": {
+              "it": "Anu"
+            },
+            "active": [
+              "c0"
+            ],
+            "pointer": [
+              "c0",
+              "c0"
+            ],
+            "pointer_offset": -49,
+            "move": {
+              "text": "Anu",
+              "from": "c0",
+              "to": "it"
+            }
+          },
+          {
+            "code": "if (it.next().equals(\"Ravi\")) {",
+            "say": "Next is Meera; no removal is needed. Iteration ends afterward.",
+            "set": {
+              "it": "Meera"
+            },
+            "active": [
+              "c1"
+            ],
+            "pointer": [
+              "c0",
+              "c1"
+            ],
+            "pointer_offset": -49,
+            "move": {
+              "text": "Meera",
+              "from": "c1",
+              "to": "it"
+            }
+          },
+          {
+            "code": "Collections.sort(names);",
+            "say": "Sort the remaining names in natural order; they are already ordered.",
+            "set": {
+              "it": "Sorted"
+            },
+            "active": [
+              "c0",
+              "c1"
+            ]
+          },
+          {
+            "code": "System.out.println(names);",
+            "say": "Print the final list.",
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "console": [
+              "[Anu, Meera]"
+            ],
+            "move": {
+              "text": "[Anu, Meera]",
+              "from": [
+                450,
+                150
+              ],
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Sort the same objects by two different rules",
+        "subtitle": "Candidate.compareTo orders by name; a Comparator orders by descending marks. Only list positions change.",
+        "source": "SortCandidates.java",
+        "caption": "Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).",
+        "items": [
+          {
+            "id": "rule",
+            "label": "SORT RULE",
+            "x": 200,
+            "y": 0,
+            "w": 500,
+            "h": 65,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Insertion order"
+          },
+          {
+            "id": "c0",
+            "label": "[0] · candidate reference",
+            "x": 80,
+            "y": 119,
+            "w": 370,
+            "h": 84,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "c1",
+            "label": "[1] · candidate reference",
+            "x": 450,
+            "y": 119,
+            "w": 370,
+            "h": 84,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "note",
+            "label": "Object fields do not change when their references change order.",
+            "x": 0,
+            "y": 214,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "candidates.add(new Candidate(\"Ravi\", 90));",
+            "say": "Add a reference to Ravi's Candidate object at index 0.",
+            "set": {
+              "c0": "Ravi: 90"
+            },
+            "active": [
+              "c0"
+            ],
+            "move": {
+              "text": "Ravi: 90",
+              "from": "rule",
+              "to": "c0"
+            }
+          },
+          {
+            "code": "candidates.add(new Candidate(\"Anu\", 85));",
+            "say": "Append a reference to Anu's Candidate object at index 1.",
+            "set": {
+              "c1": "Anu: 85"
+            },
+            "active": [
+              "c1"
+            ],
+            "move": {
+              "text": "Anu: 85",
+              "from": "rule",
+              "to": "c1"
+            }
+          },
+          {
+            "code": "Collections.sort(candidates);",
+            "say": "compareTo orders by name: Anu comes before Ravi.",
+            "set": {
+              "rule": "Comparable · name",
+              "c0": "Anu: 85",
+              "c1": "Ravi: 90"
+            },
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "moves": [
+              {
+                "text": "Anu: 85",
+                "from": "c1",
+                "to": "c0",
+                "via": [
+                  450,
+                  92
+                ]
+              },
+              {
+                "text": "Ravi: 90",
+                "from": "c0",
+                "to": "c1",
+                "via": [
+                  450,
+                  225
+                ]
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "System.out.println(candidates);",
+            "say": "Print the name-ordered list.",
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "console": [
+              "[Anu: 85, Ravi: 90]"
+            ],
+            "line": 29,
+            "move": {
+              "text": "[Anu: 85, Ravi: 90]",
+              "from": [
+                450,
+                155
+              ],
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "Comparator<Candidate> byMarks = (a, b) -> Integer.compare(b.marks, a.marks);",
+            "say": "Create a separate comparator for higher marks first.",
+            "set": {
+              "rule": "Comparator · marks ↓"
+            },
+            "active": [
+              "rule"
+            ]
+          },
+          {
+            "code": "candidates.sort(byMarks);",
+            "say": "90 is greater than 85, so Ravi moves ahead of Anu.",
+            "set": {
+              "c0": "Ravi: 90",
+              "c1": "Anu: 85"
+            },
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "moves": [
+              {
+                "text": "Ravi: 90",
+                "from": "c1",
+                "to": "c0",
+                "via": [
+                  450,
+                  92
+                ]
+              },
+              {
+                "text": "Anu: 85",
+                "from": "c0",
+                "to": "c1",
+                "via": [
+                  450,
+                  225
+                ]
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "System.out.println(candidates);",
+            "say": "Print the descending-marks order.",
+            "active": [
+              "c0",
+              "c1"
+            ],
+            "console": [
+              "[Anu: 85, Ravi: 90]",
+              "[Ravi: 90, Anu: 85]"
+            ],
+            "line": 32,
+            "move": {
+              "text": "[Ravi: 90, Anu: 85]",
+              "from": [
+                450,
+                155
+              ],
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "24-mini-project": [
+      {
+        "title": "Student Registry: three collections, three jobs",
+        "subtitle": "Map stores Learners by roll number, Set records unique attendance, and a List copy is sorted for ranking.",
+        "source": "StudentRegistry.java",
+        "caption": "Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.",
+        "items": [
+          {
+            "id": "maplabel",
+            "label": "Map<Integer, Learner> · registry",
+            "x": 0,
+            "y": 0,
+            "w": 900,
+            "h": 24,
+            "kind": "label",
+            "tone": "blue",
+            "value": ""
+          },
+          {
+            "id": "map1",
+            "label": "Roll 101",
+            "x": 0,
+            "y": 37,
+            "w": 290,
+            "h": 47,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "map2",
+            "label": "Roll 102",
+            "x": 305,
+            "y": 37,
+            "w": 290,
+            "h": 47,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "map3",
+            "label": "Roll 103",
+            "x": 610,
+            "y": 37,
+            "w": 290,
+            "h": 47,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "setlabel",
+            "label": "Set<Integer> · attendance",
+            "x": 0,
+            "y": 95,
+            "w": 900,
+            "h": 22,
+            "kind": "label",
+            "tone": "amber",
+            "value": ""
+          },
+          {
+            "id": "p1",
+            "label": "Attendance ID",
+            "x": 0,
+            "y": 119,
+            "w": 280,
+            "h": 56,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "p2",
+            "label": "Attendance ID",
+            "x": 305,
+            "y": 119,
+            "w": 280,
+            "h": 56,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "status",
+            "label": "RESULT",
+            "x": 610,
+            "y": 120,
+            "w": 290,
+            "h": 56,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "ranklabel",
+            "label": "List<Learner> · ranked copy",
+            "x": 0,
+            "y": 176,
+            "w": 900,
+            "h": 22,
+            "kind": "label",
+            "tone": "purple",
+            "value": ""
+          },
+          {
+            "id": "r1",
+            "label": "",
+            "x": 0,
+            "y": 202,
+            "w": 290,
+            "h": 40,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "r2",
+            "label": "",
+            "x": 305,
+            "y": 202,
+            "w": 290,
+            "h": 40,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "r3",
+            "label": "",
+            "x": 610,
+            "y": 202,
+            "w": 290,
+            "h": 40,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "registry.register(new Learner(101, \"Anu\", 78));",
+            "say": "Validate the Learner and register key 101 with Anu, 78.",
+            "set": {
+              "map1": "Anu · 78",
+              "status": "Registered"
+            },
+            "active": [
+              "map1"
+            ],
+            "move": {
+              "text": "Anu · 78",
+              "from": [
+                145,
+                10
+              ],
+              "to": "map1"
+            }
+          },
+          {
+            "code": "registry.register(new Learner(102, \"Ravi\", 92));",
+            "say": "Register a second Learner, keyed by roll 102.",
+            "set": {
+              "map2": "Ravi · 92"
+            },
+            "active": [
+              "map2"
+            ],
+            "move": {
+              "text": "Ravi · 92",
+              "from": [
+                450,
+                10
+              ],
+              "to": "map2"
+            }
+          },
+          {
+            "code": "registry.register(new Learner(103, \"Meera\", 85));",
+            "say": "Register Meera at key 103.",
+            "set": {
+              "map3": "Meera · 85"
+            },
+            "active": [
+              "map3"
+            ],
+            "move": {
+              "text": "Meera · 85",
+              "from": [
+                755,
+                10
+              ],
+              "to": "map3"
+            }
+          },
+          {
+            "code": "System.out.println(\"Find: \" + registry.find(102));",
+            "say": "Find roll 102 in the map and return its Learner.",
+            "active": [
+              "map2"
+            ],
+            "console": [
+              "Find: 102 - Ravi - 92"
+            ],
+            "move": {
+              "text": "102 - Ravi - 92",
+              "from": "map2",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "if (students.containsKey(student.getRollNo())) return false;",
+            "say": "The second attempt to register roll 101 returns false; the map is unchanged.",
+            "set": {
+              "status": "Duplicate → false"
+            },
+            "active": [
+              "map1",
+              "status"
+            ],
+            "move": {
+              "text": "false",
+              "from": "map1",
+              "to": "status"
+            }
+          },
+          {
+            "code": "System.out.println(\"Registered again: \"",
+            "say": "The caller prints the false return value of the repeat registration.",
+            "active": [
+              "status"
+            ],
+            "move": {
+              "text": "Registered again: false",
+              "from": "status",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Find: 102 - Ravi - 92",
+              "Registered again: false"
+            ]
+          },
+          {
+            "code": "registry.markPresent(101);",
+            "say": "101 is registered, so add it to the attendance set.",
+            "set": {
+              "p1": "101",
+              "status": "Present: 1"
+            },
+            "active": [
+              "p1"
+            ],
+            "move": {
+              "text": "101",
+              "from": "map1",
+              "to": "p1"
+            },
+            "line": 70
+          },
+          {
+            "code": "registry.markPresent(102);",
+            "say": "102 is also registered and becomes the second unique attendee.",
+            "set": {
+              "p2": "102",
+              "status": "Present: 2"
+            },
+            "active": [
+              "p2"
+            ],
+            "move": {
+              "text": "102",
+              "from": "map2",
+              "to": "p2"
+            }
+          },
+          {
+            "code": "registry.markPresent(101);",
+            "say": "101 is already present. The Set rejects the duplicate.",
+            "set": {
+              "status": "Duplicate → false"
+            },
+            "active": [
+              "p1",
+              "status"
+            ],
+            "move": {
+              "text": "101",
+              "from": "map1",
+              "to": "p1"
+            },
+            "line": 72
+          },
+          {
+            "code": "System.out.println(\"Present: \" + registry.presentCount());",
+            "say": "Only two unique roll numbers are present.",
+            "set": {
+              "status": "Present: 2"
+            },
+            "active": [
+              "status"
+            ],
+            "console": [
+              "Find: 102 - Ravi - 92",
+              "Registered again: false",
+              "Present: 2"
+            ],
+            "move": {
+              "text": "Present: 2",
+              "from": "status",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "List<Learner> result = new ArrayList<>(students.values());",
+            "say": "Copy the map values to a separate list in insertion order.",
+            "set": {
+              "r1": "Anu · 78",
+              "r2": "Ravi · 92",
+              "r3": "Meera · 85"
+            },
+            "active": [
+              "r1",
+              "r2",
+              "r3"
+            ],
+            "moves": [
+              {
+                "text": "Anu · 78",
+                "from": "map1",
+                "to": "r1"
+              },
+              {
+                "text": "Ravi · 92",
+                "from": "map2",
+                "to": "r2"
+              },
+              {
+                "text": "Meera · 85",
+                "from": "map3",
+                "to": "r3"
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "result.sort(Comparator.comparingInt(Learner::getMarks).reversed());",
+            "say": "Sort the list copy by marks descending; the map and attendance stay unchanged.",
+            "set": {
+              "r1": "Ravi · 92",
+              "r2": "Meera · 85",
+              "r3": "Anu · 78"
+            },
+            "active": [
+              "r1",
+              "r2",
+              "r3"
+            ],
+            "moves": [
+              {
+                "text": "Ravi · 92",
+                "from": "r2",
+                "to": "r1",
+                "via": [
+                  300,
+                  195
+                ]
+              },
+              {
+                "text": "Meera · 85",
+                "from": "r3",
+                "to": "r2",
+                "via": [
+                  600,
+                  195
+                ]
+              },
+              {
+                "text": "Anu · 78",
+                "from": "r1",
+                "to": "r3",
+                "via": [
+                  450,
+                  194
+                ]
+              }
+            ],
+            "seconds": 3
+          },
+          {
+            "code": "System.out.println(student);",
+            "say": "Print the highest-scoring student first.",
+            "active": [
+              "r1"
+            ],
+            "console": [
+              "Find: 102 - Ravi - 92",
+              "Registered again: false",
+              "Present: 2",
+              "102 - Ravi - 92"
+            ],
+            "move": {
+              "text": "102 - Ravi - 92",
+              "from": "r1",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(student);",
+            "say": "Print the next student: Meera.",
+            "active": [
+              "r2"
+            ],
+            "console": [
+              "Find: 102 - Ravi - 92",
+              "Registered again: false",
+              "Present: 2",
+              "102 - Ravi - 92",
+              "103 - Meera - 85"
+            ],
+            "move": {
+              "text": "103 - Meera - 85",
+              "from": "r2",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(student);",
+            "say": "Print the last ranked student: Anu.",
+            "active": [
+              "r3"
+            ],
+            "console": [
+              "Registered again: false",
+              "Present: 2",
+              "102 - Ravi - 92",
+              "103 - Meera - 85",
+              "101 - Anu - 78"
+            ],
+            "move": {
+              "text": "101 - Anu - 78",
+              "from": "r3",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Canteen orders become a frequency report",
+        "subtitle": "Each order updates one key in a LinkedHashMap; the report follows first-insertion order.",
+        "source": "CanteenFrequency.java",
+        "caption": "Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.",
+        "items": [
+          {
+            "id": "a0",
+            "label": "[0]",
+            "x": 40,
+            "y": 30,
+            "w": 205,
+            "h": 65,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "Tea"
+          },
+          {
+            "id": "a1",
+            "label": "[1]",
+            "x": 245,
+            "y": 30,
+            "w": 205,
+            "h": 65,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "Coffee"
+          },
+          {
+            "id": "a2",
+            "label": "[2]",
+            "x": 450,
+            "y": 30,
+            "w": 205,
+            "h": 65,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "Tea"
+          },
+          {
+            "id": "a3",
+            "label": "[3]",
+            "x": 655,
+            "y": 30,
+            "w": 205,
+            "h": 65,
+            "kind": "cell",
+            "tone": "blue",
+            "value": "Juice"
+          },
+          {
+            "id": "tea",
+            "label": "KEY Tea",
+            "x": 0,
+            "y": 151,
+            "w": 280,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "coffee",
+            "label": "KEY Coffee",
+            "x": 310,
+            "y": 151,
+            "w": 280,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "juice",
+            "label": "KEY Juice",
+            "x": 620,
+            "y": 151,
+            "w": 280,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "counts.put(order, counts.getOrDefault(order, 0) + 1);",
+            "say": "Read Tea. The absent count defaults to zero; store 1.",
+            "set": {
+              "tea": "1"
+            },
+            "active": [
+              "a0",
+              "tea"
+            ],
+            "pointer": [
+              "a0",
+              "a0"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "1",
+              "from": "a0",
+              "to": "tea"
+            },
+            "show": [
+              "tea"
+            ]
+          },
+          {
+            "code": "counts.put(order, counts.getOrDefault(order, 0) + 1);",
+            "say": "Read Coffee and create its count of 1.",
+            "set": {
+              "coffee": "1"
+            },
+            "active": [
+              "a1",
+              "coffee"
+            ],
+            "pointer": [
+              "a0",
+              "a1"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "1",
+              "from": "a1",
+              "to": "coffee"
+            },
+            "show": [
+              "coffee"
+            ]
+          },
+          {
+            "code": "counts.put(order, counts.getOrDefault(order, 0) + 1);",
+            "say": "Tea appears a second time. Update its existing count to 2.",
+            "set": {
+              "tea": "2"
+            },
+            "active": [
+              "a2",
+              "tea"
+            ],
+            "pointer": [
+              "a1",
+              "a2"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "2",
+              "from": "a2",
+              "to": "tea"
+            }
+          },
+          {
+            "code": "counts.put(order, counts.getOrDefault(order, 0) + 1);",
+            "say": "Juice is new, so create its count of 1.",
+            "set": {
+              "juice": "1"
+            },
+            "active": [
+              "a3",
+              "juice"
+            ],
+            "pointer": [
+              "a2",
+              "a3"
+            ],
+            "pointer_offset": -45,
+            "move": {
+              "text": "1",
+              "from": "a3",
+              "to": "juice"
+            },
+            "show": [
+              "juice"
+            ]
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \" x \" + entry.getValue());",
+            "say": "Report Tea and its total count.",
+            "active": [
+              "tea"
+            ],
+            "console": [
+              "Tea x 2"
+            ],
+            "move": {
+              "text": "Tea x 2",
+              "from": "tea",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \" x \" + entry.getValue());",
+            "say": "Print Coffee's frequency next.",
+            "active": [
+              "coffee"
+            ],
+            "console": [
+              "Tea x 2",
+              "Coffee x 1"
+            ],
+            "move": {
+              "text": "Coffee x 1",
+              "from": "coffee",
+              "to": [
+                450,
+                315
+              ]
+            }
+          },
+          {
+            "code": "System.out.println(entry.getKey() + \" x \" + entry.getValue());",
+            "say": "Print Juice's frequency to complete the report.",
+            "active": [
+              "juice"
+            ],
+            "console": [
+              "Tea x 2",
+              "Coffee x 1",
+              "Juice x 1"
+            ],
+            "move": {
+              "text": "Juice x 1",
+              "from": "juice",
+              "to": [
+                450,
+                315
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

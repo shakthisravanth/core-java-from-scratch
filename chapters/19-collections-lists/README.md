@@ -7,9 +7,9 @@
 An attendance system does not know how many students will arrive today. If you used an array of size 20, the twenty-first student would be a problem. A collection can manage a changing group of values.
 
 <!-- course-visual:start -->
-![A List supports positional access, insertions, replacements, removals and duplicates.](../../assets/diagrams/19-collections-lists.svg)
+![add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].](../../assets/diagrams/19-collections-lists.svg)
 
-**Follow the visual:** A List supports positional access, insertions, replacements, removals and duplicates.
+**Follow the execution:** add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].
 <!-- course-visual:end -->
 
 ### Understand the family first
@@ -94,6 +94,12 @@ Adding at index 1 shifts subsequent elements. set replaces an element. remove by
 ### Example 2: TravelRoute
 
 **Source:** [TravelRoute.java](examples/TravelRoute.java)
+
+<!-- course-visual-example-2:start -->
+![Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.](../../assets/diagrams/19-collections-lists-example-2.svg)
+
+**Follow the execution:** Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.
+<!-- course-visual-example-2:end -->
 
 #### TravelRoute.java
 

@@ -7,9 +7,9 @@
 Think about the student admission form used in a college. The form has a common design: name, roll number and course. Every student has different values. A class describes the design; each student admitted is a separate object.
 
 <!-- course-visual:start -->
-![Both objects share the class definition, but each stores its own state.](../../assets/diagrams/09-classes-objects.svg)
+![new Student creates two distinct objects. Each introduce call reads the fields of its receiver.](../../assets/diagrams/09-classes-objects.svg)
 
-**Follow the visual:** Both objects share the class definition, but each stores its own state.
+**Follow the execution:** new Student creates two distinct objects. Each introduce call reads the fields of its receiver.
 <!-- course-visual:end -->
 
 ### From class to object
@@ -78,6 +78,12 @@ new creates two different Student objects. Each constructor gives that object's 
 ### Example 2: BankAccountReference
 
 **Source:** [BankAccountReference.java](examples/BankAccountReference.java)
+
+<!-- course-visual-example-2:start -->
+![b = a does not create another object; depositing through b changes the balance observed through a.](../../assets/diagrams/09-classes-objects-example-2.svg)
+
+**Follow the execution:** b = a does not create another object; depositing through b changes the balance observed through a.
+<!-- course-visual-example-2:end -->
 
 #### BankAccountReference.java
 

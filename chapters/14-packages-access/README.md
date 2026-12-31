@@ -7,9 +7,9 @@
 A college keeps student files, staff files and accounts files in separate sections. Large Java applications organise related classes in packages in much the same way. Packages help avoid naming conflicts and control accessibility.
 
 <!-- course-visual:start -->
-![Packages organize types; access modifiers control which members may be reached.](../../assets/diagrams/14-packages-access.svg)
+![The import resolves Course from training; its private name is initialized inside Course and read through display().](../../assets/diagrams/14-packages-access.svg)
 
-**Follow the visual:** Packages organize types; access modifiers control which members may be reached.
+**Follow the execution:** The import resolves Course from training; its private name is initialized inside Course and read through display().
 <!-- course-visual:end -->
 
 ### Organising source files
@@ -88,6 +88,12 @@ Course lives in the training package. The public constructor and method allow th
 ### Example 2: AccessDemo
 
 **Source:** [AccessDemo.java](examples/AccessDemo.java)
+
+<!-- course-visual-example-2:start -->
+![AccessDemo reads department directly and obtains the private secret only through getSecret().](../../assets/diagrams/14-packages-access-example-2.svg)
+
+**Follow the execution:** AccessDemo reads department directly and obtains the private secret only through getSecret().
+<!-- course-visual-example-2:end -->
 
 #### AccessDemo.java
 

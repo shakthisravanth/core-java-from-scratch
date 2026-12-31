@@ -7,9 +7,9 @@
 Imagine a video application playing a video while downloading the next part and responding to a pause button. These activities can make progress concurrently. A thread is a path of execution inside a process.
 
 <!-- course-visual:start -->
-![start creates a new execution path; join waits for that path to finish.](../../assets/diagrams/17-threads.svg)
+![main starts worker, joins it, and prints Main continues only after the worker has completed.](../../assets/diagrams/17-threads.svg)
 
-**Follow the visual:** start creates a new execution path; join waits for that path to finish.
+**Follow the execution:** main starts worker, joins it, and prints Main continues only after the worker has completed.
 <!-- course-visual:end -->
 
 ### Process, thread and concurrency
@@ -75,6 +75,12 @@ start launches the worker. join ensures the download message is printed before m
 ### Example 2: SharedCounter
 
 **Source:** [SharedCounter.java](examples/SharedCounter.java)
+
+<!-- course-visual-example-2:start -->
+![The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.](../../assets/diagrams/17-threads-example-2.svg)
+
+**Follow the execution:** The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.
+<!-- course-visual-example-2:end -->
 
 #### SharedCounter.java
 

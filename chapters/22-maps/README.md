@@ -7,9 +7,9 @@
 A college needs to find a student's name using their unique roll number. If you search every name in a long list each time, that is unnecessary work. A Map lets you associate a key with a value.
 
 <!-- course-visual:start -->
-![A Map associates unique keys with values. Updating a key replaces its value.](../../assets/diagrams/22-maps.svg)
+![put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.](../../assets/diagrams/22-maps.svg)
 
-**Follow the visual:** A Map associates unique keys with values. Updating a key replaces its value.
+**Follow the execution:** put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.
 <!-- course-visual:end -->
 
 ### Think in key → value pairs
@@ -83,6 +83,12 @@ false
 ### Example 2: WordFrequency
 
 **Source:** [WordFrequency.java](examples/WordFrequency.java)
+
+<!-- course-visual-example-2:start -->
+![java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.](../../assets/diagrams/22-maps-example-2.svg)
+
+**Follow the execution:** java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.
+<!-- course-visual-example-2:end -->
 
 #### WordFrequency.java
 

@@ -7,9 +7,9 @@
 Different notification types send messages in different ways. An email notification and an SMS notification both send, but the actual work is different. One common reference type can represent either kind of notification.
 
 <!-- course-visual:start -->
-![An overridden instance method is selected using the runtime object's type.](../../assets/diagrams/12-polymorphism.svg)
+![n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.](../../assets/diagrams/12-polymorphism.svg)
 
-**Follow the visual:** An overridden instance method is selected using the runtime object's type.
+**Follow the execution:** n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.
 <!-- course-visual:end -->
 
 ### Same operation, different implementation
@@ -88,6 +88,12 @@ The reference type is Notification, but at runtime the actual object determines 
 ### Example 2: ProductDescription
 
 **Source:** [ProductDescription.java](examples/ProductDescription.java)
+
+<!-- course-visual-example-2:start -->
+![println(item) uses the Item's toString result, Notebook costs 50.](../../assets/diagrams/12-polymorphism-example-2.svg)
+
+**Follow the execution:** println(item) uses the Item's toString result, Notebook costs 50.
+<!-- course-visual-example-2:end -->
 
 #### ProductDescription.java
 

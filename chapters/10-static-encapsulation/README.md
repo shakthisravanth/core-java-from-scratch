@@ -7,9 +7,9 @@
 Every student has an individual admission number, but the college may want one shared count of total admissions. Similarly, a wallet has a balance, but allowing anyone to change it to -500 is a bad design. These two situations introduce static and encapsulation.
 
 <!-- course-visual:start -->
-![Use static for genuinely shared class state, not for every field. Protect object state with encapsulation.](../../assets/diagrams/10-static-encapsulation.svg)
+![Both constructor calls increment the same static count. The names remain separate.](../../assets/diagrams/10-static-encapsulation.svg)
 
-**Follow the visual:** Use static for genuinely shared class state, not for every field. Protect object state with encapsulation.
+**Follow the execution:** Both constructor calls increment the same static count. The names remain separate.
 <!-- course-visual:end -->
 
 ### Instance vs static
@@ -78,6 +78,12 @@ Names belong to individual objects. count is shared and increases whenever this 
 ### Example 2: WalletDemo
 
 **Source:** [WalletDemo.java](examples/WalletDemo.java)
+
+<!-- course-visual-example-2:start -->
+![deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.](../../assets/diagrams/10-static-encapsulation-example-2.svg)
+
+**Follow the execution:** deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.
+<!-- course-visual-example-2:end -->
 
 #### WalletDemo.java
 

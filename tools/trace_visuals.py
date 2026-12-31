@@ -1,4 +1,4 @@
-"""Data-driven execution traces for the eight beginner chapters.
+"""Data-driven execution traces for the Java course.
 
 SVG contains only local vector graphics and a synchronized CSS timeline.
 The static final frame is also a complete, readable diagram. Positions use
@@ -124,20 +124,28 @@ def track(scene, items, before, after, visible, step, i, timings, css, static=Fa
     phase_end=100*end/total
     landing=100*(start+travel)/total
     motion=step.get("move")
+    motions=step.get("moves",[motion] if motion else [])
     pointer=step.get("pointer")
     outputs=[]
     # Canvas relationships and labels, with no false claim about physical JVM layout.
-    for edge in scene.get("edges",[]):
+    for edge in step.get("edges",scene.get("edges",[])):
         outputs.append(edge_path(edge,items))
-    dest=motion["to"] if motion and isinstance(motion["to"],str) else None
+    destinations={m["to"]:j for j,m in enumerate(motions) if isinstance(m["to"],str)}
+    settle={name:j for j,name in enumerate(step.get("settle",[])) if name not in destinations}
+    # A shifted value leaves its old cell while the token is in motion.
+    # Copying an unchanged value keeps the original visible; single-token Phase 1
+    # assignments keep their original behavior.
+    moving_sources={a["from"] for a in motions if isinstance(a["from"],str)
+                    and before.get(a["from"])!=after.get(a["from"])} if len(motions)>1 else set()
     for name,item in items.items():
         if name not in visible:
             continue
         value=after.get(name,"")
         active=name in step.get("active",[])
-        if not static and name==dest and before.get(name,"")!=value:
-            cls=f"arrive{i}"
-            oldcls=f"previous{i}"
+        if not static and (name in destinations or name in settle) and before.get(name,"")!=value:
+            suffix=(str(i) if motion else f"{i}_{destinations[name]}") if name in destinations else f"{i}_settle{settle[name]}"
+            cls=f"arrive{suffix}"
+            oldcls=f"previous{suffix}"
             outputs.append(cell(item,value,active,value_class=cls))
             # Show only the old value until the moving token reaches the slot.
             x,y,w,h=geometry(item)
@@ -147,23 +155,30 @@ def track(scene, items, before, after, visible, step, i, timings, css, static=Fa
                 old=t(x+w/2,y+h/2+8,before.get(name,""),27,"text",650,"middle",True,w-10)
             else:
                 old=t(x+w/2,y+(h-9 if h<66 else h/2+13),before.get(name,""),21 if h<66 else 24,"text",650,"middle",True,w-22)
-            outputs.append(f'<g class="{oldcls}" opacity="0">{old}</g>')
+            if name not in moving_sources:
+                outputs.append(f'<g class="{oldcls}" opacity="0">{old}</g>')
             css.append(f'@keyframes {cls}{{0%,{landing:.6f}%{{opacity:0}} {landing+.0001:.6f}%,100%{{opacity:1}}}} .{cls}{{animation:{cls} {total:g}s step-end infinite}}')
             css.append(f'@keyframes {oldcls}{{0%{{opacity:1}} {landing:.6f}%,100%{{opacity:0}}}} .{oldcls}{{animation:{oldcls} {total:g}s step-end infinite}}')
         else:
             outputs.append(cell(item,value,active))
-    if not static and motion:
-        a=endpoint(motion["from"],items); b=endpoint(motion["to"],items)
+    for j,action in enumerate(motions if not static else []):
+        a=endpoint(action["from"],items); b=endpoint(action["to"],items)
         dx,dy=b[0]-a[0],b[1]-a[1]
-        value=str(motion["text"])
+        value=str(action["text"])
         tw=max(48,min(270,20+len(value)*12))
-        cls=f"move{i}"
+        cls=f"move{i}" if motion else f"move{i}_{j}"
         token=rect(a[0]-tw/2,a[1]-20,tw,40,"result","teal",6,2)+t(a[0],a[1]+7,value,21,"teal",700,"middle",True,tw-10)
         outputs.append(f'<g class="{cls}" opacity="0">{token}</g>')
         # A continuous translation, with a short fade after arrival.
         fade=min(phase_end-.0002,landing+100*.12/total)
+        via=""
+        if "via" in action:
+            vx,vy=endpoint(action["via"],items)
+            halfway=(phase_start+landing)/2
+            via=f'{halfway:.6f}%{{opacity:1;transform:translate({vx-a[0]:g}px,{vy-a[1]:g}px)}} '
         css.append(f'@keyframes {cls}{{0%,{phase_start:.6f}%{{opacity:0;transform:translate(0px,0px)}} '
                    f'{phase_start+.0001:.6f}%{{opacity:1;transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.72,.35,1)}} '
+                   +via+
                    f'{landing:.6f}%{{opacity:1;transform:translate({dx:g}px,{dy:g}px)}} '
                    f'{fade:.6f}%,100%{{opacity:0;transform:translate({dx:g}px,{dy:g}px)}}}} '
                    f'.{cls}{{animation:{cls} {total:g}s linear infinite}}')
@@ -205,7 +220,8 @@ def render(scene, chapter, seconds):
         x,y,w,h=item["x"],item["y"],item["w"],item["h"]
         if min(x,y,w,h)<0 or x+w>900 or y+h>242:
             raise ValueError(f"Item outside work area: {item}")
-    source=(ROOT/"chapters"/chapter/"examples"/scene["source"]).read_text().splitlines()
+    source_dir=ROOT/"chapters"/chapter/"examples"
+    source=(source_dir/scene["source"]).read_text().splitlines()
     steps=scene["steps"]
     if not steps: raise ValueError("Empty trace")
     times=[float(step.get("seconds",seconds)) for step in steps]
@@ -217,7 +233,11 @@ def render(scene, chapter, seconds):
     values={name:item.get("value","") for name,item in items.items()}
     visible={name for name,item in items.items() if not item.get("hidden")}
     console=[]; elapsed=0
+    edges=scene.get("edges",[])
     for i,(step,dur) in enumerate(zip(steps,times)):
+        edges=step.get("edges",edges)
+        if "edges" in step or edges!=scene.get("edges",[]):
+            step={**step,"edges":edges}
         before=values.copy()
         values.update(step.get("set",{}))
         visible.update(step.get("show",[])); visible.difference_update(step.get("hide",[]))
@@ -229,7 +249,14 @@ def render(scene, chapter, seconds):
         console=step.get("console",console)
         if isinstance(console,str): console=[console]
         if len(console)>5: raise ValueError("Console supports five recent lines")
-        label,code=code_text(step,source)
+        if step.get("source_file"):
+            other=source_dir/step["source_file"]
+            if not other.resolve().is_relative_to(source_dir.resolve()):
+                raise ValueError("Source file must stay in the chapter examples directory")
+            label,code=code_text(step,other.read_text().splitlines())
+            label=other.name+" · "+label
+        else:
+            label,code=code_text(step,source)
         a,b=100*elapsed/total,100*(elapsed+dur)/total
         cls=f"frame{i}"
         # One visible frame at a time; absolute shared clock keeps code and
@@ -251,7 +278,7 @@ def render(scene, chapter, seconds):
         def terminal(lines):
             return "".join(t(49,506+21*j,s,18,"green" if lines else "dim",500,mono=True,available=860)
                            for j,s in enumerate(lines or ["—"]))
-        if "console" in step and step.get("move"):
+        if "console" in step and (step.get("move") or step.get("moves")):
             landing=100*(elapsed+min(1.05,dur*.43))/total
             new,old=f"outnew{i}",f"outold{i}"
             content.append(f'<g class="{new}">{terminal(console)}</g>')
@@ -292,8 +319,8 @@ def replace_block(readme, begin, end, new, insert_at=None):
     return readme[:insert_at]+new+"\n\n"+readme[insert_at:]
 
 
-def load():
-    data=json.loads(CONFIG.read_text(encoding="utf-8"))
+def load(path=CONFIG):
+    data=json.loads(path.read_text(encoding="utf-8"))
     for name,color in data.get("theme",{}).items():
         if name not in C or not re.fullmatch(r"#[0-9a-fA-F]{6}",color):
             raise ValueError(f"Invalid theme color {name}: {color}")

@@ -7,9 +7,9 @@
 A placement team needs to remove candidates who withdrew and sort the remaining candidates by marks. Collections become especially useful when you traverse or reorder them safely.
 
 <!-- course-visual:start -->
-![Comparable supplies a natural order; Comparator lets a caller choose another order.](../../assets/diagrams/23-iterate-and-sort.svg)
+![Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].](../../assets/diagrams/23-iterate-and-sort.svg)
 
-**Follow the visual:** Comparable supplies a natural order; Comparator lets a caller choose another order.
+**Follow the execution:** Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].
 <!-- course-visual:end -->
 
 ### Different ways to traverse
@@ -89,6 +89,12 @@ The iterator removes the item it just returned. Collections.sort then sorts the 
 ### Example 2: SortCandidates
 
 **Source:** [SortCandidates.java](examples/SortCandidates.java)
+
+<!-- course-visual-example-2:start -->
+![Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).](../../assets/diagrams/23-iterate-and-sort-example-2.svg)
+
+**Follow the execution:** Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).
+<!-- course-visual-example-2:end -->
 
 #### SortCandidates.java
 

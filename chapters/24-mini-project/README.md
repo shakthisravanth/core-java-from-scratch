@@ -7,9 +7,9 @@
 You now know how to write small programs, make objects and choose collections. Let's combine those ideas. A training center wants to manage student registrations, look students up by roll number, count attendance and display students sorted by marks. We can build the first version without a database or a frontend.
 
 <!-- course-visual:start -->
-![Model one learner as an object; select a data structure based on each operation's requirement.](../../assets/diagrams/24-mini-project.svg)
+![Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.](../../assets/diagrams/24-mini-project.svg)
 
-**Follow the visual:** Model one learner as an object; select a data structure based on each operation's requirement.
+**Follow the execution:** Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.
 <!-- course-visual:end -->
 
 ### Think through the requirement before coding
@@ -141,6 +141,12 @@ Registration protects unique roll numbers. markPresent records only registered I
 ### Example 2: CanteenFrequency
 
 **Source:** [CanteenFrequency.java](examples/CanteenFrequency.java)
+
+<!-- course-visual-example-2:start -->
+![Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.](../../assets/diagrams/24-mini-project-example-2.svg)
+
+**Follow the execution:** Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.
+<!-- course-visual-example-2:end -->
 
 #### CanteenFrequency.java
 

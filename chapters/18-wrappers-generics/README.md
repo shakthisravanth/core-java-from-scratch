@@ -7,9 +7,9 @@
 A library wants a box that stores books, and a classroom wants a box that stores notebooks. Rather than writing a new storage class for every kind of object, we can describe the type of contents when we use it. This is what generics allow.
 
 <!-- course-visual:start -->
-![Generic type parameters are reference types. Integer allows int values to be used with generic collections.](../../assets/diagrams/18-wrappers-generics.svg)
+![85 is boxed and unboxed; Integer.parseInt converts "42" to 42; the addition gives 127.](../../assets/diagrams/18-wrappers-generics.svg)
 
-**Follow the visual:** Generic type parameters are reference types. Integer allows int values to be used with generic collections.
+**Follow the execution:** 85 is boxed and unboxed; Integer.parseInt converts "42" to 42; the addition gives 127.
 <!-- course-visual:end -->
 
 ### Primitive and wrapper types
@@ -70,6 +70,12 @@ Java boxes marks into an Integer object, unboxes it to an int, and parses the nu
 ### Example 2: StorageBox
 
 **Source:** [StorageBox.java](examples/StorageBox.java)
+
+<!-- course-visual-example-2:start -->
+![Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.](../../assets/diagrams/18-wrappers-generics-example-2.svg)
+
+**Follow the execution:** Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.
+<!-- course-visual-example-2:end -->
 
 #### StorageBox.java
 
