@@ -7,9 +7,9 @@
 Imagine giving instructions to a friend: open the shop, greet the customer, and display the price. A program is a set of instructions for a computer. We are going to start by asking Java to display one message. Nothing more.
 
 <!-- course-visual:start -->
-![The source file goes through the compiler before the JVM executes its bytecode.](../../assets/diagrams/01-first-java-program.svg)
+![A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.](../../assets/diagrams/01-first-java-program.svg)
 
-**Follow the visual:** The source file goes through the compiler before the JVM executes its bytecode.
+**Follow the execution:** A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.
 <!-- course-visual:end -->
 
 ### From an instruction to a running program
@@ -70,6 +70,12 @@ The JVM starts inside main. It executes the first print statement, then the seco
 ### Example 2: BillDisplay
 
 **Source:** [BillDisplay.java](examples/BillDisplay.java)
+
+<!-- course-visual-example-2:start -->
+![print keeps the next output on the same line; println ends the current line.](../../assets/diagrams/01-first-java-program-example-2.svg)
+
+**Follow the execution:** print keeps the next output on the same line; println ends the current line.
+<!-- course-visual-example-2:end -->
 
 #### BillDisplay.java
 

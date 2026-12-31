@@ -7,9 +7,9 @@
 When you order food online, the application remembers your name, quantity, price and whether payment is complete. Each value needs a place to live. In Java, that place has a name and a type.
 
 <!-- course-visual:start -->
-![A variable has a name, a declared type and a value. Different types support different operations.](../../assets/diagrams/02-variables-types-input.svg)
+![Java assigns values to declared variables one at a time, then reads them to print.](../../assets/diagrams/02-variables-types-input.svg)
 
-**Follow the visual:** A variable has a name, a declared type and a value. Different types support different operations.
+**Follow the execution:** Java assigns values to declared variables one at a time, then reads them to print.
 <!-- course-visual:end -->
 
 ### Variables are named places for values
@@ -83,6 +83,12 @@ Each variable has a type that matches its value. Try changing age to 21 and run 
 ### Example 2: OrderQuantity
 
 **Source:** [OrderQuantity.java](examples/OrderQuantity.java)
+
+<!-- course-visual-example-2:start -->
+![Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.](../../assets/diagrams/02-variables-types-input-example-2.svg)
+
+**Follow the execution:** Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.
+<!-- course-visual-example-2:end -->
 
 #### OrderQuantity.java
 

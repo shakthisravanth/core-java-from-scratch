@@ -7,9 +7,9 @@
 A cafe cashier can calculate a bill, apply a discount and print a receipt. These are three different jobs. Instead of putting all instructions in one long main method, we can give each job its own name.
 
 <!-- course-visual:start -->
-![Arguments travel into a method; return sends the computed answer back.](../../assets/diagrams/06-methods.svg)
+![calculateTotal receives 25 and 4, returns 100, and printBill prints the total.](../../assets/diagrams/06-methods.svg)
 
-**Follow the visual:** Arguments travel into a method; return sends the computed answer back.
+**Follow the execution:** calculateTotal receives 25 and 4, returns 100, and printBill prints the total.
 <!-- course-visual:end -->
 
 ### A method performs a named task
@@ -73,6 +73,12 @@ main sends 25 and 4 to calculateTotal. The method returns 100. main stores that 
 ### Example 2: AreaCalculator
 
 **Source:** [AreaCalculator.java](examples/AreaCalculator.java)
+
+<!-- course-visual-example-2:start -->
+![area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.](../../assets/diagrams/06-methods-example-2.svg)
+
+**Follow the execution:** area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.
+<!-- course-visual-example-2:end -->
 
 #### AreaCalculator.java
 

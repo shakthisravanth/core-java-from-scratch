@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build editable, self-contained SVG walkthroughs and their chapter README links.
 
-Edit course_visuals.json, then run this script. No image tools, network calls,
+Edit fundamentals_visuals.json (chapters 01–08) or course_visuals.json (the rest),
+then run this script. No image tools, network calls,
 JavaScript, third-party packages or external image services are needed.
 """
 import argparse
@@ -11,6 +12,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape, quoteattr
+import trace_visuals
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "tools" / "course_visuals.json"
@@ -276,9 +278,11 @@ def main():
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     theme = config["theme"]
+    fundamentals = trace_visuals.load()
     scenes = config["scenes"]
     actual = {p.parent.name for p in (ROOT/"chapters").glob("*/README.md")}
-    configured = [scene["chapter"] for scene in scenes]
+    configured = [scene["chapter"] for scene in scenes] + list(fundamentals["chapters"])
+    legacy_by_chapter = {scene["chapter"]: scene for scene in scenes}
     if len(set(configured)) != len(configured) or set(configured) != actual:
         raise SystemExit(f"Chapter/config mismatch: missing={sorted(actual-set(configured))}, extra={sorted(set(configured)-actual)}")
     if args.chapter and args.chapter not in configured:
@@ -289,10 +293,15 @@ def main():
     outputs = {}
     if not args.chapter:
         outputs[ROOT/"assets"/"banner.svg"] = banner_svg(config["banner"], theme)
-    for scene in scenes:
-        if args.chapter and scene["chapter"] != args.chapter:
+    for chapter in sorted(configured):
+        if args.chapter and chapter != args.chapter:
             continue
-        chapter = scene["chapter"]
+        if chapter in fundamentals["chapters"]:
+            readme = ROOT/"chapters"/chapter/"README.md"
+            outputs.update(trace_visuals.outputs_for(chapter, fundamentals["chapters"][chapter],
+                                                     fundamentals["step_seconds"], readme))
+            continue
+        scene = legacy_by_chapter[chapter]
         svg = scene_svg(scene, theme)
         outputs[ROOT/"assets"/"diagrams"/f"{chapter}.svg"] = svg
         readme = ROOT/"chapters"/chapter/"README.md"

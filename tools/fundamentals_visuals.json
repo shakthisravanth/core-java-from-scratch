@@ -1,0 +1,4121 @@
+{
+  "theme": {
+    "bg": "#0B1424",
+    "panel": "#111E32",
+    "border": "#344960",
+    "text": "#F0F5FC",
+    "dim": "#AFC1D5",
+    "teal": "#62E4DD",
+    "amber": "#FFD28A",
+    "blue": "#91C7FF",
+    "green": "#92E6AE",
+    "purple": "#C6B5FF",
+    "red": "#FCA5A5",
+    "result": "#183D3C",
+    "code": "#102035",
+    "console": "#080F1B"
+  },
+  "step_seconds": 2.2,
+  "chapters": {
+    "01-first-java-program": [
+      {
+        "title": "From source code to a running program",
+        "subtitle": "Watch a Java file become bytecode, then see the program produce output.",
+        "source": "HelloJava.java",
+        "caption": "A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.",
+        "items": [
+          {
+            "id": "source",
+            "label": "SOURCE FILE",
+            "x": 0,
+            "y": 63,
+            "w": 205,
+            "h": 95,
+            "kind": "box",
+            "tone": "blue",
+            "value": "HelloJava.java"
+          },
+          {
+            "id": "compiler",
+            "label": "COMPILER",
+            "x": 231,
+            "y": 63,
+            "w": 205,
+            "h": 95,
+            "kind": "box",
+            "tone": "purple",
+            "value": "javac"
+          },
+          {
+            "id": "class",
+            "label": "BYTECODE",
+            "x": 462,
+            "y": 63,
+            "w": 205,
+            "h": 95,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "jvm",
+            "label": "JVM",
+            "x": 693,
+            "y": 63,
+            "w": 205,
+            "h": 95,
+            "kind": "box",
+            "tone": "teal",
+            "value": "Waiting"
+          },
+          {
+            "id": "note",
+            "label": "",
+            "x": 0,
+            "y": 186,
+            "w": 900,
+            "h": 25,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "command": "javac -d out examples/HelloJava.java",
+            "say": "The source file contains the instructions you wrote.",
+            "active": [
+              "source"
+            ]
+          },
+          {
+            "command": "javac -d out examples/HelloJava.java",
+            "say": "javac checks and compiles the Java source.",
+            "active": [
+              "compiler"
+            ],
+            "move": {
+              "text": "source",
+              "from": "source",
+              "to": "compiler"
+            }
+          },
+          {
+            "command": "javac -d out examples/HelloJava.java",
+            "say": "A .class file containing bytecode is produced.",
+            "set": {
+              "class": "HelloJava.class"
+            },
+            "active": [
+              "class"
+            ],
+            "move": {
+              "text": "bytecode",
+              "from": "compiler",
+              "to": "class"
+            }
+          },
+          {
+            "command": "java -cp out HelloJava",
+            "say": "The JVM loads the compiled class and starts main.",
+            "set": {
+              "jvm": "main()"
+            },
+            "active": [
+              "jvm"
+            ],
+            "move": {
+              "text": "bytecode",
+              "from": "class",
+              "to": "jvm"
+            }
+          },
+          {
+            "code": "System.out.println(\"Hello, Java!\");",
+            "say": "The first println writes a line to the console.",
+            "active": [
+              "jvm"
+            ],
+            "move": {
+              "text": "Hello, Java!",
+              "from": "jvm",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Hello, Java!"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(\"Today I started programming.\");",
+            "say": "The second println writes the next line.",
+            "active": [
+              "jvm"
+            ],
+            "move": {
+              "text": "Today I started…",
+              "from": "jvm",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Hello, Java!",
+              "Today I started programming."
+            ],
+            "console_arrival": true
+          }
+        ],
+        "edges": [
+          [
+            "source",
+            "compiler"
+          ],
+          [
+            "compiler",
+            "class"
+          ],
+          [
+            "class",
+            "jvm"
+          ]
+        ]
+      },
+      {
+        "title": "print and println: where does the cursor go?",
+        "subtitle": "A café bill demonstrates writing text on the same line or a new line.",
+        "source": "BillDisplay.java",
+        "caption": "print keeps the next output on the same line; println ends the current line.",
+        "items": [
+          {
+            "id": "call",
+            "label": "CURRENT OUTPUT CALL",
+            "x": 0,
+            "y": 37,
+            "w": 410,
+            "h": 104,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "cursor",
+            "label": "CONSOLE POSITION",
+            "x": 490,
+            "y": 37,
+            "w": 410,
+            "h": 104,
+            "kind": "box",
+            "tone": "teal",
+            "value": "Line 1"
+          },
+          {
+            "id": "note",
+            "label": "The text stays visible as the next statement runs.",
+            "x": 0,
+            "y": 180,
+            "w": 900,
+            "h": 30,
+            "kind": "label",
+            "tone": "dim",
+            "value": ""
+          }
+        ],
+        "steps": [
+          {
+            "code": "System.out.println(\"Tea Shop\");",
+            "say": "Write Tea Shop and move to the beginning of the next line.",
+            "set": {
+              "call": "println",
+              "cursor": "Line 2"
+            },
+            "active": [
+              "call",
+              "cursor"
+            ],
+            "move": {
+              "text": "Tea Shop",
+              "from": "call",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Tea Shop"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.print(\"Total: \");",
+            "say": "print writes Total: without ending this line.",
+            "set": {
+              "call": "print",
+              "cursor": "Line 2 · after text"
+            },
+            "active": [
+              "cursor"
+            ],
+            "move": {
+              "text": "Total:",
+              "from": "call",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Tea Shop",
+              "Total: "
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(30);",
+            "say": "30 joins Total: on the same line, then the cursor advances.",
+            "set": {
+              "call": "println",
+              "cursor": "Line 3"
+            },
+            "active": [
+              "cursor"
+            ],
+            "move": {
+              "text": "30",
+              "from": "call",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Tea Shop",
+              "Total: 30"
+            ],
+            "console_arrival": true
+          }
+        ],
+        "edges": [
+          [
+            "call",
+            "cursor"
+          ]
+        ]
+      }
+    ],
+    "02-variables-types-input": [
+      {
+        "title": "Watch values enter variables",
+        "subtitle": "A logical view: every variable has a name, declared type and current value.",
+        "source": "StudentDetails.java",
+        "caption": "Java assigns values to declared variables one at a time, then reads them to print.",
+        "items": [
+          {
+            "id": "input",
+            "label": "VALUE FROM CODE",
+            "x": 270,
+            "y": 3,
+            "w": 360,
+            "h": 51,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "name",
+            "label": "String name",
+            "x": 0,
+            "y": 105,
+            "w": 176,
+            "h": 86,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "age",
+            "label": "int age",
+            "x": 181,
+            "y": 105,
+            "w": 176,
+            "h": 86,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "percentage",
+            "label": "double percentage",
+            "x": 362,
+            "y": 105,
+            "w": 176,
+            "h": 86,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "grade",
+            "label": "char grade",
+            "x": 543,
+            "y": 105,
+            "w": 176,
+            "h": 86,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          },
+          {
+            "id": "enrolled",
+            "label": "boolean enrolled",
+            "x": 724,
+            "y": 105,
+            "w": 176,
+            "h": 86,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "String name = \"Anu\";",
+            "say": "Assign \"Anu\" to name. Its declared type determines which values are allowed.",
+            "set": {
+              "input": "\"Anu\"",
+              "name": "\"Anu\""
+            },
+            "active": [
+              "name"
+            ],
+            "move": {
+              "text": "\"Anu\"",
+              "from": "input",
+              "to": "name"
+            }
+          },
+          {
+            "code": "int age = 20;",
+            "say": "Assign 20 to age. Its declared type determines which values are allowed.",
+            "set": {
+              "input": "20",
+              "age": "20"
+            },
+            "active": [
+              "age"
+            ],
+            "move": {
+              "text": "20",
+              "from": "input",
+              "to": "age"
+            }
+          },
+          {
+            "code": "double percentage = 82.5;",
+            "say": "Assign 82.5 to percentage. Its declared type determines which values are allowed.",
+            "set": {
+              "input": "82.5",
+              "percentage": "82.5"
+            },
+            "active": [
+              "percentage"
+            ],
+            "move": {
+              "text": "82.5",
+              "from": "input",
+              "to": "percentage"
+            }
+          },
+          {
+            "code": "char grade = 'A';",
+            "say": "Assign 'A' to grade. Its declared type determines which values are allowed.",
+            "set": {
+              "input": "'A'",
+              "grade": "'A'"
+            },
+            "active": [
+              "grade"
+            ],
+            "move": {
+              "text": "'A'",
+              "from": "input",
+              "to": "grade"
+            }
+          },
+          {
+            "code": "boolean enrolled = true;",
+            "say": "Assign true to enrolled. Its declared type determines which values are allowed.",
+            "set": {
+              "input": "true",
+              "enrolled": "true"
+            },
+            "active": [
+              "enrolled"
+            ],
+            "move": {
+              "text": "true",
+              "from": "input",
+              "to": "enrolled"
+            }
+          },
+          {
+            "code": "System.out.println(name);",
+            "say": "Read the value of name and print it.",
+            "active": [
+              "name"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "name",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(age);",
+            "say": "Read the value of age and print it.",
+            "active": [
+              "age"
+            ],
+            "move": {
+              "text": "20",
+              "from": "age",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu",
+              "20"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(percentage);",
+            "say": "Read the value of percentage and print it.",
+            "active": [
+              "percentage"
+            ],
+            "move": {
+              "text": "82.5",
+              "from": "percentage",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu",
+              "20",
+              "82.5"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(grade);",
+            "say": "Read the value of grade and print it.",
+            "active": [
+              "grade"
+            ],
+            "move": {
+              "text": "A",
+              "from": "grade",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu",
+              "20",
+              "82.5",
+              "A"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(enrolled);",
+            "say": "Read the value of enrolled and print it.",
+            "active": [
+              "enrolled"
+            ],
+            "move": {
+              "text": "true",
+              "from": "enrolled",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu",
+              "20",
+              "82.5",
+              "A",
+              "true"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          }
+        ]
+      },
+      {
+        "title": "Read a quantity from the keyboard",
+        "subtitle": "Scanner checks the token, then stores a whole number in the quantity variable.",
+        "source": "OrderQuantity.java",
+        "caption": "Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.",
+        "items": [
+          {
+            "id": "keyboard",
+            "label": "KEYBOARD INPUT",
+            "x": 0,
+            "y": 30,
+            "w": 245,
+            "h": 85,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "scanner",
+            "label": "Scanner",
+            "x": 327,
+            "y": 30,
+            "w": 245,
+            "h": 85,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Waiting"
+          },
+          {
+            "id": "qty",
+            "label": "int quantity",
+            "x": 654,
+            "y": 30,
+            "w": 246,
+            "h": 85,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "price",
+            "label": "int price",
+            "x": 210,
+            "y": 153,
+            "w": 230,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "total",
+            "label": "quantity × price",
+            "x": 500,
+            "y": 153,
+            "w": 230,
+            "h": 75,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "System.out.print(\"Enter quantity: \");",
+            "say": "The prompt appears and Scanner waits for the learner to type.",
+            "active": [
+              "keyboard"
+            ],
+            "console": [
+              "Enter quantity: "
+            ]
+          },
+          {
+            "code": "if (!sc.hasNextInt()) {",
+            "say": "Input 3 is a whole number, so the error branch is skipped.",
+            "set": {
+              "keyboard": "3",
+              "scanner": "valid int"
+            },
+            "active": [
+              "scanner"
+            ],
+            "move": {
+              "text": "3",
+              "from": "keyboard",
+              "to": "scanner"
+            },
+            "console": [
+              "Enter quantity: 3"
+            ]
+          },
+          {
+            "code": "int quantity = sc.nextInt();",
+            "say": "nextInt reads the token and stores 3 in quantity.",
+            "set": {
+              "qty": "3",
+              "scanner": "Consumed"
+            },
+            "active": [
+              "qty"
+            ],
+            "move": {
+              "text": "3",
+              "from": "scanner",
+              "to": "qty"
+            }
+          },
+          {
+            "code": "int price = 25;",
+            "say": "Store the fixed tea price, 25.",
+            "set": {
+              "price": "25"
+            },
+            "active": [
+              "price"
+            ],
+            "move": {
+              "text": "25",
+              "from": [
+                130,
+                180
+              ],
+              "to": "price"
+            }
+          },
+          {
+            "code": "System.out.println(\"Total: \" + (quantity * price));",
+            "say": "Multiply 3 by 25 and print Total: 75.",
+            "set": {
+              "total": "75"
+            },
+            "active": [
+              "total"
+            ],
+            "move": {
+              "text": "75",
+              "from": "total",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Enter quantity: 3",
+              "Total: 75"
+            ],
+            "console_arrival": true
+          }
+        ],
+        "edges": [
+          [
+            "keyboard",
+            "scanner"
+          ],
+          [
+            "scanner",
+            "qty"
+          ]
+        ]
+      }
+    ],
+    "03-operators-conversion": [
+      {
+        "title": "Calculate the bill, one operation at a time",
+        "subtitle": "Three items cost 120 each, then a discount of 40 is applied.",
+        "source": "ShoppingBill.java",
+        "caption": "Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.",
+        "items": [
+          {
+            "id": "price",
+            "label": "int price",
+            "x": 0,
+            "y": 26,
+            "w": 205,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "120"
+          },
+          {
+            "id": "quantity",
+            "label": "int quantity",
+            "x": 230,
+            "y": 26,
+            "w": 205,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "3"
+          },
+          {
+            "id": "discount",
+            "label": "int discount",
+            "x": 460,
+            "y": 26,
+            "w": 205,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "40"
+          },
+          {
+            "id": "total",
+            "label": "int total",
+            "x": 690,
+            "y": 26,
+            "w": 210,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "operation",
+            "label": "CURRENT CALCULATION",
+            "x": 0,
+            "y": 145,
+            "w": 535,
+            "h": 86,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "free",
+            "label": "boolean deliveryFree",
+            "x": 580,
+            "y": 145,
+            "w": 320,
+            "h": 86,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "int total = price * quantity - discount;",
+            "say": "Multiply price and quantity first: 120 × 3 = 360.",
+            "set": {
+              "operation": "120 × 3 = 360"
+            },
+            "active": [
+              "price",
+              "quantity",
+              "operation"
+            ],
+            "move": {
+              "text": "360",
+              "from": "price",
+              "to": "operation"
+            }
+          },
+          {
+            "code": "int total = price * quantity - discount;",
+            "say": "Subtract the discount: 360 − 40 = 320.",
+            "set": {
+              "operation": "360 − 40 = 320",
+              "total": "320"
+            },
+            "active": [
+              "discount",
+              "total"
+            ],
+            "move": {
+              "text": "320",
+              "from": "operation",
+              "to": "total"
+            }
+          },
+          {
+            "code": "boolean deliveryFree = total >= 300;",
+            "say": "320 is at least 300, so the comparison is true.",
+            "set": {
+              "operation": "320 >= 300",
+              "free": "true"
+            },
+            "active": [
+              "total",
+              "free"
+            ],
+            "move": {
+              "text": "true",
+              "from": "total",
+              "to": "free"
+            }
+          },
+          {
+            "code": "System.out.println(\"Bill: \" + total);",
+            "say": "Print the final bill amount.",
+            "active": [
+              "total"
+            ],
+            "move": {
+              "text": "Bill: 320",
+              "from": "total",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Bill: 320"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(\"Free delivery: \" + deliveryFree);",
+            "say": "Print the boolean delivery result.",
+            "active": [
+              "free"
+            ],
+            "move": {
+              "text": "true",
+              "from": "free",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Bill: 320",
+              "Free delivery: true"
+            ],
+            "console_arrival": true
+          }
+        ]
+      },
+      {
+        "title": "Integer division, remainder and casting",
+        "subtitle": "See why 100 / 3 is 33, not 33.333… when both operands are integers.",
+        "source": "SplitTheBill.java",
+        "caption": "Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.",
+        "items": [
+          {
+            "id": "bill",
+            "label": "int bill",
+            "x": 0,
+            "y": 30,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "100"
+          },
+          {
+            "id": "people",
+            "label": "int people",
+            "x": 245,
+            "y": 30,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "3"
+          },
+          {
+            "id": "amount",
+            "label": "double amount",
+            "x": 490,
+            "y": 30,
+            "w": 205,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "98.75"
+          },
+          {
+            "id": "cast",
+            "label": "int cast",
+            "x": 725,
+            "y": 30,
+            "w": 175,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "op",
+            "label": "OPERATION",
+            "x": 0,
+            "y": 148,
+            "w": 545,
+            "h": 83,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "result",
+            "label": "RESULT",
+            "x": 580,
+            "y": 148,
+            "w": 320,
+            "h": 83,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "System.out.println(bill / people);",
+            "say": "100 ÷ 3 as int gives quotient 33; the fractional part is discarded.",
+            "set": {
+              "op": "100 / 3",
+              "result": "33"
+            },
+            "active": [
+              "bill",
+              "people",
+              "result"
+            ],
+            "move": {
+              "text": "33",
+              "from": "op",
+              "to": "result"
+            },
+            "console": [
+              "33"
+            ]
+          },
+          {
+            "code": "System.out.println(bill % people);",
+            "say": "100 % 3 gives remainder 1.",
+            "set": {
+              "op": "100 % 3",
+              "result": "1"
+            },
+            "active": [
+              "result"
+            ],
+            "move": {
+              "text": "1",
+              "from": "op",
+              "to": "result"
+            },
+            "console": [
+              "33",
+              "1"
+            ]
+          },
+          {
+            "code": "System.out.println((double) bill / people);",
+            "say": "Casting bill to double makes the division floating-point.",
+            "set": {
+              "op": "100.0 / 3",
+              "result": "33.333333333333336"
+            },
+            "active": [
+              "result"
+            ],
+            "move": {
+              "text": "33.333…",
+              "from": "op",
+              "to": "result"
+            },
+            "console": [
+              "33",
+              "1",
+              "33.333333333333336"
+            ]
+          },
+          {
+            "code": "System.out.println((int) amount);",
+            "say": "Casting 98.75 to int truncates the fractional part, producing 98.",
+            "set": {
+              "cast": "98",
+              "op": "(int) 98.75",
+              "result": "98"
+            },
+            "active": [
+              "amount",
+              "cast"
+            ],
+            "move": {
+              "text": "98",
+              "from": "amount",
+              "to": "cast"
+            },
+            "console": [
+              "33",
+              "1",
+              "33.333333333333336",
+              "98"
+            ]
+          }
+        ]
+      }
+    ],
+    "04-conditions": [
+      {
+        "title": "Follow the decision path",
+        "subtitle": "The marks value travels through an if / else-if chain; only one branch executes.",
+        "source": "ExamResult.java",
+        "caption": "72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.",
+        "items": [
+          {
+            "id": "marks",
+            "label": "int marks",
+            "x": 0,
+            "y": 74,
+            "w": 150,
+            "h": 83,
+            "kind": "box",
+            "tone": "blue",
+            "value": "72"
+          },
+          {
+            "id": "excellent",
+            "label": "marks >= 90?",
+            "x": 194,
+            "y": 25,
+            "w": 205,
+            "h": 100,
+            "kind": "decision",
+            "tone": "amber",
+            "value": "?"
+          },
+          {
+            "id": "good",
+            "label": "marks >= 60?",
+            "x": 194,
+            "y": 140,
+            "w": 205,
+            "h": 100,
+            "kind": "decision",
+            "tone": "teal",
+            "value": "?"
+          },
+          {
+            "id": "out1",
+            "label": "TRUE → PRINT",
+            "x": 475,
+            "y": 25,
+            "w": 185,
+            "h": 82,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Excellent"
+          },
+          {
+            "id": "out2",
+            "label": "TRUE → PRINT",
+            "x": 475,
+            "y": 150,
+            "w": 185,
+            "h": 82,
+            "kind": "box",
+            "tone": "green",
+            "value": "Good"
+          },
+          {
+            "id": "rest",
+            "label": "LATER BRANCHES",
+            "x": 700,
+            "y": 150,
+            "w": 200,
+            "h": 82,
+            "kind": "box",
+            "tone": "dim",
+            "value": "Not visited"
+          }
+        ],
+        "steps": [
+          {
+            "code": "int marks = 72;",
+            "say": "Store 72, then start checking from the first condition.",
+            "active": [
+              "marks"
+            ]
+          },
+          {
+            "code": "if (marks >= 90) {",
+            "say": "72 >= 90 is false; do not execute the Excellent branch.",
+            "set": {
+              "excellent": "false"
+            },
+            "active": [
+              "excellent"
+            ],
+            "move": {
+              "text": "72",
+              "from": "marks",
+              "to": "excellent"
+            }
+          },
+          {
+            "code": "} else if (marks >= 60) {",
+            "say": "Follow the false path to the next condition. 72 >= 60 is true.",
+            "set": {
+              "good": "true"
+            },
+            "active": [
+              "good"
+            ],
+            "move": {
+              "text": "72",
+              "from": "excellent",
+              "to": "good"
+            }
+          },
+          {
+            "code": "System.out.println(\"Good\");",
+            "say": "Execute only this branch, then leave the entire if / else-if chain.",
+            "active": [
+              "out2"
+            ],
+            "move": {
+              "text": "Good",
+              "from": "out2",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Good"
+            ],
+            "console_arrival": true
+          }
+        ],
+        "edges": [
+          [
+            "marks",
+            "excellent"
+          ],
+          [
+            "excellent",
+            "out1"
+          ],
+          [
+            "excellent",
+            "good"
+          ],
+          [
+            "good",
+            "out2"
+          ]
+        ]
+      },
+      {
+        "title": "A switch selects one café menu option",
+        "subtitle": "A single choice is matched with a case. break stops fall-through.",
+        "source": "CafeMenu.java",
+        "caption": "Choice 2 matches case 2, prints Coffee, then break exits the switch.",
+        "items": [
+          {
+            "id": "choice",
+            "label": "int choice",
+            "x": 0,
+            "y": 71,
+            "w": 158,
+            "h": 88,
+            "kind": "box",
+            "tone": "teal",
+            "value": "2"
+          },
+          {
+            "id": "switch",
+            "label": "switch(choice)",
+            "x": 195,
+            "y": 71,
+            "w": 210,
+            "h": 88,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "tea",
+            "label": "case 1",
+            "x": 465,
+            "y": 1,
+            "w": 200,
+            "h": 68,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Tea"
+          },
+          {
+            "id": "coffee",
+            "label": "case 2",
+            "x": 465,
+            "y": 87,
+            "w": 200,
+            "h": 68,
+            "kind": "box",
+            "tone": "green",
+            "value": "Coffee"
+          },
+          {
+            "id": "juice",
+            "label": "case 3",
+            "x": 465,
+            "y": 173,
+            "w": 200,
+            "h": 68,
+            "kind": "box",
+            "tone": "blue",
+            "value": "Juice"
+          },
+          {
+            "id": "exit",
+            "label": "AFTER SWITCH",
+            "x": 715,
+            "y": 87,
+            "w": 185,
+            "h": 68,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "switch (choice) {",
+            "say": "Send the value 2 to switch for matching.",
+            "set": {
+              "switch": "2"
+            },
+            "active": [
+              "choice",
+              "switch"
+            ],
+            "move": {
+              "text": "2",
+              "from": "choice",
+              "to": "switch"
+            }
+          },
+          {
+            "code": "case 2:",
+            "say": "The selector matches case 2, so begin execution there.",
+            "active": [
+              "coffee"
+            ],
+            "move": {
+              "text": "2",
+              "from": "switch",
+              "to": "coffee"
+            }
+          },
+          {
+            "code": "System.out.println(\"Coffee\");",
+            "say": "Print Coffee; no Tea or Juice output is produced.",
+            "active": [
+              "coffee"
+            ],
+            "move": {
+              "text": "Coffee",
+              "from": "coffee",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Coffee"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "break;",
+            "say": "break exits the switch instead of falling through into case 3.",
+            "set": {
+              "exit": "Continue"
+            },
+            "active": [
+              "exit"
+            ],
+            "move": {
+              "text": "break",
+              "from": "coffee",
+              "to": "exit"
+            },
+            "line": 10
+          }
+        ],
+        "edges": [
+          [
+            "choice",
+            "switch"
+          ],
+          [
+            "switch",
+            "tea"
+          ],
+          [
+            "switch",
+            "coffee"
+          ],
+          [
+            "switch",
+            "juice"
+          ],
+          [
+            "coffee",
+            "exit"
+          ]
+        ]
+      }
+    ],
+    "05-loops": [
+      {
+        "title": "A for loop: initialise, check, run, update",
+        "subtitle": "Watch the counter move around the loop until the condition becomes false.",
+        "source": "WelcomeMessages.java",
+        "caption": "i starts at 1, the body runs three times, and i = 4 ends the loop.",
+        "items": [
+          {
+            "id": "i",
+            "label": "int i",
+            "x": 0,
+            "y": 3,
+            "w": 170,
+            "h": 79,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "check",
+            "label": "i <= 3",
+            "x": 225,
+            "y": 3,
+            "w": 225,
+            "h": 79,
+            "kind": "box",
+            "tone": "amber",
+            "value": "?"
+          },
+          {
+            "id": "body",
+            "label": "LOOP BODY",
+            "x": 505,
+            "y": 3,
+            "w": 395,
+            "h": 79,
+            "kind": "box",
+            "tone": "green",
+            "value": "println"
+          },
+          {
+            "id": "update",
+            "label": "UPDATE",
+            "x": 505,
+            "y": 161,
+            "w": 395,
+            "h": 79,
+            "kind": "box",
+            "tone": "purple",
+            "value": "i++"
+          },
+          {
+            "id": "exit",
+            "label": "LOOP END",
+            "x": 225,
+            "y": 161,
+            "w": 225,
+            "h": 79,
+            "kind": "box",
+            "tone": "dim",
+            "value": "Waiting"
+          }
+        ],
+        "steps": [
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "Initialise i to 1 before the first condition check.",
+            "set": {
+              "i": "1"
+            },
+            "active": [
+              "i"
+            ],
+            "move": {
+              "text": "1",
+              "from": [
+                20,
+                115
+              ],
+              "to": "i"
+            }
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "Check 1 <= 3: true, so enter the body.",
+            "set": {
+              "check": "true"
+            },
+            "active": [
+              "check"
+            ],
+            "move": {
+              "text": "1",
+              "from": "i",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Welcome student \" + i);",
+            "say": "Execute the body for i = 1.",
+            "active": [
+              "body"
+            ],
+            "move": {
+              "text": "Student 1",
+              "from": "body",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Welcome student 1"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "i++ changes 1 to 2; return to the check.",
+            "set": {
+              "i": "2",
+              "check": "?"
+            },
+            "active": [
+              "update",
+              "i"
+            ],
+            "move": {
+              "text": "2",
+              "from": "update",
+              "to": "i"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "Check 2 <= 3: true, so enter the body.",
+            "set": {
+              "check": "true"
+            },
+            "active": [
+              "check"
+            ],
+            "move": {
+              "text": "2",
+              "from": "i",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Welcome student \" + i);",
+            "say": "Execute the body for i = 2.",
+            "active": [
+              "body"
+            ],
+            "move": {
+              "text": "Student 2",
+              "from": "body",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Welcome student 1",
+              "Welcome student 2"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "i++ changes 2 to 3; return to the check.",
+            "set": {
+              "i": "3",
+              "check": "?"
+            },
+            "active": [
+              "update",
+              "i"
+            ],
+            "move": {
+              "text": "3",
+              "from": "update",
+              "to": "i"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "Check 3 <= 3: true, so enter the body.",
+            "set": {
+              "check": "true"
+            },
+            "active": [
+              "check"
+            ],
+            "move": {
+              "text": "3",
+              "from": "i",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Welcome student \" + i);",
+            "say": "Execute the body for i = 3.",
+            "active": [
+              "body"
+            ],
+            "move": {
+              "text": "Student 3",
+              "from": "body",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Welcome student 1",
+              "Welcome student 2",
+              "Welcome student 3"
+            ],
+            "console_arrival": true,
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "i++ changes 3 to 4; return to the check.",
+            "set": {
+              "i": "4",
+              "check": "?"
+            },
+            "active": [
+              "update",
+              "i"
+            ],
+            "move": {
+              "text": "4",
+              "from": "update",
+              "to": "i"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int i = 1; i <= 3; i++) {",
+            "say": "4 <= 3 is false. Exit the loop without executing the body.",
+            "set": {
+              "check": "false",
+              "exit": "Finished"
+            },
+            "active": [
+              "check",
+              "exit"
+            ],
+            "move": {
+              "text": "false",
+              "from": "check",
+              "to": "exit"
+            }
+          }
+        ],
+        "edges": [
+          [
+            "i",
+            "check"
+          ],
+          [
+            "check",
+            "body"
+          ],
+          [
+            "body",
+            "update"
+          ],
+          [
+            "update",
+            [
+              475,
+              202
+            ],
+            [
+              475,
+              42
+            ],
+            "check"
+          ],
+          [
+            "check",
+            "exit"
+          ]
+        ]
+      },
+      {
+        "title": "while, do-while, break and continue",
+        "subtitle": "Follow a wallet balance, then menu choices, then the final for loop.",
+        "source": "WalletAndMenu.java",
+        "caption": "while checks first; do-while shows the menu before checking choice; continue skips, and break exits.",
+        "items": [
+          {
+            "id": "balance",
+            "label": "int balance",
+            "x": 0,
+            "y": 25,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "30"
+          },
+          {
+            "id": "check",
+            "label": "WHILE CHECK",
+            "x": 245,
+            "y": 25,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "amber",
+            "value": "balance >= 10"
+          },
+          {
+            "id": "action",
+            "label": "EXECUTION",
+            "x": 490,
+            "y": 25,
+            "w": 410,
+            "h": 80,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "choice",
+            "label": "int choice",
+            "x": 0,
+            "y": 152,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "n",
+            "label": "int n",
+            "x": 245,
+            "y": 152,
+            "w": 215,
+            "h": 80,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "status",
+            "label": "NEXT ACTION",
+            "x": 490,
+            "y": 152,
+            "w": 410,
+            "h": 80,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "while (balance >= 10) {",
+            "say": "30 >= 10 is true. Enter the while body.",
+            "set": {
+              "check": "30 >= 10: true"
+            },
+            "active": [
+              "balance",
+              "check"
+            ],
+            "move": {
+              "text": "30",
+              "from": "balance",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "balance -= 10;",
+            "say": "Subtract 10 from balance, changing it from 30 to 20.",
+            "set": {
+              "balance": "20",
+              "action": "Subtract 10"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "20",
+              "from": "action",
+              "to": "balance"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Remaining: \" + balance);",
+            "say": "Print the remaining balance, 20.",
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "Remaining: 20",
+              "from": "balance",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Remaining: 20"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "while (balance >= 10) {",
+            "say": "20 >= 10 is true. Enter the while body.",
+            "set": {
+              "check": "20 >= 10: true"
+            },
+            "active": [
+              "balance",
+              "check"
+            ],
+            "move": {
+              "text": "20",
+              "from": "balance",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "balance -= 10;",
+            "say": "Subtract 10 from balance, changing it from 20 to 10.",
+            "set": {
+              "balance": "10",
+              "action": "Subtract 10"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "10",
+              "from": "action",
+              "to": "balance"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Remaining: \" + balance);",
+            "say": "Print the remaining balance, 10.",
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "Remaining: 10",
+              "from": "balance",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Remaining: 20",
+              "Remaining: 10"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "while (balance >= 10) {",
+            "say": "10 >= 10 is true. Enter the while body.",
+            "set": {
+              "check": "10 >= 10: true"
+            },
+            "active": [
+              "balance",
+              "check"
+            ],
+            "move": {
+              "text": "10",
+              "from": "balance",
+              "to": "check"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "balance -= 10;",
+            "say": "Subtract 10 from balance, changing it from 10 to 0.",
+            "set": {
+              "balance": "0",
+              "action": "Subtract 10"
+            },
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "0",
+              "from": "action",
+              "to": "balance"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.println(\"Remaining: \" + balance);",
+            "say": "Print the remaining balance, 0.",
+            "active": [
+              "balance"
+            ],
+            "move": {
+              "text": "Remaining: 0",
+              "from": "balance",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "while (balance >= 10) {",
+            "say": "0 >= 10 is false; leave the while loop.",
+            "set": {
+              "check": "0 >= 10: false",
+              "action": "Exit while"
+            },
+            "active": [
+              "check",
+              "action"
+            ],
+            "move": {
+              "text": "false",
+              "from": "check",
+              "to": "action"
+            }
+          },
+          {
+            "code": "System.out.println(\"Menu shown\");",
+            "say": "do-while executes the body at least once, before checking choice.",
+            "set": {
+              "action": "Show menu",
+              "status": "Wait for input"
+            },
+            "active": [
+              "action"
+            ],
+            "move": {
+              "text": "Menu shown",
+              "from": "action",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Remaining: 0",
+              "Menu shown"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(\"Enter choice (0 to exit):\");",
+            "say": "Display the prompt and wait for the next numeric choice.",
+            "active": [
+              "action",
+              "choice"
+            ],
+            "console": [
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "choice = sc.nextInt();",
+            "say": "Assume the learner enters 1; Scanner stores it in choice.",
+            "set": {
+              "choice": "1",
+              "status": "choice != 0"
+            },
+            "active": [
+              "choice"
+            ],
+            "move": {
+              "text": "1",
+              "from": [
+                105,
+                125
+              ],
+              "to": "choice"
+            },
+            "console": [
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1"
+            ]
+          },
+          {
+            "code": "} while (choice != 0);",
+            "say": "1 != 0 is true, so return to the menu body.",
+            "set": {
+              "status": "Repeat menu",
+              "action": "Show menu"
+            },
+            "active": [
+              "choice",
+              "status"
+            ],
+            "move": {
+              "text": "true",
+              "from": "choice",
+              "to": "status"
+            }
+          },
+          {
+            "code": "System.out.println(\"Menu shown\");",
+            "say": "The menu is printed again.",
+            "active": [
+              "action"
+            ],
+            "move": {
+              "text": "Menu shown",
+              "from": "action",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1",
+              "Menu shown"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(\"Enter choice (0 to exit):\");",
+            "say": "Display the prompt and wait for the next numeric choice.",
+            "active": [
+              "action",
+              "choice"
+            ],
+            "console": [
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "choice = sc.nextInt();",
+            "say": "Assume the next input is 0.",
+            "set": {
+              "choice": "0"
+            },
+            "active": [
+              "choice"
+            ],
+            "move": {
+              "text": "0",
+              "from": [
+                105,
+                125
+              ],
+              "to": "choice"
+            },
+            "console": [
+              "1",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "0"
+            ]
+          },
+          {
+            "code": "} while (choice != 0);",
+            "say": "0 != 0 is false. The menu loop ends.",
+            "set": {
+              "status": "Exit menu"
+            },
+            "active": [
+              "status"
+            ],
+            "move": {
+              "text": "false",
+              "from": "choice",
+              "to": "status"
+            }
+          },
+          {
+            "code": "for (int n = 1; n <= 5; n++) {",
+            "say": "Begin the final for loop with n = 1.",
+            "set": {
+              "n": "1",
+              "status": "Enter body"
+            },
+            "active": [
+              "n"
+            ],
+            "move": {
+              "text": "1",
+              "from": [
+                350,
+                126
+              ],
+              "to": "n"
+            }
+          },
+          {
+            "code": "System.out.println(n);",
+            "say": "n = 1 is printed.",
+            "active": [
+              "n"
+            ],
+            "move": {
+              "text": "1",
+              "from": "n",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "0",
+              "1"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "if (n == 2) continue;",
+            "say": "At n = 2, continue skips the print and moves to the update.",
+            "set": {
+              "n": "2",
+              "status": "Skip print"
+            },
+            "active": [
+              "n",
+              "status"
+            ],
+            "move": {
+              "text": "continue",
+              "from": "n",
+              "to": "status"
+            }
+          },
+          {
+            "code": "System.out.println(n);",
+            "say": "n = 3 does not match either condition, so print it.",
+            "set": {
+              "n": "3",
+              "status": "Print"
+            },
+            "active": [
+              "n"
+            ],
+            "move": {
+              "text": "3",
+              "from": "n",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Enter choice (0 to exit):",
+              "0",
+              "1",
+              "3"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "if (n == 4) break;",
+            "say": "At n = 4, break exits the for loop; 5 is never reached.",
+            "set": {
+              "n": "4",
+              "status": "Exit for"
+            },
+            "active": [
+              "n",
+              "status"
+            ],
+            "move": {
+              "text": "break",
+              "from": "n",
+              "to": "status"
+            },
+            "console": [
+              "Enter choice (0 to exit):",
+              "0",
+              "1",
+              "3"
+            ]
+          }
+        ]
+      }
+    ],
+    "06-methods": [
+      {
+        "title": "A method call creates a new execution frame",
+        "subtitle": "Arguments move to parameters; the return value comes back to main.",
+        "source": "CafeBill.java",
+        "caption": "calculateTotal receives 25 and 4, returns 100, and printBill prints the total.",
+        "items": [
+          {
+            "id": "mainframe",
+            "label": "main() · caller",
+            "x": 0,
+            "y": 0,
+            "w": 405,
+            "h": 242,
+            "kind": "frame",
+            "tone": "blue",
+            "value": ""
+          },
+          {
+            "id": "arg1",
+            "label": "Argument",
+            "x": 18,
+            "y": 44,
+            "w": 175,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "25"
+          },
+          {
+            "id": "arg2",
+            "label": "Argument",
+            "x": 211,
+            "y": 44,
+            "w": 175,
+            "h": 75,
+            "kind": "box",
+            "tone": "blue",
+            "value": "4"
+          },
+          {
+            "id": "amount",
+            "label": "int amount",
+            "x": 18,
+            "y": 151,
+            "w": 368,
+            "h": 75,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "callee",
+            "label": "calculateTotal() · active frame",
+            "x": 470,
+            "y": 0,
+            "w": 430,
+            "h": 242,
+            "kind": "frame",
+            "tone": "purple",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "price",
+            "label": "int price",
+            "x": 488,
+            "y": 44,
+            "w": 186,
+            "h": 75,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "quantity",
+            "label": "int quantity",
+            "x": 696,
+            "y": 44,
+            "w": 186,
+            "h": 75,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "return",
+            "label": "RETURN VALUE",
+            "x": 488,
+            "y": 151,
+            "w": 394,
+            "h": 75,
+            "kind": "box",
+            "tone": "green",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "printframe",
+            "label": "printBill() · active frame",
+            "x": 470,
+            "y": 0,
+            "w": 430,
+            "h": 242,
+            "kind": "frame",
+            "tone": "green",
+            "hidden": true
+          },
+          {
+            "id": "totalarg",
+            "label": "int total",
+            "x": 488,
+            "y": 75,
+            "w": 394,
+            "h": 95,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "int amount = calculateTotal(25, 4);",
+            "say": "main calls calculateTotal; a separate method frame appears.",
+            "active": [
+              "callee"
+            ],
+            "move": {
+              "text": "call",
+              "from": "arg1",
+              "to": "callee"
+            },
+            "show": [
+              "callee",
+              "price",
+              "quantity",
+              "return"
+            ]
+          },
+          {
+            "code": "static int calculateTotal(int price, int quantity) {",
+            "say": "Pass argument 25 by value into parameter price.",
+            "set": {
+              "price": "25"
+            },
+            "active": [
+              "price"
+            ],
+            "move": {
+              "text": "25",
+              "from": "arg1",
+              "to": "price"
+            }
+          },
+          {
+            "code": "static int calculateTotal(int price, int quantity) {",
+            "say": "Pass argument 4 by value into parameter quantity.",
+            "set": {
+              "quantity": "4"
+            },
+            "active": [
+              "quantity"
+            ],
+            "move": {
+              "text": "4",
+              "from": "arg2",
+              "to": "quantity"
+            }
+          },
+          {
+            "code": "return price * quantity;",
+            "say": "Multiply the two parameter values to produce 100.",
+            "set": {
+              "return": "100"
+            },
+            "active": [
+              "price",
+              "quantity",
+              "return"
+            ],
+            "move": {
+              "text": "100",
+              "from": "price",
+              "to": "return"
+            }
+          },
+          {
+            "code": "int amount = calculateTotal(25, 4);",
+            "say": "Return 100 and assign it to amount in main.",
+            "set": {
+              "amount": "100"
+            },
+            "active": [
+              "amount"
+            ],
+            "move": {
+              "text": "100",
+              "from": "return",
+              "to": "amount"
+            }
+          },
+          {
+            "code": "printBill(amount);",
+            "say": "calculateTotal returns. printBill gets a copy of amount in parameter total.",
+            "active": [
+              "totalarg"
+            ],
+            "move": {
+              "text": "100",
+              "from": "amount",
+              "to": "totalarg"
+            },
+            "hide": [
+              "callee",
+              "price",
+              "quantity",
+              "return"
+            ],
+            "show": [
+              "printframe",
+              "totalarg"
+            ],
+            "set": {
+              "totalarg": "100"
+            }
+          },
+          {
+            "code": "System.out.println(\"Total: \" + total);",
+            "say": "printBill receives the value and displays the result.",
+            "active": [
+              "totalarg"
+            ],
+            "move": {
+              "text": "Total: 100",
+              "from": "totalarg",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Total: 100"
+            ],
+            "console_arrival": true
+          }
+        ]
+      },
+      {
+        "title": "Overloading: same name, different parameters",
+        "subtitle": "Java chooses a matching method signature from the argument list.",
+        "source": "AreaCalculator.java",
+        "caption": "area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.",
+        "items": [
+          {
+            "id": "call",
+            "label": "CALL SITE",
+            "x": 0,
+            "y": 64,
+            "w": 245,
+            "h": 97,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "square",
+            "label": "area(int side)",
+            "x": 327,
+            "y": 5,
+            "w": 328,
+            "h": 96,
+            "kind": "box",
+            "tone": "purple",
+            "value": "side × side"
+          },
+          {
+            "id": "rectangle",
+            "label": "area(int length, int width)",
+            "x": 327,
+            "y": 141,
+            "w": 328,
+            "h": 96,
+            "kind": "box",
+            "tone": "purple",
+            "value": "length × width"
+          },
+          {
+            "id": "result",
+            "label": "RETURN",
+            "x": 710,
+            "y": 64,
+            "w": 190,
+            "h": 97,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "System.out.println(area(5));",
+            "say": "One int argument matches area(int side).",
+            "set": {
+              "call": "area(5)"
+            },
+            "active": [
+              "square"
+            ],
+            "move": {
+              "text": "5",
+              "from": "call",
+              "to": "square"
+            }
+          },
+          {
+            "code": "return side * side;",
+            "say": "Calculate 5 × 5 and return 25.",
+            "set": {
+              "square": "5 × 5",
+              "result": "25"
+            },
+            "active": [
+              "square",
+              "result"
+            ],
+            "move": {
+              "text": "25",
+              "from": "square",
+              "to": "result"
+            }
+          },
+          {
+            "code": "System.out.println(area(5));",
+            "say": "The first println prints the returned area.",
+            "active": [
+              "result"
+            ],
+            "move": {
+              "text": "25",
+              "from": "result",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "25"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(area(5, 3));",
+            "say": "Two int arguments match the second overload.",
+            "set": {
+              "call": "area(5, 3)"
+            },
+            "active": [
+              "rectangle"
+            ],
+            "move": {
+              "text": "5, 3",
+              "from": "call",
+              "to": "rectangle"
+            }
+          },
+          {
+            "code": "return length * width;",
+            "say": "Calculate 5 × 3 and return 15.",
+            "set": {
+              "rectangle": "5 × 3",
+              "result": "15"
+            },
+            "active": [
+              "rectangle",
+              "result"
+            ],
+            "move": {
+              "text": "15",
+              "from": "rectangle",
+              "to": "result"
+            }
+          },
+          {
+            "code": "System.out.println(area(5, 3));",
+            "say": "The second println writes 15.",
+            "active": [
+              "result"
+            ],
+            "move": {
+              "text": "15",
+              "from": "result",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "25",
+              "15"
+            ],
+            "console_arrival": true
+          }
+        ],
+        "edges": [
+          [
+            "call",
+            "square"
+          ],
+          [
+            "call",
+            "rectangle"
+          ],
+          [
+            "square",
+            "result"
+          ],
+          [
+            "rectangle",
+            "result"
+          ]
+        ]
+      }
+    ],
+    "07-arrays": [
+      {
+        "title": "Array marks: fill the slots, then traverse",
+        "subtitle": "Logical indexed storage: every value enters its own slot; the pointer visits each element.",
+        "source": "ClassMarks.java",
+        "caption": "The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.",
+        "items": [
+          {
+            "id": "source",
+            "label": "ARRAY INITIALIZER",
+            "x": 250,
+            "y": 0,
+            "w": 400,
+            "h": 54,
+            "kind": "box",
+            "tone": "purple",
+            "value": "78, 90, 65, 82"
+          },
+          {
+            "id": "a0",
+            "label": "[0]",
+            "x": 210,
+            "y": 99,
+            "w": 120,
+            "h": 63,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "a1",
+            "label": "[1]",
+            "x": 330,
+            "y": 99,
+            "w": 120,
+            "h": 63,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "a2",
+            "label": "[2]",
+            "x": 450,
+            "y": 99,
+            "w": 120,
+            "h": 63,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "a3",
+            "label": "[3]",
+            "x": 570,
+            "y": 99,
+            "w": 120,
+            "h": 63,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "max",
+            "label": "int max",
+            "x": 0,
+            "y": 181,
+            "w": 283,
+            "h": 61,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "sum",
+            "label": "int sum",
+            "x": 308,
+            "y": 181,
+            "w": 283,
+            "h": 61,
+            "kind": "box",
+            "tone": "blue",
+            "value": "—"
+          },
+          {
+            "id": "mark",
+            "label": "Current mark",
+            "x": 616,
+            "y": 181,
+            "w": 284,
+            "h": 61,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "int[] marks = {78, 90, 65, 82};",
+            "say": "Create an int array with four indexed slots. Initialisation fills them in order.",
+            "active": [
+              "source"
+            ]
+          },
+          {
+            "code": "int[] marks = {78, 90, 65, 82};",
+            "say": "Store 78 at index 0; earlier values stay in their slots.",
+            "set": {
+              "a0": "78"
+            },
+            "active": [
+              "a0"
+            ],
+            "move": {
+              "text": "78",
+              "from": "source",
+              "to": "a0"
+            },
+            "seconds": 2.2
+          },
+          {
+            "code": "int[] marks = {78, 90, 65, 82};",
+            "say": "Store 90 at index 1; earlier values stay in their slots.",
+            "set": {
+              "a1": "90"
+            },
+            "active": [
+              "a1"
+            ],
+            "move": {
+              "text": "90",
+              "from": "source",
+              "to": "a1"
+            },
+            "seconds": 2.2
+          },
+          {
+            "code": "int[] marks = {78, 90, 65, 82};",
+            "say": "Store 65 at index 2; earlier values stay in their slots.",
+            "set": {
+              "a2": "65"
+            },
+            "active": [
+              "a2"
+            ],
+            "move": {
+              "text": "65",
+              "from": "source",
+              "to": "a2"
+            },
+            "seconds": 2.2
+          },
+          {
+            "code": "int[] marks = {78, 90, 65, 82};",
+            "say": "Store 82 at index 3; earlier values stay in their slots.",
+            "set": {
+              "a3": "82"
+            },
+            "active": [
+              "a3"
+            ],
+            "move": {
+              "text": "82",
+              "from": "source",
+              "to": "a3"
+            },
+            "seconds": 2.2
+          },
+          {
+            "code": "int max = marks[0];",
+            "say": "Read index 0 and initialise max to 78.",
+            "set": {
+              "max": "78"
+            },
+            "active": [
+              "a0",
+              "max"
+            ],
+            "move": {
+              "text": "78",
+              "from": "a0",
+              "to": "max"
+            }
+          },
+          {
+            "code": "int sum = 0;",
+            "say": "Start the running sum at zero.",
+            "set": {
+              "sum": "0"
+            },
+            "active": [
+              "sum"
+            ],
+            "move": {
+              "text": "0",
+              "from": [
+                450,
+                165
+              ],
+              "to": "sum"
+            }
+          },
+          {
+            "code": "for (int mark : marks) {",
+            "say": "Visit the next element (78); mark receives its value.",
+            "set": {
+              "mark": "78"
+            },
+            "active": [
+              "a0",
+              "mark"
+            ],
+            "move": {
+              "text": "78",
+              "from": "a0",
+              "to": "mark"
+            },
+            "pointer": [
+              "a0",
+              "a0"
+            ],
+            "pointer_offset": -48,
+            "seconds": 1.8
+          },
+          {
+            "code": "sum += mark;",
+            "say": "Add 78 to the running total: sum becomes 78.",
+            "set": {
+              "sum": "78"
+            },
+            "active": [
+              "sum",
+              "a0"
+            ],
+            "move": {
+              "text": "78",
+              "from": "mark",
+              "to": "sum"
+            },
+            "seconds": 1.8,
+            "pointer": [
+              "a0",
+              "a0"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "if (mark > max) {",
+            "say": "78 is not larger than 78; keep max unchanged.",
+            "active": [
+              "max",
+              "a0"
+            ],
+            "seconds": 1.8,
+            "pointer": [
+              "a0",
+              "a0"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "for (int mark : marks) {",
+            "say": "Visit the next element (90); mark receives its value.",
+            "set": {
+              "mark": "90"
+            },
+            "active": [
+              "a1",
+              "mark"
+            ],
+            "move": {
+              "text": "90",
+              "from": "a1",
+              "to": "mark"
+            },
+            "pointer": [
+              "a0",
+              "a1"
+            ],
+            "pointer_offset": -48,
+            "seconds": 1.8
+          },
+          {
+            "code": "sum += mark;",
+            "say": "Add 90 to the running total: sum becomes 168.",
+            "set": {
+              "sum": "168"
+            },
+            "active": [
+              "sum",
+              "a1"
+            ],
+            "move": {
+              "text": "90",
+              "from": "mark",
+              "to": "sum"
+            },
+            "seconds": 1.8,
+            "pointer": [
+              "a1",
+              "a1"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "max = mark;",
+            "say": "90 is larger than the previous max, so replace max with 90.",
+            "set": {
+              "max": "90"
+            },
+            "active": [
+              "max",
+              "a1"
+            ],
+            "move": {
+              "text": "90",
+              "from": "mark",
+              "to": "max"
+            },
+            "seconds": 1.8,
+            "pointer": [
+              "a1",
+              "a1"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "for (int mark : marks) {",
+            "say": "Visit the next element (65); mark receives its value.",
+            "set": {
+              "mark": "65"
+            },
+            "active": [
+              "a2",
+              "mark"
+            ],
+            "move": {
+              "text": "65",
+              "from": "a2",
+              "to": "mark"
+            },
+            "pointer": [
+              "a1",
+              "a2"
+            ],
+            "pointer_offset": -48,
+            "seconds": 1.8
+          },
+          {
+            "code": "sum += mark;",
+            "say": "Add 65 to the running total: sum becomes 233.",
+            "set": {
+              "sum": "233"
+            },
+            "active": [
+              "sum",
+              "a2"
+            ],
+            "move": {
+              "text": "65",
+              "from": "mark",
+              "to": "sum"
+            },
+            "seconds": 1.8,
+            "pointer": [
+              "a2",
+              "a2"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "if (mark > max) {",
+            "say": "65 is not larger than 90; keep max unchanged.",
+            "active": [
+              "max",
+              "a2"
+            ],
+            "seconds": 1.8,
+            "pointer": [
+              "a2",
+              "a2"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "for (int mark : marks) {",
+            "say": "Visit the next element (82); mark receives its value.",
+            "set": {
+              "mark": "82"
+            },
+            "active": [
+              "a3",
+              "mark"
+            ],
+            "move": {
+              "text": "82",
+              "from": "a3",
+              "to": "mark"
+            },
+            "pointer": [
+              "a2",
+              "a3"
+            ],
+            "pointer_offset": -48,
+            "seconds": 1.8
+          },
+          {
+            "code": "sum += mark;",
+            "say": "Add 82 to the running total: sum becomes 315.",
+            "set": {
+              "sum": "315"
+            },
+            "active": [
+              "sum",
+              "a3"
+            ],
+            "move": {
+              "text": "82",
+              "from": "mark",
+              "to": "sum"
+            },
+            "seconds": 1.8,
+            "pointer": [
+              "a3",
+              "a3"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "if (mark > max) {",
+            "say": "82 is not larger than 90; keep max unchanged.",
+            "active": [
+              "max",
+              "a3"
+            ],
+            "seconds": 1.8,
+            "pointer": [
+              "a3",
+              "a3"
+            ],
+            "pointer_offset": -48
+          },
+          {
+            "code": "System.out.println(\"Highest: \" + max);",
+            "say": "Traversal finished. Print the highest mark, 90.",
+            "active": [
+              "max"
+            ],
+            "move": {
+              "text": "Highest: 90",
+              "from": "max",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Highest: 90"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(\"Average: \" + (double) sum / marks.length);",
+            "say": "Divide sum 315 by length 4, giving 78.75.",
+            "active": [
+              "sum"
+            ],
+            "move": {
+              "text": "Average: 78.75",
+              "from": "sum",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Highest: 90",
+              "Average: 78.75"
+            ],
+            "console_arrival": true
+          }
+        ]
+      },
+      {
+        "title": "A two-dimensional array: classroom seats",
+        "subtitle": "Think of rows and columns; Java int[][] is an array of row arrays.",
+        "source": "ClassroomSeats.java",
+        "caption": "The nested loops read each seat in row-major order, printing a newline after each row.",
+        "items": [
+          {
+            "id": "row",
+            "label": "int row",
+            "x": 0,
+            "y": 16,
+            "w": 160,
+            "h": 78,
+            "kind": "box",
+            "tone": "purple",
+            "value": "—"
+          },
+          {
+            "id": "col",
+            "label": "int col",
+            "x": 0,
+            "y": 132,
+            "w": 160,
+            "h": 78,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "s00",
+            "label": "[0][0]",
+            "x": 225,
+            "y": 45,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "s01",
+            "label": "[0][1]",
+            "x": 355,
+            "y": 45,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "s02",
+            "label": "[0][2]",
+            "x": 485,
+            "y": 45,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "s10",
+            "label": "[1][0]",
+            "x": 225,
+            "y": 152,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "s11",
+            "label": "[1][1]",
+            "x": 355,
+            "y": 152,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "s12",
+            "label": "[1][2]",
+            "x": 485,
+            "y": 152,
+            "w": 130,
+            "h": 70,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "0"
+          },
+          {
+            "id": "value",
+            "label": "CURRENT SEAT",
+            "x": 665,
+            "y": 80,
+            "w": 235,
+            "h": 95,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "{1, 2, 3},",
+            "say": "Initialise row 0, column 0 with 1.",
+            "set": {
+              "s00": "1"
+            },
+            "active": [
+              "s00"
+            ],
+            "move": {
+              "text": "1",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s00"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "{1, 2, 3},",
+            "say": "Initialise row 0, column 1 with 2.",
+            "set": {
+              "s01": "2"
+            },
+            "active": [
+              "s01"
+            ],
+            "move": {
+              "text": "2",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s01"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "{1, 2, 3},",
+            "say": "Initialise row 0, column 2 with 3.",
+            "set": {
+              "s02": "3"
+            },
+            "active": [
+              "s02"
+            ],
+            "move": {
+              "text": "3",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s02"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "{4, 5, 6}",
+            "say": "Initialise row 1, column 0 with 4.",
+            "set": {
+              "s10": "4"
+            },
+            "active": [
+              "s10"
+            ],
+            "move": {
+              "text": "4",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s10"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "{4, 5, 6}",
+            "say": "Initialise row 1, column 1 with 5.",
+            "set": {
+              "s11": "5"
+            },
+            "active": [
+              "s11"
+            ],
+            "move": {
+              "text": "5",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s11"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "{4, 5, 6}",
+            "say": "Initialise row 1, column 2 with 6.",
+            "set": {
+              "s12": "6"
+            },
+            "active": [
+              "s12"
+            ],
+            "move": {
+              "text": "6",
+              "from": [
+                625,
+                12
+              ],
+              "to": "s12"
+            },
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int row = 0; row < seats.length; row++) {",
+            "say": "Start at the first row. The inner loop visits its columns.",
+            "active": [
+              "row"
+            ],
+            "set": {
+              "row": "0"
+            }
+          },
+          {
+            "code": "for (int col = 0; col < seats[row].length; col++) {",
+            "say": "Initialise the inner loop at column 0 for row 0.",
+            "set": {
+              "col": "0"
+            },
+            "active": [
+              "col"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[0][0] = 1 and print it.",
+            "set": {
+              "row": "0",
+              "col": "0",
+              "value": "1"
+            },
+            "active": [
+              "s00",
+              "value"
+            ],
+            "move": {
+              "text": "1",
+              "from": "s00",
+              "to": "value"
+            },
+            "pointer": [
+              "s00",
+              "s00"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[0][1] = 2 and print it.",
+            "set": {
+              "row": "0",
+              "col": "1",
+              "value": "2"
+            },
+            "active": [
+              "s01",
+              "value"
+            ],
+            "move": {
+              "text": "2",
+              "from": "s01",
+              "to": "value"
+            },
+            "pointer": [
+              "s00",
+              "s01"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1 2"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[0][2] = 3 and print it.",
+            "set": {
+              "row": "0",
+              "col": "2",
+              "value": "3"
+            },
+            "active": [
+              "s02",
+              "value"
+            ],
+            "move": {
+              "text": "3",
+              "from": "s02",
+              "to": "value"
+            },
+            "pointer": [
+              "s01",
+              "s02"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1 2 3"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.println();",
+            "say": "The first row is complete. println moves the console to the next line.",
+            "active": [
+              "row",
+              "col"
+            ],
+            "console": [
+              "1 2 3",
+              ""
+            ]
+          },
+          {
+            "code": "for (int row = 0; row < seats.length; row++) {",
+            "say": "Advance to row 1, then initialise its inner loop.",
+            "set": {
+              "row": "1",
+              "col": "—"
+            },
+            "active": [
+              "row"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "for (int col = 0; col < seats[row].length; col++) {",
+            "say": "The inner loop starts again at column 0.",
+            "set": {
+              "col": "0"
+            },
+            "active": [
+              "col"
+            ],
+            "seconds": 1.7
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[1][0] = 4 and print it.",
+            "set": {
+              "row": "1",
+              "col": "0",
+              "value": "4"
+            },
+            "active": [
+              "s10",
+              "value"
+            ],
+            "move": {
+              "text": "4",
+              "from": "s10",
+              "to": "value"
+            },
+            "pointer": [
+              "s10",
+              "s10"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1 2 3",
+              "4"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[1][1] = 5 and print it.",
+            "set": {
+              "row": "1",
+              "col": "1",
+              "value": "5"
+            },
+            "active": [
+              "s11",
+              "value"
+            ],
+            "move": {
+              "text": "5",
+              "from": "s11",
+              "to": "value"
+            },
+            "pointer": [
+              "s10",
+              "s11"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1 2 3",
+              "4 5"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.print(seats[row][col] + \" \");",
+            "say": "Read seats[1][2] = 6 and print it.",
+            "set": {
+              "row": "1",
+              "col": "2",
+              "value": "6"
+            },
+            "active": [
+              "s12",
+              "value"
+            ],
+            "move": {
+              "text": "6",
+              "from": "s12",
+              "to": "value"
+            },
+            "pointer": [
+              "s11",
+              "s12"
+            ],
+            "pointer_offset": -50,
+            "console": [
+              "1 2 3",
+              "4 5 6"
+            ],
+            "seconds": 2.2
+          },
+          {
+            "code": "System.out.println();",
+            "say": "After the last column of each row, println ends that row.",
+            "active": [
+              "row",
+              "col"
+            ],
+            "console": [
+              "1 2 3",
+              "4 5 6"
+            ]
+          }
+        ]
+      }
+    ],
+    "08-strings": [
+      {
+        "title": "String operations do not change the original",
+        "subtitle": "Spaces are shown as ␠. These cells illustrate logical characters, not physical JVM storage.",
+        "source": "StudentId.java",
+        "caption": "trim returns a String value without changing name; length, substring, equals and charAt read cleaned.",
+        "items": [
+          {
+            "id": "name",
+            "label": "String name (original)",
+            "x": 0,
+            "y": 0,
+            "w": 245,
+            "h": 62,
+            "kind": "box",
+            "tone": "purple",
+            "value": "\"  Anu  \""
+          },
+          {
+            "id": "cleaned",
+            "label": "String cleaned",
+            "x": 0,
+            "y": 125,
+            "w": 245,
+            "h": 62,
+            "kind": "box",
+            "tone": "teal",
+            "value": "—"
+          },
+          {
+            "id": "c0",
+            "label": "[0]",
+            "x": 280,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "␠"
+          },
+          {
+            "id": "c1",
+            "label": "[1]",
+            "x": 368,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "␠"
+          },
+          {
+            "id": "c2",
+            "label": "[2]",
+            "x": 456,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "A"
+          },
+          {
+            "id": "c3",
+            "label": "[3]",
+            "x": 544,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "n"
+          },
+          {
+            "id": "c4",
+            "label": "[4]",
+            "x": 632,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "u"
+          },
+          {
+            "id": "c5",
+            "label": "[5]",
+            "x": 720,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "␠"
+          },
+          {
+            "id": "c6",
+            "label": "[6]",
+            "x": 808,
+            "y": 35,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "purple",
+            "value": "␠"
+          },
+          {
+            "id": "d0",
+            "label": "[0]",
+            "x": 280,
+            "y": 143,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "d1",
+            "label": "[1]",
+            "x": 368,
+            "y": 143,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "d2",
+            "label": "[2]",
+            "x": 456,
+            "y": 143,
+            "w": 88,
+            "h": 60,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "—",
+            "hidden": true
+          },
+          {
+            "id": "result",
+            "label": "RESULT",
+            "x": 590,
+            "y": 142,
+            "w": 310,
+            "h": 74,
+            "kind": "box",
+            "tone": "green",
+            "value": "—"
+          }
+        ],
+        "steps": [
+          {
+            "code": "String name = \"  Anu  \";",
+            "say": "name refers to text with leading and trailing spaces.",
+            "active": [
+              "name",
+              "c2",
+              "c3",
+              "c4"
+            ]
+          },
+          {
+            "code": "String cleaned = name.trim();",
+            "say": "trim removes the surrounding spaces from the returned value; name remains unchanged.",
+            "set": {
+              "cleaned": "\"Anu\"",
+              "d0": "A",
+              "d1": "n",
+              "d2": "u"
+            },
+            "active": [
+              "cleaned",
+              "d0",
+              "d1",
+              "d2"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "name",
+              "to": "cleaned"
+            },
+            "show": [
+              "d0",
+              "d1",
+              "d2"
+            ]
+          },
+          {
+            "code": "System.out.println(cleaned);",
+            "say": "Print the cleaned text, Anu.",
+            "active": [
+              "cleaned"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "cleaned",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Anu"
+            ],
+            "console_arrival": true
+          },
+          {
+            "code": "System.out.println(cleaned.length());",
+            "say": "There are three characters in cleaned.",
+            "set": {
+              "result": "3"
+            },
+            "active": [
+              "d0",
+              "d1",
+              "d2",
+              "result"
+            ],
+            "move": {
+              "text": "3",
+              "from": "cleaned",
+              "to": "result"
+            },
+            "console": [
+              "Anu",
+              "3"
+            ]
+          },
+          {
+            "code": "System.out.println(cleaned.substring(0, 2));",
+            "say": "Take index 0 up to, but not including, index 2: An.",
+            "set": {
+              "result": "An"
+            },
+            "active": [
+              "d0",
+              "d1",
+              "result"
+            ],
+            "move": {
+              "text": "An",
+              "from": "d1",
+              "to": "result"
+            },
+            "console": [
+              "Anu",
+              "3",
+              "An"
+            ]
+          },
+          {
+            "code": "System.out.println(cleaned.equals(\"Anu\"));",
+            "say": "equals compares the text content, so this is true.",
+            "set": {
+              "result": "true"
+            },
+            "active": [
+              "cleaned",
+              "result"
+            ],
+            "move": {
+              "text": "true",
+              "from": "cleaned",
+              "to": "result"
+            },
+            "console": [
+              "Anu",
+              "3",
+              "An",
+              "true"
+            ]
+          },
+          {
+            "code": "System.out.println(cleaned.charAt(0));",
+            "say": "Index 0 contains A. Read the character, not the whole String.",
+            "set": {
+              "result": "A"
+            },
+            "active": [
+              "d0",
+              "result"
+            ],
+            "move": {
+              "text": "A",
+              "from": "d0",
+              "to": "result"
+            },
+            "pointer": [
+              "d0",
+              "d0"
+            ],
+            "pointer_offset": -48,
+            "console": [
+              "Anu",
+              "3",
+              "An",
+              "true",
+              "A"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "StringBuilder: watch the same object grow",
+        "subtitle": "Logical text segments grow as append adds characters to the same builder.",
+        "source": "AttendanceMessage.java",
+        "caption": "The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.",
+        "items": [
+          {
+            "id": "names",
+            "label": "SOURCE ARRAY",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 67,
+            "kind": "box",
+            "tone": "purple",
+            "value": "Anu  Ravi  Meera"
+          },
+          {
+            "id": "chunk",
+            "label": "NEXT CHUNK",
+            "x": 515,
+            "y": 0,
+            "w": 385,
+            "h": 67,
+            "kind": "box",
+            "tone": "amber",
+            "value": "—"
+          },
+          {
+            "id": "builder",
+            "label": "StringBuilder · logical contents",
+            "x": 0,
+            "y": 105,
+            "w": 900,
+            "h": 137,
+            "kind": "frame",
+            "tone": "teal",
+            "value": ""
+          },
+          {
+            "id": "prefix",
+            "label": "",
+            "x": 16,
+            "y": 158,
+            "w": 180,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "a",
+            "label": "",
+            "x": 196,
+            "y": 158,
+            "w": 100,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "comma1",
+            "label": "",
+            "x": 296,
+            "y": 158,
+            "w": 54,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "r",
+            "label": "",
+            "x": 350,
+            "y": 158,
+            "w": 120,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "comma2",
+            "label": "",
+            "x": 470,
+            "y": 158,
+            "w": 54,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          },
+          {
+            "id": "m",
+            "label": "",
+            "x": 524,
+            "y": 158,
+            "w": 150,
+            "h": 64,
+            "kind": "cell",
+            "tone": "teal",
+            "value": "",
+            "hidden": true
+          }
+        ],
+        "steps": [
+          {
+            "code": "StringBuilder message = new StringBuilder(\"Present: \");",
+            "say": "Create one builder containing the prefix Present:.",
+            "active": [
+              "prefix"
+            ],
+            "move": {
+              "text": "Present: ",
+              "from": [
+                200,
+                85
+              ],
+              "to": "prefix"
+            },
+            "set": {
+              "prefix": "Present: "
+            },
+            "show": [
+              "prefix"
+            ]
+          },
+          {
+            "code": "message.append(names[i]);",
+            "say": "Append Anu to the same builder. The prefix stays in place.",
+            "set": {
+              "chunk": "Anu",
+              "a": "Anu"
+            },
+            "active": [
+              "a"
+            ],
+            "move": {
+              "text": "Anu",
+              "from": "names",
+              "to": "a"
+            },
+            "show": [
+              "a"
+            ]
+          },
+          {
+            "code": "if (i > 0) message.append(\", \");",
+            "say": "Next iteration: append a separator before the next name.",
+            "set": {
+              "chunk": "\", \"",
+              "comma1": ", "
+            },
+            "active": [
+              "comma1"
+            ],
+            "move": {
+              "text": ", ",
+              "from": "chunk",
+              "to": "comma1"
+            },
+            "show": [
+              "comma1"
+            ]
+          },
+          {
+            "code": "message.append(names[i]);",
+            "say": "Append Ravi after the separator.",
+            "set": {
+              "chunk": "Ravi",
+              "r": "Ravi"
+            },
+            "active": [
+              "r"
+            ],
+            "move": {
+              "text": "Ravi",
+              "from": "names",
+              "to": "r"
+            },
+            "show": [
+              "r"
+            ]
+          },
+          {
+            "code": "if (i > 0) message.append(\", \");",
+            "say": "Append another separator.",
+            "set": {
+              "chunk": "\", \"",
+              "comma2": ", "
+            },
+            "active": [
+              "comma2"
+            ],
+            "move": {
+              "text": ", ",
+              "from": "chunk",
+              "to": "comma2"
+            },
+            "show": [
+              "comma2"
+            ]
+          },
+          {
+            "code": "message.append(names[i]);",
+            "say": "Append Meera; the existing text stays unchanged.",
+            "set": {
+              "chunk": "Meera",
+              "m": "Meera"
+            },
+            "active": [
+              "m"
+            ],
+            "move": {
+              "text": "Meera",
+              "from": "names",
+              "to": "m"
+            },
+            "show": [
+              "m"
+            ]
+          },
+          {
+            "code": "System.out.println(message.toString());",
+            "say": "toString returns the completed String, then println prints it.",
+            "active": [
+              "builder"
+            ],
+            "move": {
+              "text": "Final String",
+              "from": "builder",
+              "to": [
+                450,
+                315
+              ]
+            },
+            "console": [
+              "Present: Anu, Ravi, Meera"
+            ],
+            "console_arrival": true
+          }
+        ]
+      }
+    ]
+  }
+}

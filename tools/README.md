@@ -16,4 +16,4 @@ See [the recorded verification result](TEST_RESULTS.md).
 
 ## Maintain the visual walkthroughs
 
-All diagrams and the course banner are generated from one editable configuration. See [Visuals: edit and regenerate](VISUALS.md) for the workflow.
+All diagrams and the course banner are generated from editable configurations. See [Visuals: edit and regenerate](VISUALS.md) for the workflow.

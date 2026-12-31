@@ -1,0 +1,319 @@
+"""Data-driven execution traces for the eight beginner chapters.
+
+SVG contains only local vector graphics and a synchronized CSS timeline.
+The static final frame is also a complete, readable diagram. Positions use
+the 900 x 242 work area; step actions describe changes, not drawing commands.
+"""
+import json
+import re
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "tools/fundamentals_visuals.json"
+W, H = 960, 660
+OX, OY = 30, 202
+FONT = "system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,Consolas,Menlo,monospace"
+C = dict(bg="#0B1424", panel="#111E32", border="#344960", text="#F0F5FC",
+         dim="#AFC1D5", teal="#62E4DD", amber="#FFD28A", blue="#91C7FF",
+         green="#92E6AE", purple="#C6B5FF", red="#FCA5A5", result="#183D3C",
+         code="#102035", console="#080F1B")
+BEGIN = "<!-- course-visual:start -->"
+END = "<!-- course-visual:end -->"
+SECOND_BEGIN = "<!-- course-visual-example-2:start -->"
+SECOND_END = "<!-- course-visual-example-2:end -->"
+
+
+def t(x, y, value, size=20, color="text", weight=500, anchor="start", mono=False,
+      available=None):
+    value = str(value)
+    if available is not None:
+        size = min(size, max(10, int(available / (max(1, len(value)) * (.64 if mono else .60)))))
+    return (f'<text x="{x:g}" y="{y:g}" font-family="{MONO if mono else FONT}" '
+            f'font-size="{size}" font-weight="{weight}" fill="{C.get(color,color)}" '
+            f'text-anchor="{anchor}">{escape(value)}</text>')
+
+
+def rect(x, y, w, h, color="panel", stroke="border", r=9, sw=1):
+    return (f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" '
+            f'fill="{C.get(color,color)}" stroke="{C.get(stroke,stroke)}" stroke-width="{sw}"/>')
+
+
+def line(x1, y1, x2, y2, color="border", sw=2, arrow=False):
+    return (f'<path d="M{x1:g} {y1:g} L{x2:g} {y2:g}" fill="none" stroke="{C.get(color,color)}" '
+            f'stroke-width="{sw}" stroke-linecap="round"'
+            + (' marker-end="url(#arrow)"' if arrow else '') + '/>')
+
+
+def geometry(item):
+    return (OX + item["x"], OY + item["y"], item["w"], item["h"])
+
+
+def center(item):
+    x,y,w,h=geometry(item)
+    return (x+w/2,y+h/2)
+
+
+def endpoint(value, items):
+    if isinstance(value, str):
+        return center(items[value])
+    return OX + value[0], OY + value[1]
+
+
+def edge_path(edge, items):
+    points=[endpoint(point,items) for point in edge]
+    def boundary(origin,target,item):
+        dx,dy=target[0]-origin[0],target[1]-origin[1]
+        w,h=item["w"],item["h"]
+        if item.get("kind")=="decision":
+            scale=1/(abs(dx)/(w/2)+abs(dy)/(h/2)) if dx or dy else 0
+        else:
+            scale=min(w/2/abs(dx) if dx else float("inf"),
+                      h/2/abs(dy) if dy else float("inf"))
+        if dx or dy:
+            length=(dx*dx+dy*dy)**.5
+            return origin[0]+dx*scale+dx/length*4,origin[1]+dy*scale+dy/length*4
+        return origin
+    if isinstance(edge[0],str):
+        points[0]=boundary(points[0],points[1],items[edge[0]])
+    if isinstance(edge[-1],str):
+        points[-1]=boundary(points[-1],points[-2],items[edge[-1]])
+    path="M"+" L".join(f"{x:g} {y:g}" for x,y in points)
+    return f'<path d="{path}" fill="none" stroke="#71859B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>'
+
+
+def cell(item, value, active=False, hidden=False, value_class=None):
+    if hidden:
+        return ""
+    x,y,w,h=geometry(item)
+    kind=item.get("kind","box")
+    color=item.get("tone","blue")
+    stroke=color if active else "border"
+    if kind=="label":
+        return t(x,y+22,item["label"],18,color,650,available=w)
+    if kind=="frame":
+        return rect(x,y,w,h,"none",stroke,10,2) + t(x+12,y+22,item["label"],16,color,700,available=w-24)
+    if kind=="decision":
+        shape=(f'<path d="M{x+w/2:g} {y:g} L{x+w:g} {y+h/2:g} L{x+w/2:g} {y+h:g} '
+               f'L{x:g} {y+h/2:g} Z" fill="{C["panel"]}" stroke="{C[stroke]}" stroke-width="{2.5 if active else 1.3}"/>')
+        cap=t(x+w/2,y+h/2-6,item["label"],15,color,700,"middle",available=w*.65)
+        val=t(x+w/2,y+h/2+18,value,18,"text",650,"middle",True,w*.65)
+        if value_class:
+            val=f'<g class="{value_class}">{val}</g>'
+        return shape+cap+val
+    if kind=="cell":
+        # Index above an actual contiguous slot, with the stored value centered.
+        shape=rect(x,y,w,h,"result" if active else "panel",stroke,3,2.4 if active else 1.3)
+        label=t(x+w/2,y-9,item["label"],16,"dim",550,"middle",available=w)
+        val=t(x+w/2,y+h/2+8,value,27,color if active else "text",650,"middle",True,w-10)
+    else:
+        shape=rect(x,y,w,h,"result" if active else "panel",stroke,9,2.4 if active else 1.2)
+        label=t(x+12,y+(15 if h<66 else 21),item["label"],13 if h<66 else 16,color,650,available=w-24)
+        val=t(x+w/2,y+(h-9 if h<66 else h/2+13),value,21 if h<66 else 24,"text",650,"middle",True,w-22)
+    if value_class:
+        val=f'<g class="{value_class}">{val}</g>'
+    return shape+label+val
+
+
+def track(scene, items, before, after, visible, step, i, timings, css, static=False):
+    start, end, total = timings
+    duration = end-start
+    travel=min(1.05,duration*.43)
+    phase_start=100*start/total
+    phase_end=100*end/total
+    landing=100*(start+travel)/total
+    motion=step.get("move")
+    pointer=step.get("pointer")
+    outputs=[]
+    # Canvas relationships and labels, with no false claim about physical JVM layout.
+    for edge in scene.get("edges",[]):
+        outputs.append(edge_path(edge,items))
+    dest=motion["to"] if motion and isinstance(motion["to"],str) else None
+    for name,item in items.items():
+        if name not in visible:
+            continue
+        value=after.get(name,"")
+        active=name in step.get("active",[])
+        if not static and name==dest and before.get(name,"")!=value:
+            cls=f"arrive{i}"
+            oldcls=f"previous{i}"
+            outputs.append(cell(item,value,active,value_class=cls))
+            # Show only the old value until the moving token reaches the slot.
+            x,y,w,h=geometry(item)
+            if item.get("kind")=="decision":
+                old=t(x+w/2,y+h/2+18,before.get(name,""),18,"text",650,"middle",True,w*.65)
+            elif item.get("kind")=="cell":
+                old=t(x+w/2,y+h/2+8,before.get(name,""),27,"text",650,"middle",True,w-10)
+            else:
+                old=t(x+w/2,y+(h-9 if h<66 else h/2+13),before.get(name,""),21 if h<66 else 24,"text",650,"middle",True,w-22)
+            outputs.append(f'<g class="{oldcls}" opacity="0">{old}</g>')
+            css.append(f'@keyframes {cls}{{0%,{landing:.6f}%{{opacity:0}} {landing+.0001:.6f}%,100%{{opacity:1}}}} .{cls}{{animation:{cls} {total:g}s step-end infinite}}')
+            css.append(f'@keyframes {oldcls}{{0%{{opacity:1}} {landing:.6f}%,100%{{opacity:0}}}} .{oldcls}{{animation:{oldcls} {total:g}s step-end infinite}}')
+        else:
+            outputs.append(cell(item,value,active))
+    if not static and motion:
+        a=endpoint(motion["from"],items); b=endpoint(motion["to"],items)
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        value=str(motion["text"])
+        tw=max(48,min(270,20+len(value)*12))
+        cls=f"move{i}"
+        token=rect(a[0]-tw/2,a[1]-20,tw,40,"result","teal",6,2)+t(a[0],a[1]+7,value,21,"teal",700,"middle",True,tw-10)
+        outputs.append(f'<g class="{cls}" opacity="0">{token}</g>')
+        # A continuous translation, with a short fade after arrival.
+        fade=min(phase_end-.0002,landing+100*.12/total)
+        css.append(f'@keyframes {cls}{{0%,{phase_start:.6f}%{{opacity:0;transform:translate(0px,0px)}} '
+                   f'{phase_start+.0001:.6f}%{{opacity:1;transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.72,.35,1)}} '
+                   f'{landing:.6f}%{{opacity:1;transform:translate({dx:g}px,{dy:g}px)}} '
+                   f'{fade:.6f}%,100%{{opacity:0;transform:translate({dx:g}px,{dy:g}px)}}}} '
+                   f'.{cls}{{animation:{cls} {total:g}s linear infinite}}')
+    if pointer:
+        a=endpoint(pointer[0],items); b=endpoint(pointer[1],items)
+        # Pointers in traversal run above the array, not over its values.
+        offset=step.get("pointer_offset",-38)
+        ax,ay=a[0],a[1]+offset; bx,by=b[0],b[1]+offset
+        marker=f'<path d="M{bx:g} {by-10:g} l-8 -12 h16 z" fill="{C["amber"]}"/>'
+        if static:
+            outputs.append(marker)
+        else:
+            cls=f"cursor{i}"; dx,dy=ax-bx,ay-by
+            outputs.append(f'<g class="{cls}">{marker}</g>')
+            css.append(f'@keyframes {cls}{{0%,{phase_start:.6f}%{{transform:translate({dx:g}px,{dy:g}px)}} '
+                       f'{landing:.6f}%,100%{{transform:translate(0px,0px)}}}} .{cls}{{animation:{cls} {total:g}s ease-in-out infinite}}')
+    return "".join(outputs)
+
+
+def code_text(step, source):
+    if "command" in step:
+        return "COMMAND",step["command"]
+    code=step["code"]
+    # Match exact source lines, including comments/strings, after indentation.
+    matches=[i for i,line in enumerate(source,1) if line.strip()==code]
+    if not matches:
+        raise ValueError(f"Code statement not found in source: {code!r}")
+    line=step.get("line",matches[0])
+    if line not in matches:
+        raise ValueError(f"Invalid explicit source line {line} for {code!r}")
+    return "LINE "+str(line),code
+
+
+def render(scene, chapter, seconds):
+    items={item["id"]:item for item in scene["items"]}
+    if len(items)!=len(scene["items"]):
+        raise ValueError(f"Duplicate item ID: {scene['title']}")
+    for item in items.values():
+        x,y,w,h=item["x"],item["y"],item["w"],item["h"]
+        if min(x,y,w,h)<0 or x+w>900 or y+h>242:
+            raise ValueError(f"Item outside work area: {item}")
+    source=(ROOT/"chapters"/chapter/"examples"/scene["source"]).read_text().splitlines()
+    steps=scene["steps"]
+    if not steps: raise ValueError("Empty trace")
+    times=[float(step.get("seconds",seconds)) for step in steps]
+    if any(not 1.5<=s<=8 for s in times):
+        raise ValueError("Step duration must be 1.5–8 seconds")
+    times[-1]+=2.5
+    total=sum(times)
+    css=[]; frames=[]
+    values={name:item.get("value","") for name,item in items.items()}
+    visible={name for name,item in items.items() if not item.get("hidden")}
+    console=[]; elapsed=0
+    for i,(step,dur) in enumerate(zip(steps,times)):
+        before=values.copy()
+        values.update(step.get("set",{}))
+        visible.update(step.get("show",[])); visible.difference_update(step.get("hide",[]))
+        if not (set(values) | visible) <= set(items):
+            raise ValueError("Unknown item ID")
+        if not set(step.get("active",[]))<=set(items):
+            raise ValueError("Unknown active item")
+        old_console=console
+        console=step.get("console",console)
+        if isinstance(console,str): console=[console]
+        if len(console)>5: raise ValueError("Console supports five recent lines")
+        label,code=code_text(step,source)
+        a,b=100*elapsed/total,100*(elapsed+dur)/total
+        cls=f"frame{i}"
+        # One visible frame at a time; absolute shared clock keeps code and
+        # motion synchronized. Last frame stays visible if CSS is unavailable.
+        timing=f"0%{{opacity:{int(i==0)}}}"
+        if i>0: timing+=f" {a:.6f}%{{opacity:1}}"
+        if i<len(steps)-1: timing+=f" {b:.6f}%,100%{{opacity:0}}"
+        else: timing+=" 100%{opacity:1}"
+        css.append(f'@keyframes {cls}{{{timing}}} .{cls}{{animation:{cls} {total:g}s step-end infinite}}')
+        content=[
+            rect(30,96,900,82,"code","border",10),
+            t(47,119,label,14,"blue",750),
+            t(47,152,code,23,"teal",650,mono=True,available=865),
+            t(912,119,f"{i+1:02d} / {len(steps):02d}",14,"dim",650,"end",True),
+            line(30,449,930,449,"border"),
+            t(30,475,"CONSOLE · latest lines",14,"dim",750),
+            rect(30,485,900,122,"console","border",9),
+        ]
+        def terminal(lines):
+            return "".join(t(49,506+21*j,s,18,"green" if lines else "dim",500,mono=True,available=860)
+                           for j,s in enumerate(lines or ["—"]))
+        if "console" in step and step.get("move"):
+            landing=100*(elapsed+min(1.05,dur*.43))/total
+            new,old=f"outnew{i}",f"outold{i}"
+            content.append(f'<g class="{new}">{terminal(console)}</g>')
+            content.append(f'<g class="{old}" opacity="0">{terminal(old_console)}</g>')
+            css.append(f'@keyframes {new}{{0%{{opacity:0}} {landing:.6f}%,100%{{opacity:1}}}} .{new}{{animation:{new} {total:g}s step-end infinite}}')
+            css.append(f'@keyframes {old}{{0%{{opacity:1}} {landing:.6f}%,100%{{opacity:0}}}} .{old}{{animation:{old} {total:g}s step-end infinite}}')
+        else:
+            content.append(terminal(console))
+        content.append(rect(30,619,900,29,"result","none",7))
+        content.append(t(44,639,step["say"],18,"text",550,available=868))
+        content.append(track(scene,items,before,values,visible,step,i,(elapsed,elapsed+dur,total),css))
+        frames.append(f'<g class="{cls}" opacity="{int(i==len(steps)-1)}">{"".join(content)}</g>')
+        elapsed+=dur
+    # Reduced-motion users get the final, fully populated state with no moving tokens.
+    css.append('@media (prefers-reduced-motion: reduce) { g {animation:none!important} }')
+    desc=scene["caption"]+" "+" ".join(s["say"] for s in steps)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="title desc">\n'
+            f'<title id="title">{escape(scene["title"])}</title><desc id="desc">{escape(desc)}</desc>\n'
+            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L8 5 L0 9Z" fill="#71859B"/></marker><style>\n'
+            +"\n".join(css)+"\n</style></defs>\n"+
+            rect(1,1,W-2,H-2,"bg","border",16,1.4)+
+            t(30,40,scene["title"],31,"text",750,available=900)+
+            t(30,70,scene["subtitle"],19,"dim",450,available=900)+
+            "\n"+"\n".join(frames)+'\n</svg>\n')
+
+
+def block(scene, filename, begin, end):
+    return (f"{begin}\n![{scene['caption']}](../../assets/diagrams/{filename})\n\n"
+            f"**Follow the execution:** {scene['caption']}\n{end}")
+
+
+def replace_block(readme, begin, end, new, insert_at=None):
+    if begin in readme or end in readme:
+        result,n=re.subn(re.escape(begin)+r".*?"+re.escape(end),lambda _:new,readme,flags=re.S)
+        if n!=1: raise ValueError(f"Invalid marker pair: {begin}")
+        return result
+    if insert_at is None: raise ValueError(f"Missing marker: {begin}")
+    return readme[:insert_at]+new+"\n\n"+readme[insert_at:]
+
+
+def load():
+    data=json.loads(CONFIG.read_text(encoding="utf-8"))
+    for name,color in data.get("theme",{}).items():
+        if name not in C or not re.fullmatch(r"#[0-9a-fA-F]{6}",color):
+            raise ValueError(f"Invalid theme color {name}: {color}")
+        C[name]=color
+    return data
+
+
+def outputs_for(chapter, scenes, seconds, readme_path):
+    if len(scenes)!=2: raise ValueError("Expected two traces per chapter")
+    readme=readme_path.read_text(encoding="utf-8")
+    outputs={}
+    for i,scene in enumerate(scenes):
+        filename=chapter+("-example-2" if i else "")+".svg"
+        outputs[ROOT/"assets"/"diagrams"/filename]=render(scene,chapter,seconds)
+        if i==0:
+            readme=replace_block(readme,BEGIN,END,block(scene,filename,BEGIN,END))
+        else:
+            anchor=f"#### {scene['source']}\n"
+            if anchor not in readme: raise ValueError(f"Missing example heading {anchor}")
+            readme=replace_block(readme,SECOND_BEGIN,SECOND_END,
+                                 block(scene,filename,SECOND_BEGIN,SECOND_END),readme.index(anchor))
+    outputs[readme_path]=readme
+    return outputs

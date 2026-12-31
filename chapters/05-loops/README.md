@@ -7,9 +7,9 @@
 Suppose you have to send a welcome message to five students. You could write the same print statement five times. But what if there are 6500 students? A loop lets one piece of code run repeatedly.
 
 <!-- course-visual:start -->
-![Check → execute → update repeats. The check happens before each for-loop iteration.](../../assets/diagrams/05-loops.svg)
+![i starts at 1, the body runs three times, and i = 4 ends the loop.](../../assets/diagrams/05-loops.svg)
 
-**Follow the visual:** Check → execute → update repeats. The check happens before each for-loop iteration.
+**Follow the execution:** i starts at 1, the body runs three times, and i = 4 ends the loop.
 <!-- course-visual:end -->
 
 ### Choose the loop that matches the job
@@ -75,6 +75,12 @@ Initialise i once, check the condition before every iteration and increment afte
 ### Example 2: WalletAndMenu
 
 **Source:** [WalletAndMenu.java](examples/WalletAndMenu.java)
+
+<!-- course-visual-example-2:start -->
+![while checks first; do-while shows the menu before checking choice; continue skips, and break exits.](../../assets/diagrams/05-loops-example-2.svg)
+
+**Follow the execution:** while checks first; do-while shows the menu before checking choice; continue skips, and break exits.
+<!-- course-visual-example-2:end -->
 
 #### WalletAndMenu.java
 

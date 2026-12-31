@@ -7,9 +7,9 @@
 A movie theatre checks your age before selling a ticket. A result application checks marks before displaying Pass or Fail. The application needs to choose one action based on a condition.
 
 <!-- course-visual:start -->
-![Only the first matching branch in an if / else-if chain runs.](../../assets/diagrams/04-conditions.svg)
+![72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.](../../assets/diagrams/04-conditions.svg)
 
-**Follow the visual:** Only the first matching branch in an if / else-if chain runs.
+**Follow the execution:** 72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.
 <!-- course-visual:end -->
 
 ### Boolean decisions
@@ -69,6 +69,12 @@ Good
 ### Example 2: CafeMenu
 
 **Source:** [CafeMenu.java](examples/CafeMenu.java)
+
+<!-- course-visual-example-2:start -->
+![Choice 2 matches case 2, prints Coffee, then break exits the switch.](../../assets/diagrams/04-conditions-example-2.svg)
+
+**Follow the execution:** Choice 2 matches case 2, prints Coffee, then break exits the switch.
+<!-- course-visual-example-2:end -->
 
 #### CafeMenu.java
 

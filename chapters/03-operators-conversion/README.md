@@ -7,9 +7,9 @@
 Imagine a supermarket bill: calculate total cost, subtract a discount, check whether the customer qualifies for an offer, and split the bill. All four actions rely on operators.
 
 <!-- course-visual:start -->
-![Arithmetic produces a bill amount; a comparison turns that amount into a decision.](../../assets/diagrams/03-operators-conversion.svg)
+![Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.](../../assets/diagrams/03-operators-conversion.svg)
 
-**Follow the visual:** Arithmetic produces a bill amount; a comparison turns that amount into a decision.
+**Follow the execution:** Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.
 <!-- course-visual:end -->
 
 ### Arithmetic and comparisons
@@ -75,6 +75,12 @@ Calculate the total first, then compare it with the delivery limit. The comparis
 ### Example 2: SplitTheBill
 
 **Source:** [SplitTheBill.java](examples/SplitTheBill.java)
+
+<!-- course-visual-example-2:start -->
+![Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.](../../assets/diagrams/03-operators-conversion-example-2.svg)
+
+**Follow the execution:** Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.
+<!-- course-visual-example-2:end -->
 
 #### SplitTheBill.java
 

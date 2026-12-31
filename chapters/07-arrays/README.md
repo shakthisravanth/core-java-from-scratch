@@ -7,9 +7,9 @@
 You have marks for five students. Five separate variables are possible, but finding the highest mark becomes unnecessarily difficult. An array allows you to keep related values together in fixed-size indexed storage.
 
 <!-- course-visual:start -->
-![Trace each index and the running maximum. Indices start at zero.](../../assets/diagrams/07-arrays.svg)
+![The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.](../../assets/diagrams/07-arrays.svg)
 
-**Follow the visual:** Trace each index and the running maximum. Indices start at zero.
+**Follow the execution:** The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.
 <!-- course-visual:end -->
 
 ### Index, length and traversal
@@ -75,6 +75,12 @@ Start max with a real array element, not an assumed value like 0. The loop visit
 ### Example 2: ClassroomSeats
 
 **Source:** [ClassroomSeats.java](examples/ClassroomSeats.java)
+
+<!-- course-visual-example-2:start -->
+![The nested loops read each seat in row-major order, printing a newline after each row.](../../assets/diagrams/07-arrays-example-2.svg)
+
+**Follow the execution:** The nested loops read each seat in row-major order, printing a newline after each row.
+<!-- course-visual-example-2:end -->
 
 #### ClassroomSeats.java
 

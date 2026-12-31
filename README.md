@@ -6,7 +6,7 @@
 
 Java Backend Developer · Technical Trainer & Mentor
 
-**24 Chapters · 24 Visual Walkthroughs · 72 Tested Programs**
+**24 Chapters · 32 Visual Walkthroughs · 72 Tested Programs**
 
 [Start Learning](START_HERE.md) · [Course Contents](#learning-path) · [Quick Reference](QUICK_REFERENCE.md)
 
