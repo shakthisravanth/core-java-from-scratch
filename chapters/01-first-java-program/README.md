@@ -7,9 +7,18 @@
 Imagine giving instructions to a friend: open the shop, greet the customer, and display the price. A program is a set of instructions for a computer. We are going to start by asking Java to display one message. Nothing more.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which command creates the class file, and which runs it?
+
+<details>
+<summary>Watch HelloJava.java step by step</summary>
+
 ![A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.](../../assets/diagrams/01-first-java-program.svg)
 
-**Follow the execution:** A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.
+A Java compiler creates bytecode; the JVM runs that bytecode and prints each line in order.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#HelloJava) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### From an instruction to a running program
@@ -72,9 +81,18 @@ The JVM starts inside main. It executes the first print statement, then the seco
 **Source:** [BillDisplay.java](examples/BillDisplay.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which two pieces of output share a line?
+
+<details>
+<summary>Watch BillDisplay.java step by step</summary>
+
 ![print keeps the next output on the same line; println ends the current line.](../../assets/diagrams/01-first-java-program-example-2.svg)
 
-**Follow the execution:** print keeps the next output on the same line; println ends the current line.
+print keeps the next output on the same line; println ends the current line.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#BillDisplay) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### BillDisplay.java

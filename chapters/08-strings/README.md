@@ -7,9 +7,18 @@
 A student types a name with extra spaces, and the application must clean it before showing a valid ID. A message may need to be built from several pieces. Text processing is a daily part of software.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which character is at index zero?
+
+<details>
+<summary>Watch StudentId.java step by step</summary>
+
 ![trim returns a String value without changing name; length, substring, equals and charAt read cleaned.](../../assets/diagrams/08-strings.svg)
 
-**Follow the execution:** trim returns a String value without changing name; length, substring, equals and charAt read cleaned.
+trim returns a String value without changing name; length, substring, equals and charAt read cleaned.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#StudentId) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### A String represents text
@@ -85,9 +94,18 @@ trim returns a cleaned String. The original name variable still refers to the or
 **Source:** [AttendanceMessage.java](examples/AttendanceMessage.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What changes each time append runs?
+
+<details>
+<summary>Watch AttendanceMessage.java step by step</summary>
+
 ![The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.](../../assets/diagrams/08-strings-example-2.svg)
 
-**Follow the execution:** The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.
+The same StringBuilder receives Anu, Ravi and Meera in order; toString produces the final String.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AttendanceMessage) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### AttendanceMessage.java

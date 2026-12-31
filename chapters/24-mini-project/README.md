@@ -7,9 +7,18 @@
 You now know how to write small programs, make objects and choose collections. Let's combine those ideas. A training center wants to manage student registrations, look students up by roll number, count attendance and display students sorted by marks. We can build the first version without a database or a frontend.
 
 <!-- course-visual:start -->
+**Predict before watching.** Does a second attendance mark increase the count?
+
+<details>
+<summary>Watch StudentRegistry.java step by step</summary>
+
 ![Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.](../../assets/diagrams/24-mini-project.svg)
 
-**Follow the execution:** Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.
+Three learners register, duplicate roll 101 is rejected, two unique attendances remain, and the rank list is Ravi, Meera, Anu.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#StudentRegistry) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Think through the requirement before coding
@@ -143,9 +152,18 @@ Registration protects unique roll numbers. markPresent records only registered I
 **Source:** [CanteenFrequency.java](examples/CanteenFrequency.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which drink appears more than once?
+
+<details>
+<summary>Watch CanteenFrequency.java step by step</summary>
+
 ![Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.](../../assets/diagrams/24-mini-project-example-2.svg)
 
-**Follow the execution:** Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.
+Tea is ordered twice; Coffee and Juice once each. The report prints Tea x 2, Coffee x 1 and Juice x 1.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#CanteenFrequency) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### CanteenFrequency.java
@@ -187,6 +205,16 @@ This is a smaller real-world reporting module using the same collection-pattern 
 ## A common mistake
 
 Do not use a Set<Learner> for uniqueness unless equality matches your definition of a student. Here, a Map keyed by roll number directly expresses the rule. Keep the data private and expose specific operations rather than exposing mutable internal collections.
+
+### Build the menu one choice at a time
+
+1. Start a loop with a single Registry created before the loop. Implement exit first.
+2. Add registration. Check that marks are between 0 and 100 before creating a Learner. Reject a duplicate roll number.
+3. Use find for search. Check for a missing learner before printing details.
+4. Look up the learner before calling markPresent so you can distinguish an unknown ID from repeated attendance.
+5. Print rankedStudents. The expression `Learner::getMarks` asks each learner for its marks, just like `learner -> learner.getMarks()`. Reversing the comparison puts high scores first.
+
+Try registering 101 twice, marking 101 twice and searching for 999. Expect one registration, one attendance record and an unknown-ID message. Enter a word at the menu and verify that the next valid choice still works.
 
 ## Your turn
 

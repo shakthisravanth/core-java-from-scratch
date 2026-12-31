@@ -7,9 +7,18 @@
 Suppose you have to send a welcome message to five students. You could write the same print statement five times. But what if there are 6500 students? A loop lets one piece of code run repeatedly.
 
 <!-- course-visual:start -->
+**Predict before watching.** What is the last number printed, and which value fails the test?
+
+<details>
+<summary>Watch WelcomeMessages.java step by step</summary>
+
 ![i starts at 1, the body runs three times, and i = 4 ends the loop.](../../assets/diagrams/05-loops.svg)
 
-**Follow the execution:** i starts at 1, the body runs three times, and i = 4 ends the loop.
+i starts at 1, the body runs three times, and i = 4 ends the loop.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#WelcomeMessages) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Choose the loop that matches the job
@@ -77,9 +86,18 @@ Initialise i once, check the condition before every iteration and increment afte
 **Source:** [WalletAndMenu.java](examples/WalletAndMenu.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which value does continue skip and which ends the loop?
+
+<details>
+<summary>Watch WalletAndMenu.java step by step</summary>
+
 ![while checks first; do-while shows the menu before checking choice; continue skips, and break exits.](../../assets/diagrams/05-loops-example-2.svg)
 
-**Follow the execution:** while checks first; do-while shows the menu before checking choice; continue skips, and break exits.
+while checks first; do-while shows the menu before checking choice; continue skips, and break exits.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#WalletAndMenu) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### WalletAndMenu.java

@@ -7,9 +7,18 @@
 A college keeps student files, staff files and accounts files in separate sections. Large Java applications organise related classes in packages in much the same way. Packages help avoid naming conflicts and control accessibility.
 
 <!-- course-visual:start -->
+**Predict before watching.** Where can the private field be read?
+
+<details>
+<summary>Watch PackageDemo.java step by step</summary>
+
 ![The import resolves Course from training; its private name is initialized inside Course and read through display().](../../assets/diagrams/14-packages-access.svg)
 
-**Follow the execution:** The import resolves Course from training; its private name is initialized inside Course and read through display().
+The import resolves Course from training; its private name is initialized inside Course and read through display().
+
+</details>
+
+[Open the offline player file](../../docs/index.html#PackageDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Organising source files
@@ -90,9 +99,18 @@ Course lives in the training package. The public constructor and method allow th
 **Source:** [AccessDemo.java](examples/AccessDemo.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which method gives the caller access?
+
+<details>
+<summary>Watch AccessDemo.java step by step</summary>
+
 ![AccessDemo reads department directly and obtains the private secret only through getSecret().](../../assets/diagrams/14-packages-access-example-2.svg)
 
-**Follow the execution:** AccessDemo reads department directly and obtains the private secret only through getSecret().
+AccessDemo reads department directly and obtains the private secret only through getSecret().
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AccessDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### AccessDemo.java

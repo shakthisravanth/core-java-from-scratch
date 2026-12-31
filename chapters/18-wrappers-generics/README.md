@@ -7,9 +7,18 @@
 A library wants a box that stores books, and a classroom wants a box that stores notebooks. Rather than writing a new storage class for every kind of object, we can describe the type of contents when we use it. This is what generics allow.
 
 <!-- course-visual:start -->
+**Predict before watching.** When does an Integer become an int?
+
+<details>
+<summary>Watch WrapperDemo.java step by step</summary>
+
 ![85 is boxed and unboxed; Integer.parseInt converts "42" to 42; the addition gives 127.](../../assets/diagrams/18-wrappers-generics.svg)
 
-**Follow the execution:** 85 is boxed and unboxed; Integer.parseInt converts "42" to 42; the addition gives 127.
+85 is boxed and unboxed; Integer.parseInt converts "42" to 42; the addition gives 127.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#WrapperDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Primitive and wrapper types
@@ -72,9 +81,18 @@ Java boxes marks into an Integer object, unboxes it to an int, and parses the nu
 **Source:** [StorageBox.java](examples/StorageBox.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What type does the second get return?
+
+<details>
+<summary>Watch StorageBox.java step by step</summary>
+
 ![Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.](../../assets/diagrams/18-wrappers-generics-example-2.svg)
 
-**Follow the execution:** Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.
+Put Anu into a Box<String> and 90 into a Box<Integer>; get returns their corresponding types.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#StorageBox) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### StorageBox.java

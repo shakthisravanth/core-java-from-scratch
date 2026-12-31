@@ -7,9 +7,18 @@
 Think about the student admission form used in a college. The form has a common design: name, roll number and course. Every student has different values. A class describes the design; each student admitted is a separate object.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which fields belong to the second student?
+
+<details>
+<summary>Watch StudentDemo.java step by step</summary>
+
 ![new Student creates two distinct objects. Each introduce call reads the fields of its receiver.](../../assets/diagrams/09-classes-objects.svg)
 
-**Follow the execution:** new Student creates two distinct objects. Each introduce call reads the fields of its receiver.
+new Student creates two distinct objects. Each introduce call reads the fields of its receiver.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#StudentDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### From class to object
@@ -80,9 +89,18 @@ new creates two different Student objects. Each constructor gives that object's 
 **Source:** [BankAccountReference.java](examples/BankAccountReference.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which balance will the first reference see?
+
+<details>
+<summary>Watch BankAccountReference.java step by step</summary>
+
 ![b = a does not create another object; depositing through b changes the balance observed through a.](../../assets/diagrams/09-classes-objects-example-2.svg)
 
-**Follow the execution:** b = a does not create another object; depositing through b changes the balance observed through a.
+b = a does not create another object; depositing through b changes the balance observed through a.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#BankAccountReference) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### BankAccountReference.java

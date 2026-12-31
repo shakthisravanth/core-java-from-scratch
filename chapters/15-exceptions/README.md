@@ -7,9 +7,18 @@
 Imagine an ATM where someone enters text instead of an amount. The application should not simply disappear; it should handle the problem and respond appropriately. Exceptions describe exceptional conditions during program execution.
 
 <!-- course-visual:start -->
+**Predict before watching.** What still runs after division fails?
+
+<details>
+<summary>Watch SafeDivision.java step by step</summary>
+
 ![100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.](../../assets/diagrams/15-exceptions.svg)
 
-**Follow the execution:** 100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.
+100 / 0 does not produce a result. The error is caught, and finally prints the cleanup message.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#SafeDivision) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Recover from a problem deliberately
@@ -71,9 +80,18 @@ Integer division by zero raises ArithmeticException. Java skips the print operat
 **Source:** [AgeValidation.java](examples/AgeValidation.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which call reaches the normal output?
+
+<details>
+<summary>Watch AgeValidation.java step by step</summary>
+
 ![register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.](../../assets/diagrams/15-exceptions-example-2.svg)
 
-**Follow the execution:** register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.
+register(15) throws IllegalArgumentException. main catches and prints the message; register(20) prints Registered.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AgeValidation) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### AgeValidation.java

@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Write maxOfTwo(int a, int b) and a separate printMessage method. Test with equal numbers as well.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Test maxOfTwo(-8,-3) and (4,4). Expect -3 and 4.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

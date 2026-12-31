@@ -10,8 +10,14 @@ public class OrderQuantity {
             return;
         }
         int quantity = sc.nextInt();
+        if (quantity <= 0) {
+            System.out.println("Quantity must be positive.");
+            sc.close();
+            return;
+        }
         int price = 25;
-        System.out.println("Total: " + (quantity * price));
+        long total = (long) quantity * price;
+        System.out.println("Total: " + total);
         sc.close();
     }
 }

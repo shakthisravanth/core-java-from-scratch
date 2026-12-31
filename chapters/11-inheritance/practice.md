@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Model a Device with a powerOn method and a Laptop subclass with an openLid method. Explain why Laptop extends Device but Laptop does not extend Battery.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Draw Laptop is a Device and Laptop has a Battery before coding.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

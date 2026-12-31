@@ -169,6 +169,18 @@ def track(scene, items, before, after, visible, step, i, timings, css, static=Fa
         cls=f"move{i}" if motion else f"move{i}_{j}"
         token=rect(a[0]-tw/2,a[1]-20,tw,40,"result","teal",6,2)+t(a[0],a[1]+7,value,21,"teal",700,"middle",True,tw-10)
         outputs.append(f'<g class="{cls}" opacity="0">{token}</g>')
+        # Briefly outline the destination when the transfer completes.
+        if isinstance(action["to"], str):
+            x, y, width, height = geometry(items[action["to"]])
+            pulse = f"land{i}_{j}"
+            outline = rect(x + 2, y + 2, width - 4, height - 4, "none", "teal", 7, 2)
+            outputs.append(f'<g class="{pulse}" opacity="0">{outline}</g>')
+            release = min(phase_end, landing + 100 * .55 / total)
+            css.append(
+                f'@keyframes {pulse}{{0%,{landing-.0001:.6f}%{{opacity:0}} '
+                f'{landing:.6f}%{{opacity:1}} {release:.6f}%,100%{{opacity:0}}}} '
+                f'.{pulse}{{animation:{pulse} {total:g}s ease-out infinite}}'
+            )
         # A continuous translation, with a short fade after arrival.
         fade=min(phase_end-.0002,landing+100*.12/total)
         via=""
@@ -306,8 +318,20 @@ def render(scene, chapter, seconds):
 
 
 def block(scene, filename, begin, end):
-    return (f"{begin}\n![{scene['caption']}](../../assets/diagrams/{filename})\n\n"
-            f"**Follow the execution:** {scene['caption']}\n{end}")
+    return f"""{begin}
+**Predict before watching.** {scene['question']}
+
+<details>
+<summary>Watch {scene['source']} step by step</summary>
+
+![{scene['caption']}](../../assets/diagrams/{filename})
+
+{scene['caption']}
+
+</details>
+
+[Open the offline player file](../../docs/index.html#{scene['source'][:-5]}) · [How to play](../../START_HERE.md#animation-controls)
+{end}"""
 
 
 def replace_block(readme, begin, end, new, insert_at=None):

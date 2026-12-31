@@ -20,7 +20,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Model browser history with Deque<String>. Push three page names and undo the latest one. Then demonstrate PriorityQueue with three priority numbers.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Push A, B, C. Undo C and show B. Poll priorities 3,1,2 instead of relying on printed heap order.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

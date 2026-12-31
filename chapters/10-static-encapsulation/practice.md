@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Design a Student class with private marks and reject marks outside 0 to 100. Add a static count of Student objects created.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Try marks -1, 0, 100 and 101. Define whether rejected creations count.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

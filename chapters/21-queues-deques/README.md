@@ -7,9 +7,18 @@
 At a railway ticket counter, the person who arrived first should normally be served first. In an undo operation, the most recent action should be undone first. These are two different requirements, and Java offers suitable collections for them.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which ticket leaves first?
+
+<details>
+<summary>Watch TicketCounter.java step by step</summary>
+
 ![Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.](../../assets/diagrams/21-queues-deques.svg)
 
-**Follow the execution:** Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.
+Anu arrives first and is served first. peek does not remove anything; after poll, Ravi becomes the next person.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#TicketCounter) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Queue: first in, first out
@@ -83,9 +92,18 @@ offer adds at the back of this FIFO queue. peek checks the next person and poll 
 **Source:** [UndoAndPriority.java](examples/UndoAndPriority.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which action is undone first?
+
+<details>
+<summary>Watch UndoAndPriority.java step by step</summary>
+
 ![Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.](../../assets/diagrams/21-queues-deques-example-2.svg)
 
-**Follow the execution:** Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.
+Undo removes Type address, the last pushed action. PriorityQueue polls 1, 2, 3 regardless of insertion order.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#UndoAndPriority) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### UndoAndPriority.java

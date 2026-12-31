@@ -7,9 +7,18 @@
 A placement team needs to remove candidates who withdrew and sort the remaining candidates by marks. Collections become especially useful when you traverse or reorder them safely.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which element does the iterator remove?
+
+<details>
+<summary>Watch RemoveWithdrawn.java step by step</summary>
+
 ![Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].](../../assets/diagrams/23-iterate-and-sort.svg)
 
-**Follow the execution:** Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].
+Ravi is safely removed through the iterator. The iterator visits Anu and Meera; sorting leaves [Anu, Meera].
+
+</details>
+
+[Open the offline player file](../../docs/index.html#RemoveWithdrawn) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Different ways to traverse
@@ -91,9 +100,18 @@ The iterator removes the item it just returned. Collections.sort then sorts the 
 **Source:** [SortCandidates.java](examples/SortCandidates.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What changes when you sort by marks?
+
+<details>
+<summary>Watch SortCandidates.java step by step</summary>
+
 ![Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).](../../assets/diagrams/23-iterate-and-sort-example-2.svg)
 
-**Follow the execution:** Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).
+Natural ordering places Anu before Ravi. A marks-descending comparator moves Ravi (90) before Anu (85).
+
+</details>
+
+[Open the offline player file](../../docs/index.html#SortCandidates) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### SortCandidates.java

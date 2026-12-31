@@ -7,9 +7,18 @@
 Every student has an individual admission number, but the college may want one shared count of total admissions. Similarly, a wallet has a balance, but allowing anyone to change it to -500 is a bad design. These two situations introduce static and encapsulation.
 
 <!-- course-visual:start -->
+**Predict before watching.** How many counters do the two admissions share?
+
+<details>
+<summary>Watch AdmissionCounter.java step by step</summary>
+
 ![Both constructor calls increment the same static count. The names remain separate.](../../assets/diagrams/10-static-encapsulation.svg)
 
-**Follow the execution:** Both constructor calls increment the same static count. The names remain separate.
+Both constructor calls increment the same static count. The names remain separate.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AdmissionCounter) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Instance vs static
@@ -80,9 +89,18 @@ Names belong to individual objects. count is shared and increases whenever this 
 **Source:** [WalletDemo.java](examples/WalletDemo.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Does a rejected withdrawal change the balance?
+
+<details>
+<summary>Watch WalletDemo.java step by step</summary>
+
 ![deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.](../../assets/diagrams/10-static-encapsulation-example-2.svg)
 
-**Follow the execution:** deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.
+deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) succeeds, leaving 120.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#WalletDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### WalletDemo.java

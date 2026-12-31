@@ -7,9 +7,18 @@
 Attendance may be useful during class, but after closing the application we still need the data. A file stores information outside the running program. Java can read and write text files.
 
 <!-- course-visual:start -->
+**Predict before watching.** What happens to the file after reading?
+
+<details>
+<summary>Watch AttendanceFile.java step by step</summary>
+
 ![Files.write stores Anu and Ravi; Files.readAllBytes reads them back, and finally deletes the temporary file.](../../assets/diagrams/16-file-handling.svg)
 
-**Follow the execution:** Files.write stores Anu and Ravi; Files.readAllBytes reads them back, and finally deletes the temporary file.
+Files.write stores Anu and Ravi; Files.readAllBytes reads them back, and finally deletes the temporary file.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AttendanceFile) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Streams, files and cleanup
@@ -75,9 +84,18 @@ createTempFile creates a safe temporary file. Files.write saves bytes and Files.
 **Source:** [ReadLines.java](examples/ReadLines.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** When does the reader close?
+
+<details>
+<summary>Watch ReadLines.java step by step</summary>
+
 ![The cursor reads Anu then Ravi. At EOF, readLine returns null; the reader closes and the temporary file is deleted.](../../assets/diagrams/16-file-handling-example-2.svg)
 
-**Follow the execution:** The cursor reads Anu then Ravi. At EOF, readLine returns null; the reader closes and the temporary file is deleted.
+The cursor reads Anu then Ravi. At EOF, readLine returns null; the reader closes and the temporary file is deleted.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ReadLines) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### ReadLines.java

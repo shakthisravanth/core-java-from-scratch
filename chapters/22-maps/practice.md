@@ -20,7 +20,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Count votes in an array of candidate names. Then find the candidate with the highest count. Define how you want to handle ties.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Try votes A,B,B,A. Publish a tie rule and add an empty election.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

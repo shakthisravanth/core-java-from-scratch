@@ -7,9 +7,18 @@
 A car and a bike are both vehicles. Both have a brand and can start, but only a car may have a boot. It is wasteful to rewrite common behavior in every vehicle class. Inheritance describes an is-a relationship.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which behavior does the car inherit?
+
+<details>
+<summary>Watch VehicleDemo.java step by step</summary>
+
 ![Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.](../../assets/diagrams/11-inheritance.svg)
 
-**Follow the execution:** Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.
+Car passes Tata to super(brand); the inherited start method and Car's own openBoot run on the same object.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#VehicleDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Reuse a common type
@@ -87,9 +96,18 @@ Car is a Vehicle. super(brand) passes its brand to the Vehicle constructor; the 
 **Source:** [ConstructionOrder.java](examples/ConstructionOrder.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which constructor runs first?
+
+<details>
+<summary>Watch ConstructionOrder.java step by step</summary>
+
 ![new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.](../../assets/diagrams/11-inheritance-example-2.svg)
 
-**Follow the execution:** new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.
+new StudentPerson invokes Person's constructor first, then completes StudentPerson's constructor.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ConstructionOrder) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### ConstructionOrder.java

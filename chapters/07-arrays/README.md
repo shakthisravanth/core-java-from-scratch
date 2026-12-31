@@ -4,12 +4,36 @@
 
 ## Let's understand it first
 
-You have marks for five students. Five separate variables are possible, but finding the highest mark becomes unnecessarily difficult. An array allows you to keep related values together in fixed-size indexed storage.
+You have marks of 78, 90, 65 and 82 for four students. Four separate variables are possible, but finding the highest mark becomes unnecessarily difficult. An array allows you to keep related values together in fixed-size indexed storage.
+
+<details>
+<summary>Reveal each array state</summary>
+
+| Event | Index 0 | Index 1 | Index 2 | Index 3 |
+|---|---:|---:|---:|---:|
+| Allocate the array | 0 | 0 | 0 | 0 |
+| Store 78 | 78 | 0 | 0 | 0 |
+| Store 90 | 78 | 90 | 0 | 0 |
+| Store 65 | 78 | 90 | 65 | 0 |
+| Store 82 | 78 | 90 | 65 | 82 |
+
+The zeros show the default values during initialization. The next Java statement sees the fully initialized array.
+
+</details>
 
 <!-- course-visual:start -->
+**Predict before watching.** What is in slots 0 through 3 after the third store?
+
+<details>
+<summary>Watch ClassMarks.java step by step</summary>
+
 ![The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.](../../assets/diagrams/07-arrays.svg)
 
-**Follow the execution:** The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.
+The array stores 78, 90, 65 and 82 at indices 0–3. Traversal computes sum 315 and max 90.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ClassMarks) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Index, length and traversal
@@ -77,9 +101,18 @@ Start max with a real array element, not an assumed value like 0. The loop visit
 **Source:** [ClassroomSeats.java](examples/ClassroomSeats.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What happens to the column index after the first row?
+
+<details>
+<summary>Watch ClassroomSeats.java step by step</summary>
+
 ![The nested loops read each seat in row-major order, printing a newline after each row.](../../assets/diagrams/07-arrays-example-2.svg)
 
-**Follow the execution:** The nested loops read each seat in row-major order, printing a newline after each row.
+The nested loops read each seat in row-major order, printing a newline after each row.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ClassroomSeats) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### ClassroomSeats.java

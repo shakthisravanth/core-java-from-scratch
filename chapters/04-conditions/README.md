@@ -7,9 +7,18 @@
 A movie theatre checks your age before selling a ticket. A result application checks marks before displaying Pass or Fail. The application needs to choose one action based on a condition.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which test succeeds first?
+
+<details>
+<summary>Watch ExamResult.java step by step</summary>
+
 ![72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.](../../assets/diagrams/04-conditions.svg)
 
-**Follow the execution:** 72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.
+72 fails the >= 90 condition, passes >= 60, and prints Good. Later branches are skipped.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ExamResult) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Boolean decisions
@@ -71,9 +80,18 @@ Good
 **Source:** [CafeMenu.java](examples/CafeMenu.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which case runs, and where does it stop?
+
+<details>
+<summary>Watch CafeMenu.java step by step</summary>
+
 ![Choice 2 matches case 2, prints Coffee, then break exits the switch.](../../assets/diagrams/04-conditions-example-2.svg)
 
-**Follow the execution:** Choice 2 matches case 2, prints Coffee, then break exits the switch.
+Choice 2 matches case 2, prints Coffee, then break exits the switch.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#CafeMenu) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### CafeMenu.java

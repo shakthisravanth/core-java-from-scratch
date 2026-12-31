@@ -7,9 +7,18 @@
 Imagine a video application playing a video while downloading the next part and responding to a pause button. These activities can make progress concurrently. A thread is a path of execution inside a process.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which message must come after join?
+
+<details>
+<summary>Watch BackgroundTask.java step by step</summary>
+
 ![main starts worker, joins it, and prints Main continues only after the worker has completed.](../../assets/diagrams/17-threads.svg)
 
-**Follow the execution:** main starts worker, joins it, and prints Main continues only after the worker has completed.
+main starts worker, joins it, and prints Main continues only after the worker has completed.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#BackgroundTask) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Process, thread and concurrency
@@ -77,9 +86,18 @@ start launches the worker. join ensures the download message is printed before m
 **Source:** [SharedCounter.java](examples/SharedCounter.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What count do you expect after both workers finish?
+
+<details>
+<summary>Watch SharedCounter.java step by step</summary>
+
 ![The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.](../../assets/diagrams/17-threads-example-2.svg)
 
-**Follow the execution:** The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.
+The synchronized method admits one thread at a time. Both threads finish their 1000 increments; join precedes the final count of 2000.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#SharedCounter) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### SharedCounter.java

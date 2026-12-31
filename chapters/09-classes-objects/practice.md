@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create a Mobile class with brand and price. Create two distinct objects, change one object's price and display both.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Assign the second reference to the first object. Predict which prices change.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

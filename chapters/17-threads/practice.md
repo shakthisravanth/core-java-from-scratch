@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create two workers that increment one shared synchronized counter 100 times each. Wait for both and print the result. Then explain the difference if synchronization is removed.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Two workers × 100 must yield 200 after both joins. Explain why an unsafe run can also happen to print 200.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

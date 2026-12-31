@@ -7,9 +7,18 @@
 When you order food online, the application remembers your name, quantity, price and whether payment is complete. Each value needs a place to live. In Java, that place has a name and a type.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which variable holds a single character?
+
+<details>
+<summary>Watch StudentDetails.java step by step</summary>
+
 ![Java assigns values to declared variables one at a time, then reads them to print.](../../assets/diagrams/02-variables-types-input.svg)
 
-**Follow the execution:** Java assigns values to declared variables one at a time, then reads them to print.
+Java assigns values to declared variables one at a time, then reads them to print.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#StudentDetails) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Variables are named places for values
@@ -85,9 +94,18 @@ Each variable has a type that matches its value. Try changing age to 21 and run 
 **Source:** [OrderQuantity.java](examples/OrderQuantity.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What happens if the customer enters zero?
+
+<details>
+<summary>Watch OrderQuantity.java step by step</summary>
+
 ![Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.](../../assets/diagrams/02-variables-types-input-example-2.svg)
 
-**Follow the execution:** Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.
+Illustrated input: 3. Scanner validates and reads it; quantity times price gives Total: 75.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#OrderQuantity) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### OrderQuantity.java
@@ -105,8 +123,14 @@ public class OrderQuantity {
             return;
         }
         int quantity = sc.nextInt();
+        if (quantity <= 0) {
+            System.out.println("Quantity must be positive.");
+            sc.close();
+            return;
+        }
         int price = 25;
-        System.out.println("Total: " + (quantity * price));
+        long total = (long) quantity * price;
+        System.out.println("Total: " + total);
         sc.close();
     }
 }
@@ -131,7 +155,7 @@ java -cp out OrderQuantity
 Enter quantity: Total: 75
 ```
 
-The prompt tells the customer what to enter. If the next input is not an int, the program displays Please enter a whole number and exits. For valid input, the program multiplies quantity by a fixed price and displays the bill. The output block shows program output only; in an interactive terminal, you will also see your typed input.
+The prompt tells the customer what to enter. If the next input is not an int, the program displays Please enter a whole number and exits. Zero and negative quantities end the order. Casting quantity to long before multiplication gives enough room for every positive int multiplied by 25. Try 100000000 and expect 2500000000. For valid input, the program multiplies quantity by a fixed price and displays the bill. The output block shows program output only; in an interactive terminal, you will also see your typed input.
 
 ## A common mistake
 

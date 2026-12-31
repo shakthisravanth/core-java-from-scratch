@@ -7,9 +7,18 @@
 A college needs to find a student's name using their unique roll number. If you search every name in a long list each time, that is unnecessary work. A Map lets you associate a key with a value.
 
 <!-- course-visual:start -->
+**Predict before watching.** What happens when a roll number is used again?
+
+<details>
+<summary>Watch RollNumberDirectory.java step by step</summary>
+
 ![put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.](../../assets/diagrams/22-maps.svg)
 
-**Follow the execution:** put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.
+put(102, Ravindra) replaces Ravi at the same key; lookups retrieve the current values; size stays 2.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#RollNumberDirectory) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Think in key → value pairs
@@ -85,9 +94,18 @@ false
 **Source:** [WordFrequency.java](examples/WordFrequency.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which word causes an existing count to increase?
+
+<details>
+<summary>Watch WordFrequency.java step by step</summary>
+
 ![java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.](../../assets/diagrams/22-maps-example-2.svg)
 
-**Follow the execution:** java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.
+java appears twice; python and sql appear once. LinkedHashMap keeps first-insertion order.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#WordFrequency) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### WordFrequency.java

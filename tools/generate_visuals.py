@@ -13,6 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape, quoteattr
 import trace_visuals
+import player
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "tools" / "course_visuals.json"
@@ -312,6 +313,12 @@ def main():
         outputs[ROOT/"assets"/"diagrams"/f"{chapter}.svg"] = svg
         readme = ROOT/"chapters"/chapter/"README.md"
         outputs[readme] = readme_with_visual(readme.read_text(encoding="utf-8"), scene)
+    chapter_data = {
+        chapter: (scenes, config["step_seconds"])
+        for config in (fundamentals, advanced)
+        for chapter, scenes in config["chapters"].items()
+    }
+    outputs[ROOT / "docs" / "index.html"] = player.build(chapter_data, outputs)
     for path, content in outputs.items():
         if path.suffix == ".svg":
             ElementTree.fromstring(content)

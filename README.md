@@ -14,6 +14,10 @@ Java Backend Developer · Technical Trainer & Mentor
 
 ---
 
+## Explore the animations
+
+[Download the interactive player](https://raw.githubusercontent.com/shakthisravanth/core-java-from-scratch/main/docs/index.html) or open `docs/index.html` in the extracted course. Save the file as HTML and open it in your browser. Try ClassMarks and step through the four stores before playing the traversal.
+
 ## Welcome
 
 If this is your first programming language, you are in the right place.

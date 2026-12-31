@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Write a three-option ATM menu using switch. For an incorrect option, print Invalid option.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Select 4 in the three-choice ATM. Only Invalid option should appear.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create a method that accepts a non-negative marks value. Throw IllegalArgumentException for values outside 0 to 100 and demonstrate valid and invalid calls.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Call with 101 followed by 80. Show where to catch so the second call still runs.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

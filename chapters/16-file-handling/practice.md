@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create a temporary file with three marks, read each line, parse the integer and calculate their sum. Handle invalid text clearly.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Supply lines 10, bad, 20. Specify skip and report versus stop. If skipping, expect 30.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

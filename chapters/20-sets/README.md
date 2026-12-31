@@ -7,9 +7,18 @@
 At a workshop, a student may submit the attendance form twice. We want to count each registration ID once. A Set is ideal when the requirement is uniqueness rather than storing duplicate entries.
 
 <!-- course-visual:start -->
+**Predict before watching.** Will registering the same ID twice increase the size?
+
+<details>
+<summary>Watch UniqueRegistration.java step by step</summary>
+
 ![S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.](../../assets/diagrams/20-sets.svg)
 
-**Follow the execution:** S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.
+S101 and S102 are accepted. Adding S101 again returns false; membership remains two unique IDs.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#UniqueRegistration) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Set implementations
@@ -78,9 +87,18 @@ Adding S101 twice does not increase the size. LinkedHashSet preserves the order 
 **Source:** [UniqueSortedMarks.java](examples/UniqueSortedMarks.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Where do duplicate marks appear in the result?
+
+<details>
+<summary>Watch UniqueSortedMarks.java step by step</summary>
+
 ![HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.](../../assets/diagrams/20-sets-example-2.svg)
 
-**Follow the execution:** HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.
+HashSet stores only 80 and 60; TreeSet sorts the unique values and inserts 70 between them.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#UniqueSortedMarks) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### UniqueSortedMarks.java

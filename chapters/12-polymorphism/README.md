@@ -7,9 +7,18 @@
 Different notification types send messages in different ways. An email notification and an SMS notification both send, but the actual work is different. One common reference type can represent either kind of notification.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which implementation handles each notification?
+
+<details>
+<summary>Watch NotificationDemo.java step by step</summary>
+
 ![n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.](../../assets/diagrams/12-polymorphism.svg)
 
-**Follow the execution:** n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.
+n first refers to EmailNotification, then SmsNotification. The same send() call executes different methods.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#NotificationDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Same operation, different implementation
@@ -90,9 +99,18 @@ The reference type is Notification, but at runtime the actual object determines 
 **Source:** [ProductDescription.java](examples/ProductDescription.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** What string does printing the product request?
+
+<details>
+<summary>Watch ProductDescription.java step by step</summary>
+
 ![println(item) uses the Item's toString result, Notebook costs 50.](../../assets/diagrams/12-polymorphism-example-2.svg)
 
-**Follow the execution:** println(item) uses the Item's toString result, Notebook costs 50.
+println(item) uses the Item's toString result, Notebook costs 50.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ProductDescription) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### ProductDescription.java

@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Given two groups of student IDs, put both into one Set and display the unique students. Then sort their IDs with TreeSet.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Merge [3,1] and [1,2]. Check size 3 and sorted order only for TreeSet.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

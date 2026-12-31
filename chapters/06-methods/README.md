@@ -7,9 +7,18 @@
 A cafe cashier can calculate a bill, apply a discount and print a receipt. These are three different jobs. Instead of putting all instructions in one long main method, we can give each job its own name.
 
 <!-- course-visual:start -->
+**Predict before watching.** Where does the returned total go?
+
+<details>
+<summary>Watch CafeBill.java step by step</summary>
+
 ![calculateTotal receives 25 and 4, returns 100, and printBill prints the total.](../../assets/diagrams/06-methods.svg)
 
-**Follow the execution:** calculateTotal receives 25 and 4, returns 100, and printBill prints the total.
+calculateTotal receives 25 and 4, returns 100, and printBill prints the total.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#CafeBill) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### A method performs a named task
@@ -75,9 +84,18 @@ main sends 25 and 4 to calculateTotal. The method returns 100. main stores that 
 **Source:** [AreaCalculator.java](examples/AreaCalculator.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which arguments select the second overload?
+
+<details>
+<summary>Watch AreaCalculator.java step by step</summary>
+
 ![area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.](../../assets/diagrams/06-methods-example-2.svg)
 
-**Follow the execution:** area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.
+area(5) calls the one-parameter overload; area(5, 3) calls the two-parameter overload.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AreaCalculator) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### AreaCalculator.java

@@ -648,5 +648,41 @@
     "main": "LibraryIssueQueue",
     "input": "",
     "expected": "Issued: Java\nIssued: DSA\nIssued: Java\nDistinct titles: 2"
+  },
+  {
+    "name": "OrderQuantity input 0",
+    "files": [
+      "chapters/02-variables-types-input/examples/OrderQuantity.java"
+    ],
+    "main": "OrderQuantity",
+    "input": "0\n",
+    "expected": "Enter quantity: Quantity must be positive."
+  },
+  {
+    "name": "OrderQuantity input -1",
+    "files": [
+      "chapters/02-variables-types-input/examples/OrderQuantity.java"
+    ],
+    "main": "OrderQuantity",
+    "input": "-1\n",
+    "expected": "Enter quantity: Quantity must be positive."
+  },
+  {
+    "name": "OrderQuantity input abc",
+    "files": [
+      "chapters/02-variables-types-input/examples/OrderQuantity.java"
+    ],
+    "main": "OrderQuantity",
+    "input": "abc\n",
+    "expected": "Enter quantity: Please enter a whole number."
+  },
+  {
+    "name": "OrderQuantity input 100000000",
+    "files": [
+      "chapters/02-variables-types-input/examples/OrderQuantity.java"
+    ],
+    "main": "OrderQuantity",
+    "input": "100000000\n",
+    "expected": "Enter quantity: Total: 2500000000"
   }
 ]

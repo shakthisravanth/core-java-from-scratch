@@ -7,9 +7,18 @@
 An attendance system does not know how many students will arrive today. If you used an array of size 20, the twenty-first student would be a problem. A collection can manage a changing group of values.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which elements shift when an entry is inserted?
+
+<details>
+<summary>Watch AttendanceList.java step by step</summary>
+
 ![add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].](../../assets/diagrams/19-collections-lists.svg)
 
-**Follow the execution:** add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].
+add(1, Priya) shifts Ravi and Meera; set replaces Anu; remove shifts Meera left. The final list is [Ananya, Priya, Meera].
+
+</details>
+
+[Open the offline player file](../../docs/index.html#AttendanceList) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Understand the family first
@@ -96,9 +105,18 @@ Adding at index 1 shifts subsequent elements. set replaces an element. remove by
 **Source:** [TravelRoute.java](examples/TravelRoute.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which stop remains after the route changes?
+
+<details>
+<summary>Watch TravelRoute.java step by step</summary>
+
 ![Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.](../../assets/diagrams/19-collections-lists-example-2.svg)
 
-**Follow the execution:** Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.
+Home and College are linked first; inserting Bus stop reconnects the route between them. Traversal follows the new order.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#TravelRoute) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### TravelRoute.java

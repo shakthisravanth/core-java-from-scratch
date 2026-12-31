@@ -2,11 +2,21 @@
 
 You do not need any programming experience to begin this repository. Set up the tools, write one small program, and take the next chapter only after you can explain what the previous program does.
 
+## Download the course
+
+On GitHub choose **Code → Download ZIP** and extract it. Open the folder containing `chapters` and `START_HERE.md`. In VS Code choose **File → Open Folder**, then **Terminal → New Terminal**. Alternatively, open Terminal or PowerShell in that folder. Run `ls` to check that you see `chapters`.
+
+## Animation controls
+
+Open the extracted `docs/index.html` in your browser. On GitHub the HTML link opens the file preview. Download the raw file and open it locally to play. Select the example by name, make a prediction and use Next to inspect a single step. Play runs a recorded example. To try different values, edit the Java file and run it again.
+
 ## 1. What you need
 
 - A Java Development Kit (JDK), preferably JDK 17, 21 or 25 (current long-term support releases). A runtime alone may be missing development tools.
 - A text editor or an IDE.
 - A terminal or command prompt.
+
+If you need a JDK, visit [Eclipse Temurin](https://adoptium.net/temurin/releases/), choose JDK 21 for your system and install it. Reopen the terminal after installation.
 
 Verify your installation:
 
@@ -26,6 +36,15 @@ cd chapters/01-first-java-program
 javac -d out examples/HelloJava.java
 java -cp out HelloJava
 ```
+
+A successful compile can finish silently. The second command that starts with `java ` prints
+
+```text
+Hello, Java!
+Today I started programming.
+```
+
+Change the second message inside the quotation marks in `examples/HelloJava.java`, save, and repeat the compile and run commands. If the old message appears, check that you saved and recompiled. Run `cd ../..` to return to the course root before choosing the next chapter.
 
 The -d out option places generated class files in an out folder (created as needed). The -cp out option tells Java where those classes are. Notice that the java command uses the class name, not the .java filename.
 

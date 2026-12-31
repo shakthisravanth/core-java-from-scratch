@@ -7,9 +7,18 @@
 Imagine a supermarket bill: calculate total cost, subtract a discount, check whether the customer qualifies for an offer, and split the bill. All four actions rely on operators.
 
 <!-- course-visual:start -->
+**Predict before watching.** Does the order qualify for free delivery?
+
+<details>
+<summary>Watch ShoppingBill.java step by step</summary>
+
 ![Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.](../../assets/diagrams/03-operators-conversion.svg)
 
-**Follow the execution:** Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.
+Multiplication produces 360, subtraction gives 320, and the comparison 320 >= 300 is true.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ShoppingBill) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Arithmetic and comparisons
@@ -77,9 +86,18 @@ Calculate the total first, then compare it with the delivery limit. The comparis
 **Source:** [SplitTheBill.java](examples/SplitTheBill.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Why do the two divisions give different answers?
+
+<details>
+<summary>Watch SplitTheBill.java step by step</summary>
+
 ![Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.](../../assets/diagrams/03-operators-conversion-example-2.svg)
 
-**Follow the execution:** Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.
+Integer division discards the fractional part; % gives the remainder; casting changes the arithmetic type.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#SplitTheBill) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### SplitTheBill.java

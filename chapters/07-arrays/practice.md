@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Find the smallest value in an integer array. Then print a 2D array row-wise and calculate the sum of each row.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Use rows [2,3] and [4]. Expect 5 and 4. Explain why each row needs its own length.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Given minutes = 145, use division and remainder to display hours and remaining minutes.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Compare 59, 60 and 61 minutes. The remainder resets to zero at 60.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

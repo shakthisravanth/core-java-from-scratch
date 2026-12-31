@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Display a simple college identity card using three print statements. Change one println to print and observe the difference.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Replace the first println with print. Mark exactly where the next label begins.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

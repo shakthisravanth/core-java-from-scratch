@@ -64,3 +64,7 @@ Keep the `course-visual:start/end` and `course-visual-example-2:start/end` comme
 The SVGs use CSS animation inside the image. They repeat automatically in supporting browsers, and keep a readable final state when animations are unavailable or reduced motion is requested. Open an SVG directly in a browser for a larger view. GitHub README images do not provide interactive execution controls.
 
 After editing, run the visual checker and [verify the example programs](README.md). Commit the configuration, generated SVGs and README blocks together.
+
+## Offline player
+
+Edit the question in the scene JSON and playback controls in `tools/player.html`. The generator uses `tools/player.py` to bundle all scenes into `docs/index.html`. Regenerate after changing a scene or template. Use Next to inspect a settled step and Replay step to see its movement once. A URL fragment such as `#ClassMarks` opens that example. The full file works locally without a server. Run a full generation before a chapter-only update when starting without generated assets.

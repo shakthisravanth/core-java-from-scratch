@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create two packages, admin and student. Put a public Registration class with a private field in admin and use its public methods from student.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Show the package tree, working directory and both compile paths. Try accessing the private field directly.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

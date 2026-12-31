@@ -7,9 +7,18 @@
 When you pay at a supermarket, you only need to know that the payment terminal accepts the payment. You do not need to know its internal network communication. Good code exposes what can be done and hides unnecessary implementation detail.
 
 <!-- course-visual:start -->
+**Predict before watching.** Which implementation computes the area?
+
+<details>
+<summary>Watch ShapeDemo.java step by step</summary>
+
 ![The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.](../../assets/diagrams/13-abstraction-interfaces.svg)
 
-**Follow the execution:** The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.
+The abstract Shape reference points to a Square(4); display calls the concrete area implementation and prints 16.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#ShapeDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual:end -->
 
 ### Abstract classes
@@ -84,9 +93,18 @@ Shape provides the shared display method. Square supplies area because only it k
 **Source:** [DeliveryDemo.java](examples/DeliveryDemo.java)
 
 <!-- course-visual-example-2:start -->
+**Predict before watching.** Which method handles the book order?
+
+<details>
+<summary>Watch DeliveryDemo.java step by step</summary>
+
 ![A Deliverable reference works with either class without needing to know how each delivery is implemented.](../../assets/diagrams/13-abstraction-interfaces-example-2.svg)
 
-**Follow the execution:** A Deliverable reference works with either class without needing to know how each delivery is implemented.
+A Deliverable reference works with either class without needing to know how each delivery is implemented.
+
+</details>
+
+[Open the offline player file](../../docs/index.html#DeliveryDemo) · [How to play](../../START_HERE.md#animation-controls)
 <!-- course-visual-example-2:end -->
 
 #### DeliveryDemo.java

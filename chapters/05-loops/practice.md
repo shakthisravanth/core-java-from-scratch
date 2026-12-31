@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Print a 3 by 3 square of stars with nested loops. Then print the multiplication table of 7 from 1 to 10.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Try a 1×1 square before 3×3. Explain which loop ends a row.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

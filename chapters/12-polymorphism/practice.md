@@ -19,7 +19,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Write a class Ticket with final id and override toString to display the ticket's information. Explain what happens if you try to assign a different id.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Add one attempt to reassign a final ID. Identify the compiler error and undo it.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Reverse a word using StringBuilder and print whether it reads the same backward. Try madam and java.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Compare madam and Madam. Specify whether case matters.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

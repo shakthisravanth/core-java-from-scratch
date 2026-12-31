@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create a dynamic shopping list. Add three products, remove one, replace another using its index and print all products.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Remove the first of three products. Ask which index now points at the second product.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

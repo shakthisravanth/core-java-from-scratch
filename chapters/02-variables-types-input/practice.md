@@ -25,7 +25,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Read a product name and its quantity, then print a short order confirmation. Add a boolean variable to indicate if it is paid.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Enter Green Tea and 3. Confirm both words survive input.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 

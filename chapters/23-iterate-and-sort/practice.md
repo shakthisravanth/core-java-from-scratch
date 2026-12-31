@@ -18,7 +18,11 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 Create a Product class with name and price. Sort a List<Product> by ascending price, then choose a second Comparator for name order.
 
-This challenge intentionally has no worked solution. Run your own code, test at least one normal case and one edge case, and explain your logic aloud.
+### Check your work
+
+Sort equal-priced items. Contrast a tie-breaker with a separate sort by name.
+
+Write down your prediction, run the program and explain the first place where the result differs.
 
 ### One last experiment
 
