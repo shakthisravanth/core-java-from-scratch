@@ -1192,3 +1192,73 @@ footer {
     padding: 14px 15px;
   }
 }
+
+/* The stage comes first in reading and keyboard order. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 12px;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+.inline-lab [hidden] { display: none; }
+
+.lab-split {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .92fr);
+  align-items: start;
+}
+
+.lab-stage-pane .lab-view {
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.lab-editor-pane > summary {
+  padding: 10px 12px;
+  color: #e2eefb;
+  cursor: pointer;
+}
+
+.lab-editor-bar { flex-wrap: wrap; }
+.lab-editor-actions { flex-wrap: wrap; flex-shrink: 1; }
+.lab-editor-bar select { max-width: 100%; }
+.lab-file-tab { overflow-wrap: anywhere; white-space: normal; }
+
+.lab-edit-help {
+  margin: 0;
+  padding: 8px 12px;
+  color: #e2eefb;
+  font-size: 14px;
+}
+
+.lab-commands { margin-bottom: 0; }
+.lab-commands pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-commands button { cursor: pointer; }
+.lab-io { margin-top: 14px; font-size: 14px; }
+.lab-input { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-output { overflow-wrap: anywhere; }
+.lab-status { min-width: 0; }
+.lab-code-viewer:focus-visible,
+.lab-textarea:focus-visible { outline: 2px solid #62e4dd; outline-offset: -3px; }
+.lesson [id] { scroll-margin-top: 110px; }
+
+@media (max-width: 900px) {
+  .lab-split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 660px) {
+  header nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 3px 5px;
+  }
+  nav .brand { margin-right: 4px; }
+  header nav a, .theme-btn { min-height: 32px; }
+  .lab-head { gap: 6px 10px; }
+  .lab-title { overflow-wrap: anywhere; }
+}

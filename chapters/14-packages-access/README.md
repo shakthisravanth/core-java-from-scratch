@@ -35,7 +35,7 @@ The classpath points at the folder above training. Java appends the package path
 
 ## Worked examples
 
-Open a terminal in `chapters/14-packages-access` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/14-packages-access`, use the shorter commands under **Run it**.
 
 ### Example 1: PackageDemo
 
@@ -194,9 +194,24 @@ Importing resolves the type name. Read the value through an accessible method su
 
 A package statement is not the same as import. The package declares where a type belongs; import lets you refer to a type defined elsewhere. Keep public class names and file names aligned.
 
+## Try it and check
+
+Before compiling, locate both Java files.
+
+```text
+examples/
+├── PackageDemo.java
+└── training/
+    └── Course.java
+```
+
+The compiler receives both files. It writes `PackageDemo.class` at the top of `out/` and `Course.class` under `out/training/`. In the lab, advance into the companion file and check that the file picker and highlighted line follow the call.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

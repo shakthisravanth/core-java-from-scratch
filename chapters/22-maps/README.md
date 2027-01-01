@@ -38,7 +38,7 @@ A HashMap depends on stable equality and hash codes for keys. Changing a field i
 
 ## Worked examples
 
-Open a terminal in `chapters/22-maps` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/22-maps`, use the shorter commands under **Run it**.
 
 ### Example 1: RollNumberDirectory
 
@@ -195,9 +195,15 @@ It only returns a value. Store the new count using put or use merge to combine t
 
 Map is not a List and has no positional get(index) operation unless its key type happens to be Integer. A missing key generally returns null; a null value may also be stored by some implementations, so containsKey can be important. Do not depend on HashMap order.
 
+## Try it and check
+
+Run the voting challenge with `A, B, A, B, C`. Both A and B should reach count 2. Write down whether your program returns all tied names or applies a rule such as alphabetical order. While processing the second A, show that `put` replaces the value for the existing key. Try a lookup for a name that never appears.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

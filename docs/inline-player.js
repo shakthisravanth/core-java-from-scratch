@@ -13,22 +13,9 @@
     var svgMarkup = entry[1];
     var points = entry[2];
     var steps = entry[3];
-    var sourceText = entry[7] || '';
-    var meta = entry[8] || { runOnline: true, reason: '', localCmd: 'javac -d out examples/' + key + '.java\njava -cp out ' + key };
-
-    // Hide duplicate static Java code block right above this studio when JS enhances it.
-    var prevEl = root.previousElementSibling;
-    for (var scan = 0; scan < 3 && prevEl; scan++) {
-      if (prevEl.classList && prevEl.classList.contains('code-wrap') && prevEl.querySelector('code.language-java')) {
-        prevEl.style.display = 'none';
-        break;
-      }
-      if (prevEl.tagName === 'PRE' && prevEl.querySelector('code.language-java')) {
-        prevEl.style.display = 'none';
-        break;
-      }
-      prevEl = prevEl.previousElementSibling;
-    }
+    var primaryFile = key + '.java';
+    var meta = entry[8];
+    var sources = meta.sources || { [primaryFile]: entry[7] };
 
     var view = root.querySelector('.lab-view');
     var zoom = root.querySelector('.lab-zoom-input');
@@ -45,120 +32,132 @@
     var stateEl = root.querySelector('.lab-state');
     var outputEl = root.querySelector('.lab-output');
 
-    // Build Scrimba-style split-pane workspace (Code Editor on Left | Visual Stage on Right).
+    var inputEl = root.querySelector('.lab-input');
     var split = document.createElement('div');
     split.className = 'lab-split';
-
-    var editorPane = document.createElement('div');
+    var editorPane = document.createElement('details');
     editorPane.className = 'lab-editor-pane';
+    var narrow = window.matchMedia('(max-width: 900px)');
+    editorPane.open = !narrow.matches;
+    narrow.addEventListener('change', function () { editorPane.open = !narrow.matches; });
 
+    var editorSummary = document.createElement('summary');
+    editorSummary.textContent = 'Source code';
     var editorBar = document.createElement('div');
     editorBar.className = 'lab-editor-bar';
-    editorBar.innerHTML =
-      '<span class="lab-file-tab">' + key + '.java</span>' +
-      '<div class="lab-editor-actions">' +
-      '<button type="button" class="lab-edit-btn">Edit Code</button>' +
-      (meta.runOnline
-        ? '<button type="button" class="lab-run-btn lab-local-btn" title="Show the local Java commands">Show Run Commands</button>'
-        : '<button type="button" class="lab-run-btn lab-local-btn" title="' + meta.reason + '">Run Locally</button>') +
-      '<button type="button" class="lab-restore-btn" hidden>Reset</button>' +
-      '</div>';
+    var filePicker = document.createElement('select');
+    filePicker.setAttribute('aria-label', 'Source file');
+    for (var file of Object.keys(sources)) filePicker.add(new Option(file, file));
+    var fileLabel = document.createElement('span');
+    fileLabel.className = 'lab-file-tab';
+    fileLabel.textContent = primaryFile;
+    editorBar.append(Object.keys(sources).length > 1 ? filePicker : fileLabel);
+    var editorActions = document.createElement('div');
+    editorActions.className = 'lab-editor-actions';
+    editorActions.innerHTML = '<button type="button" class="lab-edit-btn">Edit code</button>' +
+      '<button type="button" class="lab-copy-edit" hidden>Copy edited code</button>' +
+      '<button type="button" class="lab-restore-btn" hidden>Reset edits</button>';
+    editorBar.append(editorActions);
 
     var codeViewer = document.createElement('div');
     codeViewer.className = 'lab-code-viewer';
-    var sourceLines = sourceText.split('\n');
-    var lineEls = sourceLines.map(function (ln, idx) {
-      var row = document.createElement('div');
-      row.className = 'lab-line';
-      var num = document.createElement('span');
-      num.className = 'lab-ln';
-      num.textContent = String(idx + 1);
-      var txt = document.createElement('span');
-      txt.className = 'lab-lt';
-      txt.textContent = ln || ' ';
-      row.appendChild(num);
-      row.appendChild(txt);
-      codeViewer.appendChild(row);
-      return row;
-    });
-
+    codeViewer.tabIndex = 0;
+    codeViewer.setAttribute('aria-label', 'Java source');
     var textarea = document.createElement('textarea');
     textarea.className = 'lab-textarea';
     textarea.spellcheck = false;
-    textarea.value = sourceText;
     textarea.hidden = true;
-    textarea.setAttribute('aria-label', key + '.java editor');
-
-    textarea.addEventListener('keydown', function (e) {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        var s = textarea.selectionStart;
-        var end = textarea.selectionEnd;
-        textarea.value = textarea.value.slice(0, s) + '    ' + textarea.value.slice(end);
-        textarea.selectionStart = textarea.selectionEnd = s + 4;
-      }
-    });
-
-    editorPane.appendChild(editorBar);
-    editorPane.appendChild(codeViewer);
-    editorPane.appendChild(textarea);
+    var editHelp = document.createElement('p');
+    editHelp.className = 'lab-edit-help';
+    editHelp.textContent = 'Copy edits into your local Java file before running. Playback follows the original example.';
+    editHelp.hidden = true;
+    editorPane.append(editorSummary, editorBar, codeViewer, textarea, editHelp);
 
     var stagePane = document.createElement('div');
     stagePane.className = 'lab-stage-pane';
-    stagePane.appendChild(view);
+    stagePane.append(view, root.querySelector('.lab-controls'), seek, root.querySelector('.lab-status'));
+    split.append(stagePane, editorPane);
+    root.querySelector('.lab-head').insertAdjacentElement('afterend', split);
 
-    split.appendChild(editorPane);
-    split.appendChild(stagePane);
+    var commandPanel = document.createElement('details');
+    commandPanel.className = 'lab-commands';
+    commandPanel.innerHTML = '<summary class="lab-run-btn">Run Locally</summary>' +
+      '<p>Paste these commands in a terminal at the repository root.</p>' +
+      '<pre class="lab-command-text"></pre><button type="button">Copy commands</button>';
+    var commandText = commandPanel.querySelector('pre');
+    commandText.textContent = meta.localCmd;
+    root.append(commandPanel);
 
-    var head = root.querySelector('.lab-head');
-    head.insertAdjacentElement('afterend', split);
+    function copyText(button, value) {
+      var label = button.textContent;
+      if (!navigator.clipboard) {
+        button.textContent = 'Select and copy manually';
+        return;
+      }
+      navigator.clipboard.writeText(value).then(function () {
+        button.textContent = 'Copied';
+      }, function () {
+        button.textContent = 'Select and copy manually';
+      }).finally(function () {
+        setTimeout(function () { button.textContent = label; }, 1600);
+      });
+    }
+    var copyCommands = commandPanel.querySelector('button');
+    copyCommands.addEventListener('click', function () { copyText(copyCommands, meta.localCmd); });
 
     var editBtn = editorBar.querySelector('.lab-edit-btn');
-    var runBtn = editorBar.querySelector('.lab-run-btn');
     var restoreBtn = editorBar.querySelector('.lab-restore-btn');
+    var copyEdit = editorBar.querySelector('.lab-copy-edit');
+    var edits = {};
+    var activeFile;
+    var lineEls = [];
     var editing = false;
+
+    function selectFile(file) {
+      if (activeFile === file) return;
+      activeFile = file;
+      filePicker.value = file;
+      textarea.value = edits[file] ?? sources[file];
+      textarea.setAttribute('aria-label', 'Edit ' + file);
+      lineEls = sources[file].split('\n').map(function (line, index) {
+        var row = document.createElement('div');
+        row.className = 'lab-line';
+        var number = document.createElement('span');
+        number.className = 'lab-ln';
+        number.textContent = index + 1;
+        number.setAttribute('aria-hidden', 'true');
+        var content = document.createElement('span');
+        content.className = 'lab-lt';
+        content.textContent = line || ' ';
+        row.append(number, content);
+        return row;
+      });
+      codeViewer.replaceChildren(...lineEls);
+    }
 
     function setEditMode(on) {
       editing = on;
       codeViewer.hidden = on;
       textarea.hidden = !on;
-      editBtn.textContent = on ? 'Watch Mode' : 'Edit Code';
-      restoreBtn.hidden = !on && textarea.value === sourceText;
+      editHelp.hidden = !on;
+      restoreBtn.hidden = !on;
+      copyEdit.hidden = !on;
+      editBtn.textContent = on ? 'Watch mode' : 'Edit code';
       if (on) {
         stop();
         textarea.focus();
       }
     }
 
-    editBtn.addEventListener('click', function () {
-      setEditMode(!editing);
-    });
-
-    codeViewer.addEventListener('click', function () {
-      setEditMode(true);
-    });
-
+    selectFile(primaryFile);
+    editBtn.addEventListener('click', function () { setEditMode(!editing); });
+    textarea.addEventListener('input', function () { edits[activeFile] = textarea.value; });
+    filePicker.addEventListener('change', function () { selectFile(filePicker.value); });
+    copyEdit.addEventListener('click', function () { copyText(copyEdit, textarea.value); });
     restoreBtn.addEventListener('click', function () {
-      textarea.value = sourceText;
-      setEditMode(false);
-      go(index >= 0 ? index : 0);
-    });
-
-    runBtn.addEventListener('click', function () {
-      stop();
-      if (!meta.runOnline) {
-        codeEl.textContent = 'Local Run · ' + key + '.java';
-        explainEl.textContent = meta.reason + ' — run it in your terminal instead:';
-        changesEl.textContent = '';
-        stateEl.replaceChildren();
-        outputEl.textContent = meta.localCmd;
-        return;
-      }
-      codeEl.textContent = 'Run locally · ' + key + '.java';
-      explainEl.textContent = meta.reason;
-      changesEl.textContent = '';
-      stateEl.replaceChildren();
-      outputEl.textContent = meta.localCmd;
+      delete edits[activeFile];
+      textarea.value = sources[activeFile];
+      textarea.focus();
     });
 
     // Isolate SVG <style> keyframes and #arrow IDs per example via Shadow DOM.
@@ -170,6 +169,7 @@
     var svg = shadow.querySelector('svg');
     if (!svg) return;
     svg.setAttribute('aria-hidden', 'true');
+    root.hidden = false;
 
     var animations = svg.getAnimations({ subtree: true });
     animations.forEach(function (a) { a.pause(); });
@@ -238,18 +238,23 @@
       codeEl.textContent = (i + 1) + '/' + ends.length + '  ' + step[0];
       explainEl.textContent = step[1];
       changesEl.textContent = landed ? step[2] : '';
+      selectFile(step[7] || primaryFile);
       highlightLine(step[6]);
 
-      var values = landed ? step[5] : (steps[i - 1] ? steps[i - 1][5] : []);
+      var snapshot = landed ? step : steps[i - 1];
+      var values = snapshot ? snapshot[5] : [];
       stateEl.replaceChildren.apply(stateEl, values.map(function (val) {
         var item = document.createElement('span');
         item.textContent = val;
-        if (landed && step[2].indexOf(val.split(' · ')[0] + ' →') !== -1) {
+        if (landed && (step[9] || []).some(function (label) { return val.startsWith(label + ' · '); })) {
           item.className = 'changed';
         }
         return item;
       }));
-      outputEl.textContent = landed ? step[3] : (steps[i - 1] ? steps[i - 1][3] : '');
+      inputEl.textContent = snapshot ? snapshot[8] || '' : '';
+      outputEl.textContent = snapshot ? snapshot[3] : '';
+      inputEl.parentElement.hidden = inputEl.textContent === '';
+      outputEl.parentElement.hidden = outputEl.textContent === '';
     }
 
     function stop() {
@@ -305,9 +310,22 @@
 
     prev.addEventListener('click', function () { go(Math.max(0, index - 1)); });
     next.addEventListener('click', function () { go(Math.min(ends.length - 1, index + 1)); });
-    reset.addEventListener('click', function () { go(0); });
+    reset.addEventListener('click', function () {
+      commandPanel.open = false;
+      index = -1;
+      go(0);
+    });
     seek.addEventListener('input', function () { go(Number(seek.value)); });
 
     go(0);
+
+    // Replace the primary static preview only after playback initializes.
+    // Leave secondary source snippets (for example, training/Course.java) readable.
+    var preceding = root.previousElementSibling;
+    while (preceding && preceding.tagName !== 'H3') {
+      var code = preceding.matches('pre, .code-wrap') && preceding.querySelector('code.language-java');
+      if (code && code.textContent.trim() === sources[primaryFile].trim()) preceding.hidden = true;
+      preceding = preceding.previousElementSibling;
+    }
   });
 })();

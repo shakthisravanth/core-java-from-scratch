@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="14-packages-imports-and-access-modifiers">14. Packages, imports and access modifiers</h1>
+<main id="content" class="lesson"><h1 id="14-packages-imports-and-access-modifiers">14. Packages, imports and access modifiers</h1>
 <p><a href="lesson-13.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-15.html">Next →</a></p>
 <p><strong>Your goal</strong> — Connect a package name to its source path and classpath root.</p>
 <h2 id="the-problem">The problem</h2>
@@ -65,7 +65,7 @@
 <p>The declaration <code>package training;</code> gives Course the full name training.Course. The import lets another file use the shorter name Course. Compiling with <code>-d out</code> creates the package directories under out. Check for <code>out/training/Course.class</code> after compilation.</p>
 <p>The classpath points at the folder above training. Java appends the package path when looking for the class. Imports help the compiler resolve names. Access modifiers still govern whether the caller can use a field, method or constructor.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/14-packages-access</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/14-packages-access</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="PackageDemo">Example 1 · PackageDemo</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/14-packages-access/examples/PackageDemo.java">PackageDemo.java</a> · <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/14-packages-access/examples/training/Course.java">Course.java</a></p>
 <h4 id="packagedemojava">PackageDemo.java</h4>
@@ -94,7 +94,7 @@ public class Course {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Where can the private field be read?</p>
-<div class="inline-lab" data-example="PackageDemo"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">PackageDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#PackageDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="PackageDemo" hidden><div class="lab-head"><strong class="lab-title">PackageDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#PackageDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -133,7 +133,7 @@ public class AccessDemo {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which method gives the caller access?</p>
-<div class="inline-lab" data-example="AccessDemo"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">AccessDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AccessDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="AccessDemo" hidden><div class="lab-head"><strong class="lab-title">AccessDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AccessDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -161,8 +161,17 @@ internal
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>A package statement is not the same as import. The package declares where a type belongs; import lets you refer to a type defined elsewhere. Keep public class names and file names aligned.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Before compiling, locate both Java files.</p>
+<pre><code class="language-text">examples/
+├── PackageDemo.java
+└── training/
+    └── Course.java
+</code></pre>
+<p>The compiler receives both files. It writes <code>PackageDemo.class</code> at the top of <code>out/</code> and <code>Course.class</code> under <code>out/training/</code>. In the lab, advance into the companion file and check that the file picker and highlighted line follow the call.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-14.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-14.html">Practice</a> · <a href="solution-14.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>What does import do?</summary>

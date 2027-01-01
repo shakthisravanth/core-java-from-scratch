@@ -39,7 +39,7 @@ For a wallet with 30 and a cost of 10, the successive balances after purchase ar
 
 ## Worked examples
 
-Open a terminal in `chapters/05-loops` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/05-loops`, use the shorter commands under **Run it**.
 
 ### Example 1: WelcomeMessages
 
@@ -228,9 +228,15 @@ The same value can trigger continue forever. Move the update before that path or
 
 An infinite loop may happen if your condition never becomes false. Always identify what changes every iteration. Be careful with < versus <=: they differ at the boundary.
 
+## Try it and check
+
+Pause the `WalletAndMenu` trace at each transition. The wallet loop checks its balance, then subtracts 10. The menu loop shows a prompt before its test and reads the recorded inputs `1` and `0` on separate turns. The final loop uses `continue` to skip printing 2 and `break` to stop before printing 4. Predict what prints if the final loop removes only the `continue` line.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

@@ -28,7 +28,7 @@ A car can be used where a vehicle is expected, so inheritance can express that r
 
 ## Worked examples
 
-Open a terminal in `chapters/11-inheritance` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/11-inheritance`, use the shorter commands under **Run it**.
 
 ### Example 1: VehicleDemo
 
@@ -192,9 +192,15 @@ The implicit call needs a no-argument parent constructor. Supply the required na
 
 Private superclass fields cannot be directly accessed by subclass code. Use a well-designed superclass operation or suitable accessor. Do not extend Engine just because Car uses one.
 
+## Try it and check
+
+Write down each constructor message before you run `ConstructionOrder`. Confirm that the parent constructor completes before the child constructor body. Then compare these two relationships. A laptop can be treated as a device. A laptop contains a battery. Decide which is a candidate for inheritance and which can be a field.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

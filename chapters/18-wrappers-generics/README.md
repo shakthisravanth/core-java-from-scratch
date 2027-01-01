@@ -32,7 +32,7 @@ A bound such as `T extends Number` lets the implementation call Number methods. 
 
 ## Worked examples
 
-Open a terminal in `chapters/18-wrappers-generics` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/18-wrappers-generics`, use the shorter commands under **Run it**.
 
 ### Example 1: WrapperDemo
 
@@ -174,9 +174,15 @@ Type arguments must be reference types. Use Integer and let boxing handle primit
 
 Integer a = null; int b = a; compiles but fails at runtime because null cannot be unboxed. A generic container cannot use int as its type parameter. Prefer typed containers over raw types.
 
+## Try it and check
+
+After running the typed holder, try storing a `Double` in a holder declared with `String`. Predict a compile error. Then remove the invalid statement and use `Integer` to hold the value `42`. Explain which part comes from autoboxing and which part comes from the declared type parameter.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

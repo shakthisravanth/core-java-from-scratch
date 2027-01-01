@@ -41,7 +41,7 @@ Java can share string literals through a pool. Two references can therefore comp
 
 ## Worked examples
 
-Open a terminal in `chapters/08-strings` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/08-strings`, use the shorter commands under **Run it**.
 
 ### Example 1: StudentId
 
@@ -184,9 +184,15 @@ String methods return a result. Store it in a variable and print that variable.
 
 String indexes start at 0, just like array indexes, but length() is a method. Use equals for content. Calling name.trim() without storing its result does not change name.
 
+## Try it and check
+
+Print `name` between square brackets before and after `name.trim()`, then print `cleaned`. Only the string stored in `cleaned` has no outside spaces. Try `cleaned.equals(new String("Anu"))` and compare it with `cleaned == new String("Anu")`. The text compares equal, while the references point to distinct objects.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

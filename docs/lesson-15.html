@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="15-exception-handling">15. Exception handling</h1>
+<main id="content" class="lesson"><h1 id="15-exception-handling">15. Exception handling</h1>
 <p><a href="lesson-14.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-16.html">Next →</a></p>
 <p><strong>Your goal</strong> — Follow an exception from its origin to the matching handler.</p>
 <h2 id="the-problem">The problem</h2>
@@ -24,7 +24,7 @@
 <p>When integer division by zero throws ArithmeticException, the assignment cannot finish. Java skips the rest of that try block and searches for a matching catch. If the current method has no matching handler, the search continues in its caller. After a handled exception, execution ordinarily continues after the try, catch and finally structure.</p>
 <p>Use throw to signal a particular failure, such as an invalid age. A throws clause declares potential exceptions to a caller. Catch specific exceptions where you can explain the problem or recover.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/15-exceptions</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/15-exceptions</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="SafeDivision">Example 1 · SafeDivision</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/15-exceptions/examples/SafeDivision.java">SafeDivision.java</a></p>
 <pre><code class="language-java">public class SafeDivision {
@@ -42,7 +42,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> What still runs after division fails?</p>
-<div class="inline-lab" data-example="SafeDivision"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">SafeDivision.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#SafeDivision">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="SafeDivision" hidden><div class="lab-head"><strong class="lab-title">SafeDivision.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#SafeDivision">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -83,7 +83,7 @@ Calculation finished.
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which call reaches the normal output?</p>
-<div class="inline-lab" data-example="AgeValidation"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">AgeValidation.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AgeValidation">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="AgeValidation" hidden><div class="lab-head"><strong class="lab-title">AgeValidation.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AgeValidation">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -113,8 +113,11 @@ Registered
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>Do not place catch (Exception e) before a catch for one of its subclasses: the latter becomes unreachable. finally is not an unconditional guarantee in unusual situations such as a JVM terminating abruptly.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Run a successful division and then divide by zero. For each run, write down the last statement reached inside <code>try</code>, which handler runs, and whether the <code>finally</code> block and code after the block execute. The first failing operation jumps to the matching catch, skipping the rest of that <code>try</code> block.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-15.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-15.html">Practice</a> · <a href="solution-15.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Which keyword raises an exception?</summary>

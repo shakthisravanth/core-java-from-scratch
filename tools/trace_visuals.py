@@ -230,6 +230,15 @@ def code_text(step, source):
     return "LINE "+str(line),code
 
 
+def console_window(step, previous):
+    """Keep the full recorded stdout in the player and show the last lines here."""
+    if "stdout" in step:
+        output = step["stdout"]
+        return (output.splitlines() if isinstance(output, str) else output)[-5:]
+    output = step.get("console", previous)
+    return [output] if isinstance(output, str) else output
+
+
 def render(scene, chapter, seconds):
     items={item["id"]:item for item in scene["items"]}
     if len(items)!=len(scene["items"]):
@@ -246,8 +255,7 @@ def render(scene, chapter, seconds):
     if any(not 1.5<=s<=8 for s in times):
         raise ValueError("Step duration must be 1.5–8 seconds")
     # Keep the work area fixed while sizing the console for each program.
-    rows = max(len(step["console"]) if isinstance(step.get("console"), list) else 1
-               for step in steps)
+    rows = max(1, *(len(console_window(step, [])) for step in steps))
     trim = min(62, (5 - rows) * 21)
     height = H - trim
     times[-1]+=2.5
@@ -269,8 +277,7 @@ def render(scene, chapter, seconds):
         if not set(step.get("active",[]))<=set(items):
             raise ValueError("Unknown active item")
         old_console=console
-        console=step.get("console",console)
-        if isinstance(console,str): console=[console]
+        console=console_window(step, console)
         if len(console)>5: raise ValueError("Console supports five recent lines")
         if step.get("source_file"):
             other=source_dir/step["source_file"]
@@ -302,7 +309,7 @@ def render(scene, chapter, seconds):
         def terminal(lines):
             return "".join(t(48,508+21*j,s,17,"green" if lines else "dim",500,mono=True,available=858)
                            for j,s in enumerate(lines or ["—"]))
-        if "console" in step and (step.get("move") or step.get("moves")):
+        if console != old_console and (step.get("move") or step.get("moves")):
             landing=100*(elapsed+min(1.05,dur*.43))/total
             new,old=f"outnew{i}",f"outold{i}"
             content.append(f'<g class="{new}">{terminal(console)}</g>')

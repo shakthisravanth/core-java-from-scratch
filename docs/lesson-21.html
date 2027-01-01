@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="21-queue-deque-and-priorityqueue">21. Queue, Deque and PriorityQueue</h1>
+<main id="content" class="lesson"><h1 id="21-queue-deque-and-priorityqueue">21. Queue, Deque and PriorityQueue</h1>
 <p><a href="lesson-20.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-22.html">Next →</a></p>
 <p><strong>Your goal</strong> — Choose which end of a queue should receive and release items.</p>
 <h2 id="the-problem">The problem</h2>
@@ -48,7 +48,7 @@
 <p>Offer A, B and C to a FIFO queue. Poll returns A and peek then shows B without removing it. For an undo stack, push the same three actions onto a deque. Pop removes C because it is the most recent action.</p>
 <p>PriorityQueue chooses the next item by its ordering rule. With natural integer order, inserting 3, 1 and 2 makes 1 the head. Repeated poll calls reveal priority order. A loop over the underlying queue can show a different sequence.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/21-queues-deques</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/21-queues-deques</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="TicketCounter">Example 1 · TicketCounter</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/21-queues-deques/examples/TicketCounter.java">TicketCounter.java</a></p>
 <pre><code class="language-java">import java.util.ArrayDeque;
@@ -67,7 +67,7 @@ public class TicketCounter {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which ticket leaves first?</p>
-<div class="inline-lab" data-example="TicketCounter"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">TicketCounter.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#TicketCounter">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="TicketCounter" hidden><div class="lab-head"><strong class="lab-title">TicketCounter.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#TicketCounter">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -114,7 +114,7 @@ public class UndoAndPriority {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which action is undone first?</p>
-<div class="inline-lab" data-example="UndoAndPriority"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">UndoAndPriority.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#UndoAndPriority">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="UndoAndPriority" hidden><div class="lab-head"><strong class="lab-title">UndoAndPriority.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#UndoAndPriority">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -148,8 +148,11 @@ java -cp out UndoAndPriority
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>poll on an empty queue returns null, whereas pop on an empty Deque throws. Check emptiness when necessary. ArrayDeque does not permit null elements.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Mark the front and back after each queue operation. Compare <code>peek()</code> with <code>poll()</code> when the queue has an item and when it is empty. In the priority exercise, insert two items with equal priority. If their order matters, define a secondary comparison or an explicit arrival field.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-21.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-21.html">Practice</a> · <a href="solution-21.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>What does FIFO mean?</summary>

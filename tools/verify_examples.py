@@ -14,41 +14,45 @@ javac = ["javac"] if shutil.which("javac") else ["java", "-m", "jdk.compiler/com
 version = subprocess.run(javac + ["-version"], capture_output=True, text=True)
 if version.returncode:
     raise SystemExit("Compiler not available. Install a JDK.")
-is_java8 = "javac 1.8" in version.stdout + version.stderr
-compatibility = ["-source", "8", "-target", "8"] if is_java8 else ["--release", "8"]
-sources = sorted({str(ROOT / p) for case in cases for p in case["files"]})
+java8_flags = ["-source", "8", "-target", "8"]
+with tempfile.TemporaryDirectory(prefix="java-course-probe-") as probe:
+    source = Path(probe) / "Compatibility.java"
+    source.write_text("class Compatibility {}\n")
+    release = subprocess.run(javac + ["--release", "8", str(source)], capture_output=True, text=True)
+compatibility = java8_flags if release.returncode else ["--release", "8"]
+if release.returncode:
+    print("Java 8 release symbols unavailable. Checking Java 8 source and bytecode targets against the installed JDK.")
+
 
 def normalize(text):
     return "\n".join(line.rstrip() for line in text.replace("\r\n", "\n").strip().splitlines())
 
-with tempfile.TemporaryDirectory(prefix="java-course-") as out:
-    compiled = subprocess.run(javac + compatibility + ["-d", out] + sources,
-                              cwd=ROOT, text=True, capture_output=True)
-    if compiled.returncode and "release version 8 not supported" in compiled.stderr:
-        print("Java 8 release symbols unavailable; checking Java 8 source and bytecode targets against the installed JDK.")
-        compiled = subprocess.run(javac + ["-source", "8", "-target", "8", "-d", out] + sources,
-                                  cwd=ROOT, text=True, capture_output=True)
-    if compiled.returncode:
-        print(compiled.stdout)
-        print(compiled.stderr)
-        raise SystemExit("Compilation failed")
 
-    def verify(case):
+def verify(case):
+    # Build only the files this example advertises. Separate output folders
+    # prevent classes from another lesson from satisfying a missing dependency.
+    sources = [str(ROOT / file) for file in case["files"]]
+    with tempfile.TemporaryDirectory(prefix="java-course-") as out:
         try:
+            compiled = subprocess.run(javac + compatibility + ["-d", out] + sources,
+                                      cwd=out, capture_output=True, text=True, timeout=30)
+            if compiled.returncode:
+                return case["name"], False, "Compilation failed: " + compiled.stderr
             result = subprocess.run(["java", "-cp", out, case["main"]],
                                     cwd=out, input=case["input"],
                                     capture_output=True, text=True, timeout=15)
             passed = result.returncode == 0 and normalize(result.stdout) == normalize(case["expected"])
             detail = "" if passed else repr(result.stdout) + " expected " + repr(case["expected"]) + " stderr " + result.stderr
             return case["name"], passed, detail
-        except subprocess.TimeoutExpired:
-            return case["name"], False, "Execution timed out"
+        except subprocess.TimeoutExpired as exc:
+            return case["name"], False, f"{exc.cmd[0]} timed out"
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(verify, cases))
-    for name, passed, detail in results:
-        print(("PASS" if passed else "FAIL") + " " + name + (" | " + detail if detail else ""))
-    passed = sum(ok for _, ok, _ in results)
-    print("Passed:", passed, "/", len(cases))
-    if passed != len(cases):
-        raise SystemExit(1)
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    results = list(pool.map(verify, cases))
+for name, passed, detail in results:
+    print(("PASS" if passed else "FAIL") + " " + name + (" | " + detail if detail else ""))
+passed = sum(ok for _, ok, _ in results)
+print("Passed:", passed, "/", len(cases))
+if passed != len(cases):
+    raise SystemExit(1)

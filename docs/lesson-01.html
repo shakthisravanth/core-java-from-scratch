@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="01-your-first-java-program">01. Your first Java program</h1>
+<main id="content" class="lesson"><h1 id="01-your-first-java-program">01. Your first Java program</h1>
 <p><a href="start.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-02.html">Next →</a></p>
 <p><strong>Your goal</strong> — Compile a source file and explain where execution starts.</p>
 <h2 id="the-problem">The problem</h2>
@@ -32,7 +32,7 @@
 <p>Saving writes text to <code>HelloJava.java</code>. Running <code>javac</code> checks that text and builds <code>HelloJava.class</code>. Running <code>java</code> loads the compiled class. If you edit the greeting and only repeat the last command, Java can still print the old greeting. Recompile after each edit.</p>
 <p>Read <code>public static void main(String[] args)</code> from the middle out. <code>main</code> names the entry method. <code>void</code> means it returns no value to the caller. <code>static</code> lets Java call it without creating a HelloJava object. <code>public</code> makes it accessible, and <code>String[] args</code> receives words supplied after the class name on the command line. In <code>System.out.println</code>, <code>out</code> is the output stream and <code>println</code> writes a value followed by a line break.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/01-first-java-program</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/01-first-java-program</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="HelloJava">Example 1 · HelloJava</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/01-first-java-program/examples/HelloJava.java">HelloJava.java</a></p>
 <pre><code class="language-java">public class HelloJava {
@@ -43,7 +43,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which command creates the class file, and which runs it?</p>
-<div class="inline-lab" data-example="HelloJava"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">HelloJava.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#HelloJava">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="HelloJava" hidden><div class="lab-head"><strong class="lab-title">HelloJava.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#HelloJava">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -75,7 +75,7 @@ Today I started programming.
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which two pieces of output share a line?</p>
-<div class="inline-lab" data-example="BillDisplay"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">BillDisplay.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#BillDisplay">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="BillDisplay" hidden><div class="lab-head"><strong class="lab-title">BillDisplay.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#BillDisplay">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -101,8 +101,11 @@ Total: 30
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>Don't put the filename extension in the java command. Compile HelloJava.java, then run HelloJava. A compiler error often includes a line number; start there rather than rewriting the entire program.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>From the repository root, paste the commands shown under <strong>Run Locally</strong>. In the local <code>HelloJava.java</code>, change the second message to <code>I changed this line.</code> Recompile and run from the same chapter folder. The first line should remain <code>Hello, Java!</code> and the second line should change. A successful compile often prints nothing. If you see the old message, check that the file was saved and compiled again.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-01.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-01.html">Practice</a> · <a href="solution-01.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>What does the compiler produce?</summary>

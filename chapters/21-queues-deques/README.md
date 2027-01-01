@@ -38,7 +38,7 @@ PriorityQueue chooses the next item by its ordering rule. With natural integer o
 
 ## Worked examples
 
-Open a terminal in `chapters/21-queues-deques` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/21-queues-deques`, use the shorter commands under **Run it**.
 
 ### Example 1: TicketCounter
 
@@ -196,9 +196,15 @@ It throws NoSuchElementException. For an ArrayDeque, poll returns null and lets 
 
 poll on an empty queue returns null, whereas pop on an empty Deque throws. Check emptiness when necessary. ArrayDeque does not permit null elements.
 
+## Try it and check
+
+Mark the front and back after each queue operation. Compare `peek()` with `poll()` when the queue has an item and when it is empty. In the priority exercise, insert two items with equal priority. If their order matters, define a secondary comparison or an explicit arrival field.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

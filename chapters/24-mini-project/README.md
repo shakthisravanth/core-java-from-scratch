@@ -30,7 +30,7 @@ A map supports direct lookup by roll number. A set records which registered IDs 
 
 ## Worked examples
 
-Open a terminal in `chapters/24-mini-project` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/24-mini-project`, use the shorter commands under **Run it**.
 
 ### Example 1: StudentRegistry
 
@@ -265,9 +265,15 @@ Do not use a `Set<Learner>` for uniqueness unless equality matches your definiti
 
 Try registering 101 twice, marking 101 twice and searching for 999. Expect one registration, one attendance record and an unknown-ID message. Enter a word at the menu and verify that the next valid choice still works.
 
+## Try it and check
+
+Use a sample menu script to test recovery. Register roll 101 twice, look up 999, register 102 with the same marks as 101, and mark 101 present twice. The duplicate registration and second attendance leave their counts unchanged. Search reports that 999 is missing. For equal marks, use increasing roll number as the tie rule in your menu project. Type an invalid choice before a valid one and check that the menu continues.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

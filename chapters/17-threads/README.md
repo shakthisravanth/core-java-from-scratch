@@ -34,7 +34,7 @@ A worker may be runnable, blocked waiting for a monitor or waiting for another t
 
 ## Worked examples
 
-Open a terminal in `chapters/17-threads` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/17-threads`, use the shorter commands under **Run it**.
 
 ### Example 1: BackgroundTask
 
@@ -193,9 +193,15 @@ The current thread executes run like a normal method call. Start schedules a new
 
 Do not call start twice on the same Thread instance. Calling run directly does not create a new thread. Do not depend on a particular interleaving of two threads unless your program establishes the order.
 
+## Try it and check
+
+Draw one lane per worker and one for the main thread. Mark the two calls to `join()` on the main lane. They guarantee the workers finish before the final print. Mark the synchronized increment on the worker lanes. That lock protects the shared counter. The animation shows one possible ordering. Other schedules can produce the same correct result.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

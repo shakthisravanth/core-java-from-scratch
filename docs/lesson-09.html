@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="09-classes-objects-and-constructors">09. Classes, objects and constructors</h1>
+<main id="content" class="lesson"><h1 id="09-classes-objects-and-constructors">09. Classes, objects and constructors</h1>
 <p><a href="lesson-08.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-10.html">Next →</a></p>
 <p><strong>Your goal</strong> — Distinguish creating an object from copying a reference.</p>
 <h2 id="the-problem">The problem</h2>
@@ -24,7 +24,7 @@
 <p>Each execution of <code>new Account(100)</code> creates a separate account. The constructor receives 100 and sets the field on that account. In <code>this.balance = balance</code>, the left side names the field and the right side names the parameter.</p>
 <p>Now draw two labels a and b pointing at one account. The assignment <code>b = a</code> copies the reference. A deposit through b updates the same balance visible through a. Reassigning b to a fresh account moves only that label. This is also why a method can change the fields of an object passed to it.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/09-classes-objects</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/09-classes-objects</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="StudentDemo">Example 1 · StudentDemo</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/09-classes-objects/examples/StudentDemo.java">StudentDemo.java</a></p>
 <pre><code class="language-java">class Student {
@@ -51,7 +51,7 @@ public class StudentDemo {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which fields belong to the second student?</p>
-<div class="inline-lab" data-example="StudentDemo"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">StudentDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="StudentDemo" hidden><div class="lab-head"><strong class="lab-title">StudentDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -100,7 +100,7 @@ public class BankAccountReference {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which balance will the first reference see?</p>
-<div class="inline-lab" data-example="BankAccountReference"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">BankAccountReference.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#BankAccountReference">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="BankAccountReference" hidden><div class="lab-head"><strong class="lab-title">BankAccountReference.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#BankAccountReference">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -128,8 +128,11 @@ java -cp out BankAccountReference
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>A constructor is not a normal method and does not return anything. Do not add void before its name. Setting two references equal does not create a second object.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Draw two diagrams. In the first, two variables point to two separately created objects. In the second, the variables are aliases for one object. Change a field through the first variable in both diagrams and predict what reading through the second will show. Use a different label for each object and each reference.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-09.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-09.html">Practice</a> · <a href="solution-09.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>What is a class?</summary>

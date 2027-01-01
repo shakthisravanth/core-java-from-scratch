@@ -30,7 +30,7 @@ An admission counter has a different owner. All admissions contribute to one tot
 
 ## Worked examples
 
-Open a terminal in `chapters/10-static-encapsulation` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/10-static-encapsulation`, use the shorter commands under **Run it**.
 
 ### Example 1: AdmissionCounter
 
@@ -114,8 +114,10 @@ Names belong to individual objects. count is shared and increases whenever this 
 class Wallet {
     private int balance = 100;
 
-    public void deposit(int amount) {
-        if (amount > 0) balance += amount;
+    public boolean deposit(int amount) {
+        if (amount <= 0 || amount > Integer.MAX_VALUE - balance) return false;
+        balance += amount;
+        return true;
     }
 
     public boolean withdraw(int amount) {
@@ -159,13 +161,15 @@ deposit(50) raises the balance to 150. withdraw(200) is rejected; withdraw(30) s
 
 1. Create a Wallet whose balance starts at 100.
 2. Pass the amount through the public deposit method.
-3. 50 is positive, so update the private balance to 150.
-4. Request a withdrawal of 200 through the public method.
-5. 200 exceeds 150. Return false without changing balance.
-6. A new withdrawal request of 30 is valid.
-7. Subtract 30 from 150, leaving 120.
-8. Return true to the caller and print it.
-9. getBalance reads the private field and returns 120.
+3. 50 passes both checks. The balance is still 100 before the deposit.
+4. 50 is positive and fits. Update the private balance to 150.
+5. The deposit returns true. The caller ignores this result, so nothing prints.
+6. Request a withdrawal of 200 through the public method.
+7. 200 exceeds 150. Return false without changing balance.
+8. A new withdrawal request of 30 is valid.
+9. Subtract 30 from 150, leaving 120.
+10. Return true to the caller and print it.
+11. getBalance reads the private field and returns 120.
 
 </details>
 <!-- course-visual-example-2:end -->
@@ -202,9 +206,15 @@ All instances access the same field. Keep each balance on its own instance and r
 
 Do not make every field static just to access it from main. Make a member static only if it belongs to the class rather than an individual object. A public setter for balance would bypass the wallet's validation.
 
+## Try it and check
+
+Trace the shared `Admission.count` separately from `a.studentName` and `b.studentName`. In the wallet, try adding 0, adding a negative amount, or depositing `Integer.MAX_VALUE` into the initial balance of 100. All three return `false` and leave the balance at 100. Withdrawing exactly 100 returns `true` and leaves 0. A further withdrawal of 1 returns `false` and leaves 0.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

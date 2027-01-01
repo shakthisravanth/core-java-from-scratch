@@ -683,7 +683,9 @@
             "console": [
               "Enter quantity: 3"
             ],
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": "Enter quantity: ",
+            "stdin": "3"
           },
           {
             "code": "int quantity = sc.nextInt();",
@@ -762,7 +764,10 @@
               "Total: 75"
             ],
             "console_arrival": true,
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Enter quantity: Total: 75"
+            ]
           }
         ],
         "edges": [
@@ -1866,7 +1871,10 @@
             "console": [
               "Remaining: 20"
             ],
-            "seconds": 1.7
+            "seconds": 1.7,
+            "stdout": [
+              "Remaining: 20"
+            ]
           },
           {
             "code": "while (balance >= 10) {",
@@ -1920,7 +1928,11 @@
               "Remaining: 20",
               "Remaining: 10"
             ],
-            "seconds": 1.7
+            "seconds": 1.7,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10"
+            ]
           },
           {
             "code": "while (balance >= 10) {",
@@ -1975,7 +1987,12 @@
               "Remaining: 10",
               "Remaining: 0"
             ],
-            "seconds": 1.7
+            "seconds": 1.7,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0"
+            ]
           },
           {
             "code": "while (balance >= 10) {",
@@ -2018,7 +2035,13 @@
               "Menu shown"
             ],
             "console_arrival": true,
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown"
+            ]
           },
           {
             "code": "System.out.println(\"Enter choice (0 to exit):\");",
@@ -2032,7 +2055,14 @@
               "Menu shown",
               "Enter choice (0 to exit):"
             ],
-            "seconds": 1.7
+            "seconds": 1.7,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ]
           },
           {
             "code": "choice = sc.nextInt();",
@@ -2057,7 +2087,15 @@
               "Enter choice (0 to exit):",
               "1"
             ],
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ],
+            "stdin": "1"
           },
           {
             "code": "} while (choice != 0);",
@@ -2098,7 +2136,15 @@
               "Menu shown"
             ],
             "console_arrival": true,
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown"
+            ]
           },
           {
             "code": "System.out.println(\"Enter choice (0 to exit):\");",
@@ -2114,7 +2160,16 @@
               "Menu shown",
               "Enter choice (0 to exit):"
             ],
-            "seconds": 1.7
+            "seconds": 1.7,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ]
           },
           {
             "code": "choice = sc.nextInt();",
@@ -2139,7 +2194,17 @@
               "Enter choice (0 to exit):",
               "0"
             ],
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown",
+              "Enter choice (0 to exit):"
+            ],
+            "stdin": "0"
           },
           {
             "code": "} while (choice != 0);",
@@ -2198,7 +2263,17 @@
               "1"
             ],
             "console_arrival": true,
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1"
+            ]
           },
           {
             "code": "if (n == 2) continue;",
@@ -2243,7 +2318,18 @@
               "3"
             ],
             "console_arrival": true,
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1",
+              "3"
+            ]
           },
           {
             "code": "if (n == 4) break;",
@@ -2267,7 +2353,18 @@
               "1",
               "3"
             ],
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Remaining: 20",
+              "Remaining: 10",
+              "Remaining: 0",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "Menu shown",
+              "Enter choice (0 to exit):",
+              "1",
+              "3"
+            ]
           }
         ],
         "question": "Which value does continue skip and which ends the loop?"

@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="11-inheritance-and-super">11. Inheritance and super</h1>
+<main id="content" class="lesson"><h1 id="11-inheritance-and-super">11. Inheritance and super</h1>
 <p><a href="lesson-10.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-12.html">Next →</a></p>
 <p><strong>Your goal</strong> — Trace parent construction and choose inheritance or composition.</p>
 <h2 id="the-problem">The problem</h2>
@@ -24,7 +24,7 @@
 <p>Creating a subclass instance begins a chain of constructor calls. The superclass constructor runs before the subclass constructor body in these examples. The superclass establishes its fields, then the subclass finishes its own setup. Both sets of fields belong to the same object.</p>
 <p>A car can be used where a vehicle is expected, so inheritance can express that relationship. A car contains an engine. Store the engine in a field so it can be replaced independently. To check your design, describe what a caller expects from the parent and ask if every child can meet it.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/11-inheritance</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/11-inheritance</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="VehicleDemo">Example 1 · VehicleDemo</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/11-inheritance/examples/VehicleDemo.java">VehicleDemo.java</a></p>
 <pre><code class="language-java">class Vehicle {
@@ -58,7 +58,7 @@ public class VehicleDemo {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which behavior does the car inherit?</p>
-<div class="inline-lab" data-example="VehicleDemo"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">VehicleDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#VehicleDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="VehicleDemo" hidden><div class="lab-head"><strong class="lab-title">VehicleDemo.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#VehicleDemo">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -102,7 +102,7 @@ public class ConstructionOrder {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which constructor runs first?</p>
-<div class="inline-lab" data-example="ConstructionOrder"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">ConstructionOrder.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#ConstructionOrder">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="ConstructionOrder" hidden><div class="lab-head"><strong class="lab-title">ConstructionOrder.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#ConstructionOrder">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -130,8 +130,11 @@ Student constructor
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>Private superclass fields cannot be directly accessed by subclass code. Use a well-designed superclass operation or suitable accessor. Do not extend Engine just because Car uses one.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Write down each constructor message before you run <code>ConstructionOrder</code>. Confirm that the parent constructor completes before the child constructor body. Then compare these two relationships. A laptop can be treated as a device. A laptop contains a battery. Decide which is a candidate for inheritance and which can be a field.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-11.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-11.html">Practice</a> · <a href="solution-11.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Are constructors inherited?</summary>

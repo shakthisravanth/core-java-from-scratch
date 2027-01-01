@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="practice-mini-project-student-registry">Practice — Mini project: Student Registry</h1>
+<main id="content" class="lesson"><h1 id="practice-mini-project-student-registry">Practice — Mini project: Student Registry</h1>
 <p><a href="lesson-24.html">← Chapter</a></p>
 <h2 id="practice-problem">Practice problem</h2>
 <p>Build a simple library issue queue. Keep pending book names in a Queue, and processed unique books in a Set. Process all jobs in order; report the number of distinct book titles.</p>
@@ -22,6 +22,15 @@ Distinct titles: 2
 <p>Write your own program first. When you are ready, <a href="solution-24.html">check the worked solution</a>.</p>
 <h2 id="independent-challenge">Independent challenge</h2>
 <p>Extend StudentRegistry into a console application with five choices: register, search, mark present, view ranked students and exit. Add invalid-input handling and a clear message for unknown IDs. Do it one feature at a time.</p>
+<h3 id="build-in-stages">Build in stages</h3>
+<ol>
+<li>Register one learner and reject a repeat of the same roll number.</li>
+<li>Search for an existing and a missing roll number.</li>
+<li>Add attendance and check that repeated marks do not increase its size.</li>
+<li>Rank by descending marks, then by increasing roll number for ties.</li>
+<li>Put the four operations behind a menu and add a fifth choice to exit.</li>
+</ol>
+<p>An invalid choice should print a message and show the menu again. A search for 999 should report a missing ID without adding a learner.</p>
 <h3 id="check-your-work">Check your work</h3>
 <p>Register 101 twice, mark it twice, then try unknown 999. Expect one registration and one attendance record.</p>
 <p>Write down your prediction, run the program and explain the first place where the result differs.</p>

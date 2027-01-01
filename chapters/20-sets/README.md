@@ -32,7 +32,7 @@ LinkedHashSet keeps insertion order. TreeSet uses its ordering comparison to dec
 
 ## Worked examples
 
-Open a terminal in `chapters/20-sets` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/20-sets`, use the shorter commands under **Run it**.
 
 ### Example 1: UniqueRegistration
 
@@ -186,9 +186,15 @@ A HashSet makes no iteration-order promise. Choose LinkedHashSet for arrival ord
 
 A HashSet does not promise insertion or sorted order. Choose LinkedHashSet or TreeSet when that requirement is important. A Set has no List-style get(index) method.
 
+## Try it and check
+
+Try inserting `banana`, `apple`, `banana`, and `mango` into three sets. Predict size 3 in each case. A `LinkedHashSet` remembers insertion order, a `TreeSet` sorts the values, and a `HashSet` provides no iteration order guarantee. Check order only for the two implementations that promise one.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

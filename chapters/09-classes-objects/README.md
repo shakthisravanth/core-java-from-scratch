@@ -28,7 +28,7 @@ Now draw two labels a and b pointing at one account. The assignment `b = a` copi
 
 ## Worked examples
 
-Open a terminal in `chapters/09-classes-objects` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/09-classes-objects`, use the shorter commands under **Run it**.
 
 ### Example 1: StudentDemo
 
@@ -190,9 +190,15 @@ It stays at 100 because the deposit changed a separate account.
 
 A constructor is not a normal method and does not return anything. Do not add void before its name. Setting two references equal does not create a second object.
 
+## Try it and check
+
+Draw two diagrams. In the first, two variables point to two separately created objects. In the second, the variables are aliases for one object. Change a field through the first variable in both diagrams and predict what reading through the second will show. Use a different label for each object and each reference.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

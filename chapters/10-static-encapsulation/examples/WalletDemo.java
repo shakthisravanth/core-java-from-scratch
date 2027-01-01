@@ -1,8 +1,10 @@
 class Wallet {
     private int balance = 100;
 
-    public void deposit(int amount) {
-        if (amount > 0) balance += amount;
+    public boolean deposit(int amount) {
+        if (amount <= 0 || amount > Integer.MAX_VALUE - balance) return false;
+        balance += amount;
+        return true;
     }
 
     public boolean withdraw(int amount) {

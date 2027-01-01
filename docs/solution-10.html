@@ -5,17 +5,22 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="worked-solution-static-members-and-encapsulation">Worked solution — Static members and encapsulation</h1>
+<main id="content" class="lesson"><h1 id="worked-solution-static-members-and-encapsulation">Worked solution — Static members and encapsulation</h1>
 <p><a href="practice-10.html">← Practice</a> · <a href="lesson-10.html">← Chapter</a></p>
 <p>Build a Product with private price. setPrice accepts only values greater than zero. Create a product priced 100, attempt -20, then print the price.</p>
 <p><strong>Source:</strong> <a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/10-static-encapsulation/solutions/ProductDemo.java">ProductDemo.java</a></p>
 <h4 id="productdemojava">ProductDemo.java</h4>
 <pre><code class="language-java">class Product {
-    private int price = 100;
+    private int price;
+
+    Product(int price) {
+        if (price &lt;= 0) throw new IllegalArgumentException(&quot;Price must be positive.&quot;);
+        this.price = price;
+    }
 
     public void setPrice(int price) {
         if (price &gt; 0) this.price = price;
@@ -28,7 +33,7 @@
 
 public class ProductDemo {
     public static void main(String[] args) {
-        Product p = new Product();
+        Product p = new Product(100);
         p.setPrice(-20);
         System.out.println(p.getPrice());
     }

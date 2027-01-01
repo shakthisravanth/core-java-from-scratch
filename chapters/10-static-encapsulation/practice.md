@@ -16,11 +16,18 @@ Write your own program first. When you are ready, [check the worked solution](so
 
 ## Independent challenge
 
-Design a Student class with private marks and reject marks outside 0 to 100. Add a static count of Student objects created.
+Design a Student class with private marks and reject marks outside 0 to 100. Use a static count of successful registrations. Validate marks before the constructor increments that count.
 
 ### Check your work
 
-Try marks -1, 0, 100 and 101. Define whether rejected creations count.
+Start a fresh run. Attempt each registration in order and check the count even after a rejection.
+
+| Marks | Accepted? | Count after the attempt |
+| --- | --- | --- |
+| -1 | No | 0 |
+| 0 | Yes | 1 |
+| 100 | Yes | 2 |
+| 101 | No | 2 |
 
 Write down your prediction, run the program and explain the first place where the result differs.
 

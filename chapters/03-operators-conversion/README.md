@@ -36,7 +36,7 @@ For a shopping bill, write intermediate values on paper. Multiplication forms th
 
 ## Worked examples
 
-Open a terminal in `chapters/03-operators-conversion` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/03-operators-conversion`, use the shorter commands under **Run it**.
 
 ### Example 1: ShoppingBill
 
@@ -174,9 +174,22 @@ The first addition builds text, so the next one appends text too. Use `"Total " 
 
 = stores a value; == compares values. Writing (double)(bill / people) converts an already truncated result. Cast an operand first: (double) bill / people.
 
+## Try it and check
+
+Predict the result of each expression before running `SplitTheBill`. Which result would change if you cast after dividing?
+
+| Expression | Result | Reason |
+| --- | --- | --- |
+| `100 / 3` | `33` | Both operands are integers |
+| `100 % 3` | `1` | Remainder after integer division |
+| `(double) 100 / 3` | About `33.3333` | Cast happens before division |
+| `(double) (100 / 3)` | `33.0` | The integer division already discarded the fraction |
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

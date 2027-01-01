@@ -32,7 +32,7 @@ Java passes arguments by value. For a primitive, the copy contains the number it
 
 ## Worked examples
 
-Open a terminal in `chapters/06-methods` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/06-methods`, use the shorter commands under **Run it**.
 
 ### Example 1: CafeBill
 
@@ -177,9 +177,15 @@ The first method returns an int. The second declares void and only produces outp
 
 If a method promises to return an int, every reachable completion path must return a value. Do not assume that printing an answer is the same as returning it.
 
+## Try it and check
+
+Trace `calculateTotal(25, 4)` in three columns on paper. In the caller, note the two arguments. In the method, note the matching parameter values. Back in the caller, write the integer the method returned into `amount`. Repeat with a quantity of zero to see how the same method produces a total of zero.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

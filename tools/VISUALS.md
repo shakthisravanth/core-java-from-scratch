@@ -67,4 +67,9 @@ After editing, run the visual checker and [verify the example programs](README.m
 
 ## Offline player
 
-Edit the question in the scene JSON and playback controls in `tools/player.html`. The generator uses `tools/player.py` to bundle all scenes into `docs/player.html`. Regenerate after changing a scene or template. Use Next to inspect a settled step and Replay step to see its movement once. A URL fragment such as `#ClassMarks` opens that example. The full file works locally without a server. Run a full generation before a chapter-only update when starting without generated assets.
+Edit the question in the scene JSON and playback controls in `tools/player.html`. The generator uses `tools/player.py` to build the example index in `docs/player.html` and the bundles in `docs/data/`. The player loads the selected chapter and works offline when opened from the extracted course folder. Regenerate after changing a scene or template. Use Next to inspect a settled step and Replay step to see its movement once. A URL fragment such as `#ClassMarks` opens that example. Keep the player and data directory together. Run a full generation before a chapter-only update when starting without generated assets.
+
+
+Use `console` for the compact diagram's latest lines. Add a `stdout` snapshot when that diagram shortens the output or includes echoed keyboard input. Use `stdin` on the step where a learner would type a value. The generator checks each example's final recorded output against the manifest.
+
+The **Run Locally** block uses the files and entry class from the manifest. Keep all needed companion sources in the example's manifest entry.

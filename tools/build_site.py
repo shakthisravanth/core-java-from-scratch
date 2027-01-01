@@ -55,11 +55,11 @@ def page(title, body, home=False, active="", data_script=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Core Java</title>
 <link rel="stylesheet" href="course.css">{theme_init}{redirect}</head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 {nav_link("start.html", "Setup", "setup")}{nav_link("index.html#chapters", "Chapters", "chapters")}
 {nav_link("reference.html", "Reference", "reference")}{nav_link("player.html", "Player", "player")}
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="{'home' if home else 'lesson'}">{body}</main>
+<main id="content" class="{'home' if home else 'lesson'}">{body}</main>
 <footer><span>J Shakthi Sravanth · Beginner-friendly Core Java</span><a href="{REPO}">Source on GitHub ↗</a></footer>{ui_script}{inline_scripts}</body></html>
 """
 
@@ -88,13 +88,13 @@ def homepage():
 
 def inline_lab(example):
     return (
-        f'<div class="inline-lab" data-example="{example}">'
-        f'<div class="lab-head"><span class="lab-badge">Interactive Execution</span>'
+        f'<div class="inline-lab" data-example="{example}" hidden>'
+        f'<div class="lab-head">'
         f'<strong class="lab-title">{example}.java</strong>'
         f'<label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label>'
         f'<a class="lab-pop" href="player.html#{example}">Full lab ↗</a></div>'
         f'<div class="lab-view"></div>'
-        f'<div class="lab-controls">'
+        f'<div class="lab-controls" role="group" aria-label="Playback">'
         f'<button type="button" class="lab-prev">← Back</button>'
         f'<button type="button" class="lab-play">Play</button>'
         f'<button type="button" class="lab-next">Next →</button>'
@@ -106,7 +106,9 @@ def inline_lab(example):
         f'<input type="range" class="lab-seek" min="0" value="0" aria-label="Step">'
         f'<div class="lab-status" aria-live="polite">'
         f'<code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p>'
-        f'<div class="lab-state"></div><pre class="lab-output"></pre>'
+        f'<div class="lab-state"></div>'
+        f'<div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div>'
+        f'<div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div>'
         f'</div></div>'
     )
 

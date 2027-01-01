@@ -528,7 +528,8 @@
             "kind": "box",
             "tone": "teal",
             "value": "—",
-            "hidden": true
+            "hidden": true,
+            "state_label": "a.studentName"
           },
           {
             "id": "b",
@@ -552,7 +553,8 @@
             "kind": "box",
             "tone": "teal",
             "value": "—",
-            "hidden": true
+            "hidden": true,
+            "state_label": "b.studentName"
           }
         ],
         "steps": [
@@ -827,8 +829,17 @@
             "seconds": 2.8
           },
           {
-            "code": "if (amount > 0) balance += amount;",
-            "say": "50 is positive, so update the private balance to 150.",
+            "code": "if (amount <= 0 || amount > Integer.MAX_VALUE - balance) return false;",
+            "say": "50 passes both checks. The balance is still 100 before the deposit.",
+            "active": [
+              "gate",
+              "balance"
+            ],
+            "seconds": 2.8
+          },
+          {
+            "code": "balance += amount;",
+            "say": "50 is positive and fits. Update the private balance to 150.",
             "set": {
               "balance": "150"
             },
@@ -843,11 +854,24 @@
             "seconds": 2.8
           },
           {
+            "code": "return true;",
+            "line": 7,
+            "say": "The deposit returns true. The caller ignores this result, so nothing prints.",
+            "set": {
+              "result": "true"
+            },
+            "active": [
+              "result"
+            ],
+            "seconds": 2.8
+          },
+          {
             "code": "System.out.println(wallet.withdraw(200));",
             "say": "Request a withdrawal of 200 through the public method.",
             "set": {
               "caller": "200",
-              "gate": "withdraw(200)"
+              "gate": "withdraw(200)",
+              "result": "—"
             },
             "active": [
               "gate"
@@ -883,7 +907,8 @@
             "say": "A new withdrawal request of 30 is valid.",
             "set": {
               "caller": "30",
-              "gate": "withdraw(30)"
+              "gate": "withdraw(30)",
+              "result": "—"
             },
             "active": [
               "gate"
@@ -932,7 +957,8 @@
                 315
               ]
             },
-            "seconds": 2.8
+            "seconds": 2.8,
+            "line": 13
           },
           {
             "code": "System.out.println(wallet.getBalance());",
@@ -7160,7 +7186,15 @@
                 315
               ]
             },
-            "seconds": 2.8
+            "seconds": 2.8,
+            "stdout": [
+              "Find: 102 - Ravi - 92",
+              "Registered again: false",
+              "Present: 2",
+              "102 - Ravi - 92",
+              "103 - Meera - 85",
+              "101 - Anu - 78"
+            ]
           }
         ],
         "question": "Does a second attendance mark increase the count?"

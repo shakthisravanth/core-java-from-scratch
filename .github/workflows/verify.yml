@@ -16,3 +16,12 @@ jobs:
           java-version: ${{ matrix.java }}
       - run: python3 tools/generate_visuals.py --check
       - run: python3 tools/verify_examples.py
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Markdown==3.8.2
+      - run: python3 tools/build_site.py --check

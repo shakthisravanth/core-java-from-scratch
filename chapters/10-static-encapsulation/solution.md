@@ -10,7 +10,12 @@ Build a Product with private price. setPrice accepts only values greater than ze
 
 ```java
 class Product {
-    private int price = 100;
+    private int price;
+
+    Product(int price) {
+        if (price <= 0) throw new IllegalArgumentException("Price must be positive.");
+        this.price = price;
+    }
 
     public void setPrice(int price) {
         if (price > 0) this.price = price;
@@ -23,7 +28,7 @@ class Product {
 
 public class ProductDemo {
     public static void main(String[] args) {
-        Product p = new Product();
+        Product p = new Product(100);
         p.setPrice(-20);
         System.out.println(p.getPrice());
     }

@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="05-loops-repeating-work-without-repeating-code">05. Loops: repeating work without repeating code</h1>
+<main id="content" class="lesson"><h1 id="05-loops-repeating-work-without-repeating-code">05. Loops: repeating work without repeating code</h1>
 <p><a href="lesson-04.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-06.html">Next →</a></p>
 <p><strong>Your goal</strong> — Trace the condition, body and update separately.</p>
 <h2 id="the-problem">The problem</h2>
@@ -60,7 +60,7 @@
 <p>Think of the condition as a question Java asks before every visit to a for-loop body. Initialisation happens once. After the body finishes, Java applies the update and asks again. The last test matters even when it prints nothing.</p>
 <p>For a wallet with 30 and a cost of 10, the successive balances after purchase are 20, 10 and 0. A condition of <code>balance &gt;= cost</code> permits the last purchase. A strict greater-than comparison leaves 10 unused. A menu that must appear before the user can choose belongs in a do-while loop.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/05-loops</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/05-loops</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="WelcomeMessages">Example 1 · WelcomeMessages</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/05-loops/examples/WelcomeMessages.java">WelcomeMessages.java</a></p>
 <pre><code class="language-java">public class WelcomeMessages {
@@ -72,7 +72,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> What is the last number printed, and which value fails the test?</p>
-<div class="inline-lab" data-example="WelcomeMessages"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">WelcomeMessages.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#WelcomeMessages">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="WelcomeMessages" hidden><div class="lab-head"><strong class="lab-title">WelcomeMessages.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#WelcomeMessages">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -131,7 +131,7 @@ public class WalletAndMenu {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which value does continue skip and which ends the loop?</p>
-<div class="inline-lab" data-example="WalletAndMenu"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">WalletAndMenu.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#WalletAndMenu">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="WalletAndMenu" hidden><div class="lab-head"><strong class="lab-title">WalletAndMenu.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#WalletAndMenu">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -188,8 +188,11 @@ Enter choice (0 to exit):
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>An infinite loop may happen if your condition never becomes false. Always identify what changes every iteration. Be careful with &lt; versus &lt;=: they differ at the boundary.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Pause the <code>WalletAndMenu</code> trace at each transition. The wallet loop checks its balance, then subtracts 10. The menu loop shows a prompt before its test and reads the recorded inputs <code>1</code> and <code>0</code> on separate turns. The final loop uses <code>continue</code> to skip printing 2 and <code>break</code> to stop before printing 4. Predict what prints if the final loop removes only the <code>continue</code> line.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-05.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-05.html">Practice</a> · <a href="solution-05.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Which loop runs its body at least once?</summary>

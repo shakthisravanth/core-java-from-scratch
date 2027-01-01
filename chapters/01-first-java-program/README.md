@@ -36,7 +36,7 @@ Read `public static void main(String[] args)` from the middle out. `main` names 
 
 ## Worked examples
 
-Open a terminal in `chapters/01-first-java-program` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/01-first-java-program`, use the shorter commands under **Run it**.
 
 ### Example 1: HelloJava
 
@@ -163,9 +163,15 @@ The first call leaves the cursor after the exclamation mark. Add a space inside 
 
 Don't put the filename extension in the java command. Compile HelloJava.java, then run HelloJava. A compiler error often includes a line number; start there rather than rewriting the entire program.
 
+## Try it and check
+
+From the repository root, paste the commands shown under **Run Locally**. In the local `HelloJava.java`, change the second message to `I changed this line.` Recompile and run from the same chapter folder. The first line should remain `Hello, Java!` and the second line should change. A successful compile often prints nothing. If you see the old message, check that the file was saved and compiled again.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

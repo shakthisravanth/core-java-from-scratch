@@ -38,7 +38,7 @@ An `int` can hold 2,147,483,647 at most. A hundred million items at 25 each exce
 
 ## Worked examples
 
-Open a terminal in `chapters/02-variables-types-input` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/02-variables-types-input`, use the shorter commands under **Run it**.
 
 ### Example 1: StudentDetails
 
@@ -205,9 +205,22 @@ The line ending can remain after the number. If the name belongs on the followin
 
 If you write int price = 99.5, Java rejects it because int cannot hold a fractional value. Also, a nextInt followed by nextLine may read the remaining empty line. Consume that remainder with an extra nextLine when mixing numeric and line input.
 
+## Try it and check
+
+Enter each value on a fresh run. Separate the prompt, the text you type, and the result. Compare the results with the sample trace, which records input `3`.
+
+| Enter | Result after the prompt |
+| --- | --- |
+| `3` | `Total: 75` |
+| `abc` | `Please enter a whole number.` |
+| `0` | `Quantity must be positive.` |
+| `100000000` | `Total: 2500000000` |
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

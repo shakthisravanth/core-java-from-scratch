@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="04-decision-making-if-else-and-switch">04. Decision making: if, else and switch</h1>
+<main id="content" class="lesson"><h1 id="04-decision-making-if-else-and-switch">04. Decision making: if, else and switch</h1>
 <p><a href="lesson-03.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-05.html">Next →</a></p>
 <p><strong>Your goal</strong> — Trace which branch runs and test its boundaries.</p>
 <h2 id="the-problem">The problem</h2>
@@ -24,7 +24,7 @@
 <p>For 72 marks, the test for at least 90 fails. The test for at least 60 succeeds, so the remaining tests are skipped. Reverse those two tests and a score of 95 would match the lower threshold first. In a descending grade scale, check the highest threshold first.</p>
 <p>A boundary test uses values immediately around a change. Try 59, 60 and 61. Exactly 60 tells you whether the rule includes the threshold. A switch is useful when each choice is a specific value, such as a menu number.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/04-conditions</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/04-conditions</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="ExamResult">Example 1 · ExamResult</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/04-conditions/examples/ExamResult.java">ExamResult.java</a></p>
 <pre><code class="language-java">public class ExamResult {
@@ -43,7 +43,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which test succeeds first?</p>
-<div class="inline-lab" data-example="ExamResult"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">ExamResult.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#ExamResult">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="ExamResult" hidden><div class="lab-head"><strong class="lab-title">ExamResult.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#ExamResult">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -83,7 +83,7 @@ java -cp out ExamResult
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which case runs, and where does it stop?</p>
-<div class="inline-lab" data-example="CafeMenu"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">CafeMenu.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CafeMenu">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="CafeMenu" hidden><div class="lab-head"><strong class="lab-title">CafeMenu.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CafeMenu">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -109,8 +109,33 @@ java -cp out CafeMenu
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>Do not use separate if blocks for mutually exclusive grade ranges unless that is intentional. Otherwise multiple messages can print. Put the stricter conditions first in an else-if chain.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Test the values on either side of each grade threshold. For 90, stop tracing after the first match. When you try menu choice 4, predict which branch runs and whether any drink name is printed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Marks</th>
+<th>Expected grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39 → 40</td>
+<td>Fail → Pass</td>
+</tr>
+<tr>
+<td>59 → 60</td>
+<td>Pass → Good</td>
+</tr>
+<tr>
+<td>89 → 90</td>
+<td>Good → Excellent</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-04.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-04.html">Practice</a> · <a href="solution-04.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>If the first true branch runs, are later else-if branches checked?</summary>

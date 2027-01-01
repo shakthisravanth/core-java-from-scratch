@@ -34,7 +34,7 @@ A two-dimensional Java array holds references to rows. Each row has its own leng
 
 ## Worked examples
 
-Open a terminal in `chapters/07-arrays` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/07-arrays`, use the shorter commands under **Run it**.
 
 ### Example 1: ClassMarks
 
@@ -223,9 +223,15 @@ Initialising max to zero assumes a nonnegative result. Check that the array is n
 
 i <= marks.length tries to access an invalid index. Use i < marks.length. If the array could be empty, check its length before accessing marks[0] or calculating an average.
 
+## Try it and check
+
+For a four-element array, read `marks[0]` and `marks[marks.length - 1]`, then predict what happens at `marks[marks.length]`. The first two reads work. The third throws `ArrayIndexOutOfBoundsException`. In the two-dimensional exercise, test rows of different lengths and ask why the inner loop must use `seats[row].length` rather than the first row’s length.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

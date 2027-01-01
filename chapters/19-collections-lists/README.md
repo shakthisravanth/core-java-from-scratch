@@ -48,7 +48,7 @@ An ArrayList keeps references in an array. Access by index is direct, while an i
 
 ## Worked examples
 
-Open a terminal in `chapters/19-collections-lists` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/19-collections-lists`, use the shorter commands under **Run it**.
 
 ### Example 1: AttendanceList
 
@@ -206,9 +206,15 @@ An int argument selects the index overload. Use remove(Integer.valueOf(1)) to re
 
 List uses size(), not length. For `List<Integer>`, remove(2) means remove index 2, while remove(Integer.valueOf(2)) removes the value 2. Check that an index exists before accessing it.
 
+## Try it and check
+
+Start with `[60, 80, 90]`. With a list of integers, `remove(1)` removes the value at index 1, while `remove(Integer.valueOf(80))` removes the matching value wherever it is. Insert another item before the 80 and repeat both operations. Which one still removes 80?
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

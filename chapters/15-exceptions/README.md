@@ -28,7 +28,7 @@ Use throw to signal a particular failure, such as an invalid age. A throws claus
 
 ## Worked examples
 
-Open a terminal in `chapters/15-exceptions` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/15-exceptions`, use the shorter commands under **Run it**.
 
 ### Example 1: SafeDivision
 
@@ -175,9 +175,15 @@ If both calls are inside the same try, the first failure skips the second call. 
 
 Do not place catch (Exception e) before a catch for one of its subclasses: the latter becomes unreachable. finally is not an unconditional guarantee in unusual situations such as a JVM terminating abruptly.
 
+## Try it and check
+
+Run a successful division and then divide by zero. For each run, write down the last statement reached inside `try`, which handler runs, and whether the `finally` block and code after the block execute. The first failing operation jumps to the matching catch, skipping the rest of that `try` block.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

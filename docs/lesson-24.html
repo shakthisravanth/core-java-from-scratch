@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="24-mini-project-student-registry">24. Mini project: Student Registry</h1>
+<main id="content" class="lesson"><h1 id="24-mini-project-student-registry">24. Mini project: Student Registry</h1>
 <p><a href="lesson-23.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="reference.html">Next →</a></p>
 <p><strong>Your goal</strong> — Design a registry with separate rules for identity, attendance and ranking.</p>
 <h2 id="the-problem">The problem</h2>
@@ -29,7 +29,7 @@
 <p>Write three rules before adding the menu. Each roll number identifies one learner. Each registered learner can contribute at most one attendance record. Viewing a ranking must preserve registration order for later reports.</p>
 <p>A map supports direct lookup by roll number. A set records which registered IDs have appeared. A list copied from the map values can be sorted without changing the map. Check the registry after every failed operation. A duplicate registration must leave the original marks intact and an unknown attendance request must leave the count unchanged.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/24-mini-project</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/24-mini-project</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="StudentRegistry">Example 1 · StudentRegistry</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/24-mini-project/examples/StudentRegistry.java">StudentRegistry.java</a></p>
 <pre><code class="language-java">import java.util.ArrayList;
@@ -113,7 +113,7 @@ public class StudentRegistry {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Does a second attendance mark increase the count?</p>
-<div class="inline-lab" data-example="StudentRegistry"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">StudentRegistry.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentRegistry">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="StudentRegistry" hidden><div class="lab-head"><strong class="lab-title">StudentRegistry.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentRegistry">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -165,7 +165,7 @@ public class CanteenFrequency {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which drink appears more than once?</p>
-<div class="inline-lab" data-example="CanteenFrequency"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">CanteenFrequency.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CanteenFrequency">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="CanteenFrequency" hidden><div class="lab-head"><strong class="lab-title">CanteenFrequency.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CanteenFrequency">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -205,8 +205,11 @@ Juice x 1
 <li>Print rankedStudents. The expression <code>Learner::getMarks</code> asks each learner for its marks, just like <code>learner -&gt; learner.getMarks()</code>. Reversing the comparison puts high scores first.</li>
 </ol>
 <p>Try registering 101 twice, marking 101 twice and searching for 999. Expect one registration, one attendance record and an unknown-ID message. Enter a word at the menu and verify that the next valid choice still works.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Use a sample menu script to test recovery. Register roll 101 twice, look up 999, register 102 with the same marks as 101, and mark 101 present twice. The duplicate registration and second attendance leave their counts unchanged. Search reports that 999 is missing. For equal marks, use increasing roll number as the tie rule in your menu project. Type an invalid choice before a valid one and check that the menu continues.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-24.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-24.html">Practice</a> · <a href="solution-24.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Why a Map for the registry?</summary>

@@ -32,7 +32,7 @@ Overloading works differently. The compiler selects a signature from the declare
 
 ## Worked examples
 
-Open a terminal in `chapters/12-polymorphism` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/12-polymorphism`, use the shorter commands under **Run it**.
 
 ### Example 1: NotificationDemo
 
@@ -197,9 +197,15 @@ Adding a parameter creates another signature. Keep the parent signature to overr
 
 An overridden method should have compatible access and return type; @Override catches accidental signature mismatches. Static methods are hidden, not dynamically overridden. A parent reference cannot call a child-only method without an appropriate type conversion.
 
+## Try it and check
+
+For both calls to `send()`, label the declared reference type and the actual object type. A reference declared as `Notification` can point to an `EmailNotification` and later an `SmsNotification`. Predict the output at each call. Then add `send(String subject)` and explain why that overload is a separate method from the overridden `send()`.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

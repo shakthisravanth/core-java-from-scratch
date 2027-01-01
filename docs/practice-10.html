@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="practice-static-members-and-encapsulation">Practice — Static members and encapsulation</h1>
+<main id="content" class="lesson"><h1 id="practice-static-members-and-encapsulation">Practice — Static members and encapsulation</h1>
 <p><a href="lesson-10.html">← Chapter</a></p>
 <h2 id="practice-problem">Practice problem</h2>
 <p>Build a Product with private price. setPrice accepts only values greater than zero. Create a product priced 100, attempt -20, then print the price.</p>
@@ -18,9 +18,40 @@
 </code></pre>
 <p>Write your own program first. When you are ready, <a href="solution-10.html">check the worked solution</a>.</p>
 <h2 id="independent-challenge">Independent challenge</h2>
-<p>Design a Student class with private marks and reject marks outside 0 to 100. Add a static count of Student objects created.</p>
+<p>Design a Student class with private marks and reject marks outside 0 to 100. Use a static count of successful registrations. Validate marks before the constructor increments that count.</p>
 <h3 id="check-your-work">Check your work</h3>
-<p>Try marks -1, 0, 100 and 101. Define whether rejected creations count.</p>
+<p>Start a fresh run. Attempt each registration in order and check the count even after a rejection.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Marks</th>
+<th>Accepted?</th>
+<th>Count after the attempt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>101</td>
+<td>No</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
 <p>Write down your prediction, run the program and explain the first place where the result differs.</p>
 <h2 id="mini-project-student-records">Mini project · Student records</h2>
 <p>Create two students with private marks and a shared count of successful registrations. Validate marks before incrementing the count.</p>

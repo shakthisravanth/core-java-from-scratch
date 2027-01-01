@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="02-variables-data-types-and-user-input">02. Variables, data types and user input</h1>
+<main id="content" class="lesson"><h1 id="02-variables-data-types-and-user-input">02. Variables, data types and user input</h1>
 <p><a href="lesson-01.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-03.html">Next →</a></p>
 <p><strong>Your goal</strong> — Choose a type for a value and validate keyboard input.</p>
 <h2 id="the-problem">The problem</h2>
@@ -61,7 +61,7 @@
 <p>A keyboard supplies characters. With input <code>3</code>, <code>hasNextInt()</code> checks whether the next token fits in an int. The token stays available until <code>nextInt()</code> consumes it. A second check asks whether the number makes sense for an order. Zero passes the first check and fails the second.</p>
 <p>An <code>int</code> can hold 2,147,483,647 at most. A hundred million items at 25 each exceed that. Casting the first operand to <code>long</code> makes Java do the multiplication with a wider range. Assigning an already overflowing int product to a long would preserve the wrong answer.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/02-variables-types-input</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/02-variables-types-input</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="StudentDetails">Example 1 · StudentDetails</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/02-variables-types-input/examples/StudentDetails.java">StudentDetails.java</a></p>
 <pre><code class="language-java">public class StudentDetails {
@@ -80,7 +80,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which variable holds a single character?</p>
-<div class="inline-lab" data-example="StudentDetails"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">StudentDetails.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentDetails">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="StudentDetails" hidden><div class="lab-head"><strong class="lab-title">StudentDetails.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentDetails">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -135,7 +135,7 @@ public class OrderQuantity {
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> What happens if the customer enters zero?</p>
-<div class="inline-lab" data-example="OrderQuantity"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">OrderQuantity.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#OrderQuantity">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="OrderQuantity" hidden><div class="lab-head"><strong class="lab-title">OrderQuantity.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#OrderQuantity">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -167,8 +167,37 @@ java -cp out OrderQuantity
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>If you write int price = 99.5, Java rejects it because int cannot hold a fractional value. Also, a nextInt followed by nextLine may read the remaining empty line. Consume that remainder with an extra nextLine when mixing numeric and line input.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Enter each value on a fresh run. Separate the prompt, the text you type, and the result. Compare the results with the sample trace, which records input <code>3</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Enter</th>
+<th>Result after the prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3</code></td>
+<td><code>Total: 75</code></td>
+</tr>
+<tr>
+<td><code>abc</code></td>
+<td><code>Please enter a whole number.</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>Quantity must be positive.</code></td>
+</tr>
+<tr>
+<td><code>100000000</code></td>
+<td><code>Total: 2500000000</code></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-02.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-02.html">Practice</a> · <a href="solution-02.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Which type stores true or false?</summary>

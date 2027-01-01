@@ -28,7 +28,7 @@ An abstract class is useful when related objects need common construction or fie
 
 ## Worked examples
 
-Open a terminal in `chapters/13-abstraction-interfaces` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/13-abstraction-interfaces`, use the shorter commands under **Run it**.
 
 ### Example 1: ShapeDemo
 
@@ -197,9 +197,15 @@ An interface method like deliver is public. Its implementation must keep that ac
 
 Do not instantiate an abstract class or an interface using new directly. Instantiate a concrete implementation. An interface method implementation cannot reduce public access.
 
+## Try it and check
+
+Suppose a circle and a square both expose `area()`, and delivery orders expose `deliver()`. Choose an abstract class when closely related types need shared state or an implementation. Choose an interface to express an operation different types can implement. Explain how a method that takes the interface can accept a new implementation without changing the caller.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

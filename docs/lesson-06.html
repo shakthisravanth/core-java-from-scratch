@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="06-methods-break-a-problem-into-smaller-tasks">06. Methods: break a problem into smaller tasks</h1>
+<main id="content" class="lesson"><h1 id="06-methods-break-a-problem-into-smaller-tasks">06. Methods: break a problem into smaller tasks</h1>
 <p><a href="lesson-05.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-07.html">Next →</a></p>
 <p><strong>Your goal</strong> — Follow a call into a method and bring its result back to the caller.</p>
 <h2 id="the-problem">The problem</h2>
@@ -26,7 +26,7 @@
 <p>At <code>calculateTotal(25, 4)</code>, Java copies 25 into the parameter price and 4 into quantity. Those names belong to the call. The caller pauses while the method calculates 100. The return statement ends the call and supplies 100 to the assignment in main. A second call gets its own parameters.</p>
 <p>Java passes arguments by value. For a primitive, the copy contains the number itself. For an object, the copy contains a reference. Two references can reach the same object, a distinction you will test in Chapter 09.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/06-methods</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/06-methods</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="CafeBill">Example 1 · CafeBill</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/06-methods/examples/CafeBill.java">CafeBill.java</a></p>
 <pre><code class="language-java">public class CafeBill {
@@ -45,7 +45,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Where does the returned total go?</p>
-<div class="inline-lab" data-example="CafeBill"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">CafeBill.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CafeBill">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="CafeBill" hidden><div class="lab-head"><strong class="lab-title">CafeBill.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#CafeBill">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -84,7 +84,7 @@ java -cp out CafeBill
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which arguments select the second overload?</p>
-<div class="inline-lab" data-example="AreaCalculator"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">AreaCalculator.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AreaCalculator">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="AreaCalculator" hidden><div class="lab-head"><strong class="lab-title">AreaCalculator.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AreaCalculator">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -113,8 +113,11 @@ java -cp out AreaCalculator
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>If a method promises to return an int, every reachable completion path must return a value. Do not assume that printing an answer is the same as returning it.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Trace <code>calculateTotal(25, 4)</code> in three columns on paper. In the caller, note the two arguments. In the method, note the matching parameter values. Back in the caller, write the integer the method returned into <code>amount</code>. Repeat with a quantity of zero to see how the same method produces a total of zero.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-06.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-06.html">Practice</a> · <a href="solution-06.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>What is the difference between return and println?</summary>

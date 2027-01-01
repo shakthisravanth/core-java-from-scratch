@@ -28,7 +28,7 @@ A boundary test uses values immediately around a change. Try 59, 60 and 61. Exac
 
 ## Worked examples
 
-Open a terminal in `chapters/04-conditions` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/04-conditions`, use the shorter commands under **Run it**.
 
 ### Example 1: ExamResult
 
@@ -171,9 +171,21 @@ In a traditional colon-style switch, control can continue into the following cas
 
 Do not use separate if blocks for mutually exclusive grade ranges unless that is intentional. Otherwise multiple messages can print. Put the stricter conditions first in an else-if chain.
 
+## Try it and check
+
+Test the values on either side of each grade threshold. For 90, stop tracing after the first match. When you try menu choice 4, predict which branch runs and whether any drink name is printed.
+
+| Marks | Expected grade |
+| --- | --- |
+| 39 → 40 | Fail → Pass |
+| 59 → 60 | Pass → Good |
+| 89 → 90 | Good → Excellent |
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

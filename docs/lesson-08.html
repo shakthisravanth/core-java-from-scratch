@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="course.css"><script>
     try{if(localStorage.getItem('corejava-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
     </script></head>
-<body><header><nav><a class="brand" href="index.html">Core Java</a>
+<body><a class="skip-link" href="#content">Skip to content</a><header><nav aria-label="Course"><a class="brand" href="index.html">Core Java</a>
 <a href="start.html">Setup</a><a href="index.html#chapters" aria-current="page">Chapters</a>
 <a href="reference.html">Reference</a><a href="player.html">Player</a>
 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button></nav></header>
-<main class="lesson"><h1 id="08-strings-and-stringbuilder">08. Strings and StringBuilder</h1>
+<main id="content" class="lesson"><h1 id="08-strings-and-stringbuilder">08. Strings and StringBuilder</h1>
 <p><a href="lesson-07.html">← Previous</a> · <a href="index.html">All chapters</a> · <a href="lesson-09.html">Next →</a></p>
 <p><strong>Your goal</strong> — Explain how text operations affect the original string.</p>
 <h2 id="the-problem">The problem</h2>
@@ -67,7 +67,7 @@
 <p>For <code>"Anu"</code>, the positions are A at 0, n at 1 and u at 2. The call <code>substring(0, 2)</code> starts at 0 and stops before 2. The difference between the endpoints gives the length. The original text still has three characters.</p>
 <p>Java can share string literals through a pool. Two references can therefore compare equal with <code>==</code> in one example and differ when one string comes from input. Use <code>equals</code> to compare text. Use a StringBuilder for repeated edits, then call <code>toString()</code> when you need a String.</p>
 <h2 id="worked-examples">Worked examples</h2>
-<p>Open a terminal in <code>chapters/08-strings</code> for the commands below.</p>
+<p>Start at the repository root if you copy <strong>Run Locally</strong> from the lab. If your terminal is already in <code>chapters/08-strings</code>, use the shorter commands under <strong>Run it</strong>.</p>
 <h3 id="StudentId">Example 1 · StudentId</h3>
 <p><a href="https://github.com/shakthisravanth/core-java-from-scratch/blob/main/chapters/08-strings/examples/StudentId.java">StudentId.java</a></p>
 <pre><code class="language-java">public class StudentId {
@@ -83,7 +83,7 @@
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> Which character is at index zero?</p>
-<div class="inline-lab" data-example="StudentId"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">StudentId.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentId">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="StudentId" hidden><div class="lab-head"><strong class="lab-title">StudentId.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#StudentId">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -123,7 +123,7 @@ A
 }
 </code></pre>
 <p><strong>Predict before watching.</strong> What changes each time append runs?</p>
-<div class="inline-lab" data-example="AttendanceMessage"><div class="lab-head"><span class="lab-badge">Interactive Execution</span><strong class="lab-title">AttendanceMessage.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AttendanceMessage">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><pre class="lab-output"></pre></div></div>
+<div class="inline-lab" data-example="AttendanceMessage" hidden><div class="lab-head"><strong class="lab-title">AttendanceMessage.java</strong><label class="lab-zoom"><input type="checkbox" class="lab-zoom-input"> Enlarge diagram</label><a class="lab-pop" href="player.html#AttendanceMessage">Full lab ↗</a></div><div class="lab-view"></div><div class="lab-controls" role="group" aria-label="Playback"><button type="button" class="lab-prev">← Back</button><button type="button" class="lab-play">Play</button><button type="button" class="lab-next">Next →</button><button type="button" class="lab-replay">Replay step</button><button type="button" class="lab-reset">Restart</button><select class="lab-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input type="range" class="lab-seek" min="0" value="0" aria-label="Step"><div class="lab-status" aria-live="polite"><code class="lab-code"></code><p class="lab-explain"></p><p class="lab-changes"></p><div class="lab-state"></div><div class="lab-io lab-input-panel" hidden><b>Recorded input</b><pre class="lab-input"></pre></div><div class="lab-io lab-output-panel" hidden><b>Recorded program output</b><pre class="lab-output"></pre></div></div></div>
 <details>
 <summary>Read the execution one step at a time</summary>
 <ol>
@@ -152,8 +152,11 @@ java -cp out AttendanceMessage
 </details>
 <h3 id="a-common-mistake">A common mistake</h3>
 <p>String indexes start at 0, just like array indexes, but length() is a method. Use equals for content. Calling name.trim() without storing its result does not change name.</p>
+<h2 id="try-it-and-check">Try it and check</h2>
+<p>Print <code>name</code> between square brackets before and after <code>name.trim()</code>, then print <code>cleaned</code>. Only the string stored in <code>cleaned</code> has no outside spaces. Try <code>cleaned.equals(new String("Anu"))</code> and compare it with <code>cleaned == new String("Anu")</code>. The text compares equal, while the references point to distinct objects.</p>
 <h2 id="your-turn">Your turn</h2>
-<p><a href="practice-08.html">Open the practice and challenge</a>. Try writing the program before looking at the solution.</p>
+<p><a href="practice-08.html">Practice</a> · <a href="solution-08.html">Worked solution</a></p>
+<p>Try the practice before opening the worked solution.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <details>
 <summary>Does trim modify a String object?</summary>

@@ -28,7 +28,7 @@ A buffered reader returns one line at a time. An empty string represents a blank
 
 ## Worked examples
 
-Open a terminal in `chapters/16-file-handling` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/16-file-handling`, use the shorter commands under **Run it**.
 
 ### Example 1: AttendanceFile
 
@@ -185,9 +185,15 @@ Each call consumes a line. Store the result of the first call and use that value
 
 Files.readAllBytes is convenient for small files but can be unsuitable for very large files. Use streaming for large data. Never assume a relative path is the file you intended: it resolves relative to the running process's working directory.
 
+## Try it and check
+
+Draw the file’s lifecycle from its creation through writing, reading, closing, and deletion. Try an empty file in the counting exercise and expect zero lines. Then try reading a missing file and explain how the error path differs from successfully reading an empty file.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 

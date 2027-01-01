@@ -43,7 +43,7 @@ For comparison, a negative result puts the first argument earlier, zero means a 
 
 ## Worked examples
 
-Open a terminal in `chapters/23-iterate-and-sort` for the commands below.
+Start at the repository root if you copy **Run Locally** from the lab. If your terminal is already in `chapters/23-iterate-and-sort`, use the shorter commands under **Run it**.
 
 ### Example 1: RemoveWithdrawn
 
@@ -214,9 +214,15 @@ The subtraction can overflow. Integer.compare expresses the ordering directly an
 
 Do not assume Collections.sort works on an unmodifiable list. A Comparator result of zero means the elements compare equally for that ordering, not necessarily that their objects are equal. Changing fields used in hashing or ordering while an object is in a set or map key can break lookups.
 
+## Try it and check
+
+Give two candidates the same marks. Sort by marks alone, then use `thenComparing` to sort equal marks by name. Predict the order before each run. Natural order comes from `Comparable`; the marks and name rules come from the `Comparator` passed to this sort.
+
 ## Your turn
 
-[Open the practice and challenge](practice.md). Try writing the program before looking at the solution.
+[Practice](practice.md) · [Worked solution](solution.md)
+
+Try the practice before opening the worked solution.
 
 ## Check your understanding
 
