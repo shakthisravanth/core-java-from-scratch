@@ -90,7 +90,7 @@ def _lessons(chapters, outputs):
 def build(chapters, outputs):
     examples = [[item[0], item[4][:2], item[5]] for item in _lessons(chapters, outputs)]
     template = (ROOT / "tools" / "player.html").read_text(encoding="utf-8")
-    return template.replace("DATA", json.dumps(examples).replace("</", "<\\/"), 1)
+    return template.replace("DATA", json.dumps(examples, separators=(",", ":")).replace("</", "<\\/"), 1)
 
 
 def build_chapter_data(chapters, outputs):
@@ -99,6 +99,6 @@ def build_chapter_data(chapters, outputs):
         ch = item[4][:2]
         grouped.setdefault(ch, {})[item[5]] = item
     return {
-        ch: "window.COURSE_ANIMATIONS=" + json.dumps(items).replace("</", "<\\/") + ";\n"
+        ch: "window.COURSE_ANIMATIONS=" + json.dumps(items, separators=(",", ":")).replace("</", "<\\/") + ";\n"
         for ch, items in sorted(grouped.items())
     }

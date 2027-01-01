@@ -317,6 +317,24 @@
     });
     seek.addEventListener('input', function () { go(Number(seek.value)); });
 
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0] && !entries[0].isIntersecting && job) stop();
+      }, { threshold: 0.05 }).observe(root);
+    }
+
+    root.addEventListener('keydown', function (e) {
+      if (editing) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(0, index - 1)); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(ends.length - 1, index + 1)); }
+      else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'SUMMARY' && tag !== 'A') {
+        e.preventDefault();
+        play.click();
+      }
+    });
+
     go(0);
 
     // Replace the primary static preview only after playback initializes.
